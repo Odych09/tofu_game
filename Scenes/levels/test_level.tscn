@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://5ggcexwqalcl"]
+
+[ext_resource type="PackedScene" uid="uid://dvdbb3myuldp5" path="res://Scenes/entities/player.tscn" id="2_rrf5p"]
+
+[sub_resource type="RectangleShape2D" id="floor_shape"]
+size = Vector2(21000, 100)
+
+[sub_resource type="RectangleShape2D" id="wall_shape"]
+size = Vector2(40, 2400)
+
+[sub_resource type="RectangleShape2D" id="platform_shape"]
+size = Vector2(400, 32)
+
+[sub_resource type="RectangleShape2D" id="ceiling_shape"]
+size = Vector2(3000, 100)
+
+[node name="TestLevel" type="Node2D" unique_id=596443597]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=750557202]
+position = Vector2(9500, 650)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=460906007]
+shape = SubResource("floor_shape")
+
+[node name="Visual" type="ColorRect" parent="Floor" unique_id=1811268702]
+offset_left = -10500.0
+offset_top = -50.0
+offset_right = 10500.0
+offset_bottom = 50.0
+color = Color(0.25, 0.28, 0.35, 1)
+
+[node name="LeftBoundary" type="StaticBody2D" parent="." unique_id=742420716]
+position = Vector2(-1000, -600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBoundary" unique_id=1841814329]
+shape = SubResource("wall_shape")
+
+[node name="Visual" type="ColorRect" parent="LeftBoundary" unique_id=2021049989]
+offset_left = -20.0
+offset_top = -1200.0
+offset_right = 20.0
+offset_bottom = 1200.0
+color = Color(0.35, 0.38, 0.48, 1)
+
+[node name="RightBoundary" type="StaticBody2D" parent="." unique_id=7726160]
+position = Vector2(20000, -600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightBoundary" unique_id=450791060]
+shape = SubResource("wall_shape")
+
+[node name="Visual" type="ColorRect" parent="RightBoundary" unique_id=71531534]
+offset_left = -20.0
+offset_top = -1200.0
+offset_right = 20.0
+offset_bottom = 1200.0
+color = Color(0.35, 0.38, 0.48, 1)
+
+[node name="Platform1" type="StaticBody2D" parent="." unique_id=6983651]
+position = Vector2(16000, 526)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1" unique_id=100278816]
+shape = SubResource("platform_shape")
+
+[node name="Visual" type="ColorRect" parent="Platform1" unique_id=385801234]
+offset_left = -200.0
+offset_top = -16.0
+offset_right = 200.0
+offset_bottom = 16.0
+color = Color(0.4, 0.55, 0.45, 1)
+
+[node name="Platform2" type="StaticBody2D" parent="." unique_id=1620761935]
+position = Vector2(16500, 446)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2" unique_id=1703538584]
+shape = SubResource("platform_shape")
+
+[node name="Visual" type="ColorRect" parent="Platform2" unique_id=371565326]
+offset_left = -200.0
+offset_top = -16.0
+offset_right = 200.0
+offset_bottom = 16.0
+color = Color(0.4, 0.55, 0.45, 1)
+
+[node name="ShaftLeftWall" type="StaticBody2D" parent="." unique_id=220655129]
+position = Vector2(3000, -746)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShaftLeftWall" unique_id=1694677210]
+shape = SubResource("wall_shape")
+
+[node name="Visual" type="ColorRect" parent="ShaftLeftWall" unique_id=1376755064]
+offset_left = -20.0
+offset_top = -1200.0
+offset_right = 20.0
+offset_bottom = 1200.0
+color = Color(0.35, 0.38, 0.48, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ShaftRightWall" type="StaticBody2D" parent="." unique_id=169932530]
+position = Vector2(3540, -746)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShaftRightWall" unique_id=1000071284]
+shape = SubResource("wall_shape")
+
+[node name="Visual" type="ColorRect" parent="ShaftRightWall" unique_id=287134449]
+offset_left = -20.0
+offset_top = -1200.0
+offset_right = 20.0
+offset_bottom = 1200.0
+color = Color(0.35, 0.38, 0.48, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="LowCeiling" type="StaticBody2D" parent="." unique_id=1057921163]
+position = Vector2(6500, 490)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowCeiling" unique_id=1321029649]
+shape = SubResource("ceiling_shape")
+
+[node name="Visual" type="ColorRect" parent="LowCeiling" unique_id=1050561654]
+offset_left = -1500.0
+offset_top = -50.0
+offset_right = 1500.0
+offset_bottom = 50.0
+color = Color(0.35, 0.38, 0.48, 1)
+
+[node name="GentleRamp" type="StaticBody2D" parent="." unique_id=1748004818]
+position = Vector2(10000, 600)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GentleRamp" unique_id=2087501473]
+polygon = PackedVector2Array(0, 0, 1200, -360, 1200, 0)
+
+[node name="Visual" type="Polygon2D" parent="GentleRamp" unique_id=142510778]
+color = Color(0.4, 0.55, 0.45, 1)
+polygon = PackedVector2Array(0, 0, 1200, -360, 1200, 0)
+
+[node name="SteepRamp" type="StaticBody2D" parent="." unique_id=1219272918]
+position = Vector2(13000, 600)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SteepRamp" unique_id=1224819824]
+polygon = PackedVector2Array(0, 0, 800, -500, 800, 0)
+
+[node name="Visual" type="Polygon2D" parent="SteepRamp" unique_id=999495366]
+color = Color(0.4, 0.55, 0.45, 1)
+polygon = PackedVector2Array(0, 0, 800, -500, 800, 0)
+
+[node name="Player" parent="." unique_id=224848264 instance=ExtResource("2_rrf5p")]
+position = Vector2(200, 590)

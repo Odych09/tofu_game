@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dvdbb3myuldp5"]
+
+[ext_resource type="Texture2D" uid="uid://45gowvuxcnq5" path="res://Assets/characters/tofu.png" id="2_br7jp"]
+
+[sub_resource type="RectangleShape2D" id="player_shape"]
+size = Vector2(43, 72)
+
+[node name="Player" type="CharacterBody2D" unique_id=224848264]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=300484560]
+position = Vector2(-3.5, -36)
+shape = SubResource("player_shape")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=422763334]
+position = Vector2(-23, -36.000004)
+scale = Vector2(0.81380755, 0.82679737)
+texture = ExtResource("2_br7jp")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1971219434]
+position = Vector2(0, -100)
+zoom = Vector2(0.5, 0.5)
