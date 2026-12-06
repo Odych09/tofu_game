@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[node name="CloseConfirmDialog" type="ConfirmationDialog"]
+title = "Unsaved changes"
+ok_button_text = "Save"

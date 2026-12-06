@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[node name="GotoLineDialog" type="ConfirmationDialog"]
+title = "Go to line"
+
+[node name="Line" type="SpinBox" parent="."]
+unique_name_in_owner = true
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 192.0
+offset_bottom = 39.0
+min_value = 1.0
+max_value = 100000.0
+value = 1.0

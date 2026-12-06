@@ -1,0 +1,23 @@
+# Start here: every line is a speaker, mood, and message.
+Fenn (wave): Hi! I'm Fenn. I'll show you the basics.
+Mr Dialogue: A line uses this format: Name (mood): text.
+Fenn (happy): Moods can change a character's portrait.
+Mr Dialogue: Use {wait 0.4} to pause between parts of a line.
+Fenn: You can also format [b]text[/b] or add [bounce]effects[/bounce].
+
+? What would you like to learn next?
+- Choices and labels => choices
+- Variables and conditions => variables
+- Finish the tutorial => finish
+
+~ choices
+Mr Dialogue: A choice sends the dialogue to the label you select.
+=> finish
+
+~ variables
+@set examples_seen += 1
+Fenn (thinking): Variables store values. This example has run {$examples_seen} time(s).
+=> finish
+
+~ finish
+Fenn (happy): That's the foundation. Open the other examples to explore each feature.

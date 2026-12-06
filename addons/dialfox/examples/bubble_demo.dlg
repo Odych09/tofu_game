@@ -1,0 +1,5 @@
+# Select the Speech Bubble theme to try this example.
+Fenn (happy): Speech bubbles can follow a character's target.
+Mr Dialogue: Register a target in your game with DialFox.register_target().
+Fenn: The bubble moves when the target moves.
+Mr Dialogue: Both speakers use the same dialogue syntax as every other theme.

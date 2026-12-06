@@ -1,0 +1,11 @@
+# Select the Undertale theme to preview its layout and choice cursor.
+Fenn: The theme changes the presentation, not the dialogue syntax.
+Mr Dialogue: Choices work the same way in every theme.
+? Try a choice.
+- Continue => continue
+- Finish => end
+
+~ continue
+Fenn (happy): You made a choice!
+Mr Dialogue: The heart cursor is part of the selected theme.
+=> end

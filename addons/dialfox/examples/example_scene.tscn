@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://c58qkh7wadps7"]
+
+[ext_resource type="Script" uid="uid://dsei32af2i3o7" path="res://addons/dialfox/examples/example_scene.gd" id="1_p1lqu"]
+
+[sub_resource type="Gradient" id="Gradient_sky"]
+colors = PackedColorArray(0.42, 0.78, 1, 1, 1, 0.82, 0.68, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sky"]
+gradient = SubResource("Gradient_sky")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_log"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16, 0.26, 0.52, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="ExampleScene" type="Control" unique_id=1356206166]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p1lqu")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1844933070]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_sky")
+expand_mode = 1
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1967015885]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=1051249683]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/VBox" unique_id=1292412161]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.12, 0.18, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+text = "DialFox - theme gallery"
+
+[node name="Buttons" type="HFlowContainer" parent="Margin/VBox" unique_id=1723946607]
+layout_mode = 2
+
+[node name="Log" type="RichTextLabel" parent="Margin/VBox" unique_id=317569181]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.1, 0.12, 0.18, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_log")
+bbcode_enabled = true
+scroll_following = true

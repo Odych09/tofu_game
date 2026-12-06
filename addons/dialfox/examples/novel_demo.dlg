@@ -1,0 +1,7 @@
+# Select the Novel theme to see page-style dialogue.
+Fenn: The Novel theme displays dialogue like a page of text.
+Mr Dialogue: Speaker names are still supported.
+Fenn: Use {wait 0.4} pauses to control the reading rhythm.
+@clear
+Mr Dialogue: The @clear command starts a fresh page.
+Fenn: The same .dlg file works with other themes too.

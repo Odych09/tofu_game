@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="DialogueTheme" format=3]
+
+[ext_resource type="Script" path="res://addons/dialfox/runtime/dialogue_theme.gd" id="1_theme"]
+
+[resource]
+script = ExtResource("1_theme")
+layout = 3
+box_color = Color(1, 1, 1, 1)
+border_color = Color(0.08, 0.08, 0.12, 1)
+border_width = 4
+corner_radius = 24
+shadow_offset = Vector2(3, 4)
+shadow_color = Color(0, 0, 0, 0.25)
+font_size = 26
+text_color = Color(0.1, 0.1, 0.14, 1)
+text_speed = 45.0
+name_tag = 1
+name_font_size = 22
+tilt_name_tag = false
+portrait_inside = false
+cursor = 1
+cursor_color = Color(0.1, 0.1, 0.14, 1)
+cursor_outline_color = Color(0, 0, 0, 0)
+choice_selected_color = Color(0.8, 0.1, 0.2, 1)
+arrow_color = Color(0.1, 0.1, 0.14, 1)
+bubble_width = 440
+inner_border_color = Color(1, 1, 1, 0)
+inner_border_width = 0
+inner_border_gap = 4
+shadow_blur = 0

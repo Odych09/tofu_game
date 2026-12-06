@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://byie5usdut213"]
+
+[ext_resource type="Texture2D" path="res://addons/dialfox/assets/mascot/fox_oops.png" id="1_oops"]
+
+[node name="ProblemDialog" type="AcceptDialog" unique_id=176562369]
+title = "DialFox"
+
+[node name="Row" type="HBoxContainer" parent="." unique_id=1516572037]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 492.0
+offset_bottom = 80.0
+theme_override_constants/separation = 14
+
+[node name="Mascot" type="TextureRect" parent="Row" unique_id=599500868]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_oops")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Message" type="Label" parent="Row" unique_id=1105247588]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3

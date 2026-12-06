@@ -1,0 +1,201 @@
+[gd_resource type="Theme" format=3 uid="uid://dbo4hx425g414"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.1, 0.03, 0.07, 0.93)
+skew = Vector2(-0.16, 0)
+border_width_left = 10
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.82, 0.12, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.95)
+shadow_size = 2
+shadow_offset = Vector2(6, 7)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_background"]
+bg_color = Color(0.2, 0.05, 0.08, 1)
+skew = Vector2(-0.16, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0, 0, 0, 0.9)
+shadow_size = 1
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(1, 1, 1, 1)
+skew = Vector2(-0.16, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_normal"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.9, 0.13, 0.1, 1)
+skew = Vector2(-0.16, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.95)
+shadow_size = 1
+shadow_offset = Vector2(5, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.84, 0.12, 1)
+skew = Vector2(-0.16, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.95)
+shadow_size = 1
+shadow_offset = Vector2(7, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.45, 0.08, 1)
+skew = Vector2(-0.16, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.95)
+shadow_size = 1
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_disabled"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.22, 0.17, 0.2, 1)
+skew = Vector2(-0.16, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.05, 0.03, 0.04, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_focus"]
+draw_center = false
+skew = Vector2(-0.16, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[resource]
+default_font_size = 22
+BigNumber/base_type = &"Label"
+BigNumber/colors/font_color = Color(1, 0.86, 0.15, 1)
+BigNumber/constants/outline_size = 14
+BigNumber/constants/shadow_offset_x = 5
+BigNumber/constants/shadow_offset_y = 7
+BigNumber/font_sizes/font_size = 60
+Button/colors/font_color = Color(1, 0.96, 0.85, 1)
+Button/colors/font_disabled_color = Color(0.5, 0.45, 0.48, 1)
+Button/colors/font_focus_color = Color(1, 0.96, 0.85, 1)
+Button/colors/font_hover_color = Color(0.1, 0.03, 0.07, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0.1, 0.03, 0.07, 1)
+Button/constants/outline_size = 6
+Button/font_sizes/font_size = 24
+Button/styles/disabled = SubResource("StyleBoxFlat_button_disabled")
+Button/styles/focus = SubResource("StyleBoxFlat_button_focus")
+Button/styles/hover = SubResource("StyleBoxFlat_button_hover")
+Button/styles/normal = SubResource("StyleBoxFlat_button_normal")
+Button/styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+CalloutLabel/base_type = &"Label"
+CalloutLabel/colors/font_color = Color(1, 0.38, 0.12, 1)
+CalloutLabel/constants/outline_size = 14
+CalloutLabel/constants/shadow_offset_x = 5
+CalloutLabel/constants/shadow_offset_y = 7
+CalloutLabel/font_sizes/font_size = 46
+Label/colors/font_color = Color(1, 0.96, 0.85, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0.9)
+Label/constants/outline_size = 8
+Label/constants/shadow_offset_x = 3
+Label/constants/shadow_offset_y = 4
+Label/constants/shadow_outline_size = 8
+Label/font_sizes/font_size = 22
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_panel")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_bar_background")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_bar_fill")
+SmallLabel/base_type = &"Label"
+SmallLabel/colors/font_color = Color(0.92, 0.82, 0.62, 1)
+SmallLabel/constants/outline_size = 6
+SmallLabel/constants/shadow_offset_x = 2
+SmallLabel/constants/shadow_offset_y = 3
+SmallLabel/font_sizes/font_size = 16
+TierLabel/base_type = &"Label"
+TierLabel/colors/font_color = Color(1, 0.84, 0.12, 1)
+TierLabel/constants/outline_size = 10
+TierLabel/constants/shadow_offset_x = 4
+TierLabel/constants/shadow_offset_y = 5
+TierLabel/font_sizes/font_size = 30
+TimerLabel/base_type = &"Label"
+TimerLabel/colors/font_color = Color(1, 0.96, 0.85, 1)
+TimerLabel/constants/outline_size = 12
+TimerLabel/constants/shadow_offset_x = 4
+TimerLabel/constants/shadow_offset_y = 6
+TimerLabel/font_sizes/font_size = 54

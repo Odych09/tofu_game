@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bm6wkj1x4j1v4"]
+
+[ext_resource type="Texture2D" path="res://addons/dialfox/assets/mascot/fox_happy.png" id="1_happy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.16, 0.18, 0.22, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.12)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 8
+
+[node name="Toast" type="PanelContainer" unique_id=1143950338]
+visible = false
+top_level = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_toast")
+
+[node name="Row" type="HBoxContainer" parent="." unique_id=1305745912]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Mascot" type="TextureRect" parent="Row" unique_id=2051036679]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_happy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Message" type="Label" parent="Row" unique_id=1243088909]
+unique_name_in_owner = true
+layout_mode = 2

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DialogueSpeaker" format=3 uid="uid://bonmsjdyv1ckx"]
+
+[ext_resource type="Script" path="res://addons/dialfox/runtime/dialogue_speaker.gd" id="1_spk"]
+[ext_resource type="Texture2D" path="res://addons/dialfox/assets/mascot/fox_idle.png" id="2_idle"]
+[ext_resource type="Texture2D" path="res://addons/dialfox/assets/mascot/fox_wave.png" id="3_wave"]
+[ext_resource type="Texture2D" path="res://addons/dialfox/assets/mascot/fox_thinking.png" id="4_think"]
+[ext_resource type="Texture2D" path="res://addons/dialfox/assets/mascot/fox_happy.png" id="5_happy"]
+[ext_resource type="Texture2D" path="res://addons/dialfox/assets/mascot/fox_oops.png" id="6_oops"]
+
+[resource]
+script = ExtResource("1_spk")
+id = "fenn"
+display_name = "Fenn"
+color = Color(0.976, 0.58, 0.122, 1)
+notes = "DialFox's mascot. Used throughout the bundled teaching examples."
+blip_wave = 2
+blip_frequency = 520.0
+portraits = Dictionary[String, Texture2D]({
+"happy": ExtResource("5_happy"),
+"neutral": ExtResource("2_idle"),
+"oops": ExtResource("6_oops"),
+"thinking": ExtResource("4_think"),
+"wave": ExtResource("3_wave")
+})

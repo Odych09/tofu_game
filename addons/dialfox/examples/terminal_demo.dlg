@@ -1,0 +1,5 @@
+# @event sends a command to your game.
+Fenn: This line is normal dialogue.
+@event example_event hello
+Mr Dialogue: The event name and arguments are sent to your command handler.
+Fenn: In the editor preview, the command is shown in the output log.

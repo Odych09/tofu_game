@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueSpeaker" format=3 uid="uid://bccw6ivvogp8j"]
+
+[ext_resource type="Script" path="res://addons/dialfox/runtime/dialogue_speaker.gd" id="1_spk"]
+[ext_resource type="Texture2D" path="res://addons/dialfox/examples/portraits/mr_dialogue.svg" id="2_portrait"]
+
+[resource]
+script = ExtResource("1_spk")
+id = "mr_dialogue"
+display_name = "Mr Dialogue"
+color = Color(0.35, 0.68, 0.95, 1)
+notes = "The second teaching character in DialFox's examples."
+blip_frequency = 390.0
+portraits = Dictionary[String, Texture2D]({
+"neutral": ExtResource("2_portrait")
+})

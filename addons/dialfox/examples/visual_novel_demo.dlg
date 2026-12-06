@@ -1,0 +1,13 @@
+# Select the Visual Novel theme to try the stage.
+@bg dream_sky 0
+@show Fenn left wave
+@show mr_dialogue right neutral
+Fenn (happy): The @show command places characters on the stage.
+Mr Dialogue: The active speaker stays bright while the other character dims.
+Fenn: You can change the background with @bg.
+@fade black 0.6
+@bg night_room 0
+@unfade 0.6
+Mr Dialogue: Screen transitions work here too.
+@hide mr_dialogue
+Fenn: Use @hide to remove a character from the stage.

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DialogueSpeaker" format=3 uid="uid://b6vvgl28o8b75"]
+
+[ext_resource type="Script" uid="uid://bwu5uqtveqnqp" path="res://addons/dialfox/runtime/dialogue_speaker.gd" id="1_t21cl"]
+
+[resource]
+script = ExtResource("1_t21cl")
+id = "tofu"
+display_name = "Μcdaniel"
+color = Color(0.58872694, 1, 0.55, 1)
+blip_wave = 2
+blip_frequency = 520.0
+blip_pitch = 1.22
+blip_pitch_variance = 0.25
+blip_every = 1
+blip_volume_db = -11.0
+speed_multiplier = 0.9
+stage_scale = 1.01

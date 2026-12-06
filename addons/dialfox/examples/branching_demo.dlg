@@ -1,0 +1,13 @@
+# A small example of choices, labels, and jumps.
+Fenn: Choices begin with a question mark.
+? Which option should this example show?
+- Option A => option_a
+- Option B => option_b
+
+~ option_a
+Mr Dialogue: You selected Option A.
+=> end
+
+~ option_b
+Mr Dialogue: You selected Option B.
+=> end

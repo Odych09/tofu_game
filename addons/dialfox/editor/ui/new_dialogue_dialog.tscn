@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cdw4ktqmnijni"]
+
+[node name="NewDialogueDialog" type="ConfirmationDialog" unique_id=580268388]
+title = "New dialogue"
+size = Vector2i(760, 480)
+ok_button_text = "Create"
+
+[node name="Split" type="HSplitContainer" parent="." unique_id=386483637]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 752.0
+offset_bottom = 431.0
+
+[node name="TemplateList" type="ItemList" parent="Split" unique_id=1974948073]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 300)
+layout_mode = 2
+
+[node name="Details" type="VBoxContainer" parent="Split" unique_id=1343429128]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Details#Description" type="Label" parent="." unique_id=1974287166]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.7, 0.72, 0.78, 1)
+autowrap_mode = 3
+
+[node name="Details#Preview" type="TextEdit" parent="." unique_id=1099069570]
+unique_name_in_owner = true
+size_flags_vertical = 3
+editable = false

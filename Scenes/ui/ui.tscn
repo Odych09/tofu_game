@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dy6514psymot6"]
+
+[ext_resource type="PackedScene" uid="uid://0w7yeddvhn66" path="res://Scenes/ui/crt_overlay.tscn" id="1_5ldll"]
+
+[node name="Ui" type="CanvasLayer" unique_id=1828902472]
+
+[node name="CrtOverlay" parent="." unique_id=894020592 instance=ExtResource("1_5ldll")]

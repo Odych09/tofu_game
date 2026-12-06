@@ -1,0 +1,7 @@
+# Basic lines, moods, pauses, formatting, and text effects.
+Fenn (wave): This is a normal dialogue line.
+Mr Dialogue: Add a mood in parentheses to change the portrait.
+Fenn (happy): This is a [b]bold[/b] word and an [i]italic[/i] word.
+Mr Dialogue: Inline commands can pause the line: {wait 0.5} like this.
+Fenn: Text effects are easy too: [bounce]bounce[/bounce], [shiver]shiver[/shiver], [jelly]jelly[/jelly].
+Mr Dialogue (thinking): That's it. No extra setup is needed for these basics.

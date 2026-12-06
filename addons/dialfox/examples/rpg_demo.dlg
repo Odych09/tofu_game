@@ -1,0 +1,12 @@
+# Variables can be changed, displayed, and checked.
+@set score = 2
+Fenn: The starting score is {$score}.
+@set score += 1
+Mr Dialogue: After adding one, the score is {$score}.
+
+@if score >= 3 => passed
+Mr Dialogue: This line only appears if the condition is false.
+@end
+
+~ passed
+Fenn (happy): The condition is true, so the dialogue jumps here.
