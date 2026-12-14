@@ -1,12 +1,13 @@
 [gd_resource type="Resource" script_class="DialogueSpeaker" format=3 uid="uid://b6vvgl28o8b75"]
 
 [ext_resource type="Script" uid="uid://bwu5uqtveqnqp" path="res://addons/dialfox/runtime/dialogue_speaker.gd" id="1_t21cl"]
+[ext_resource type="Texture2D" uid="uid://b8fsqwueml1rx" path="res://Assets/characters/potrait_tofu.png" id="2_portrait"]
 
 [resource]
 script = ExtResource("1_t21cl")
 id = "tofu"
-display_name = "Μcdaniel"
-color = Color(0.58872694, 1, 0.55, 1)
+display_name = "Mcdaniel"
+color = Color(0.9261593, 0.8924882, 0.6533469, 1)
 blip_wave = 2
 blip_frequency = 520.0
 blip_pitch = 1.22
@@ -14,4 +15,7 @@ blip_pitch_variance = 0.25
 blip_every = 1
 blip_volume_db = -11.0
 speed_multiplier = 0.9
+portraits = Dictionary[String, Texture2D]({
+"neutral": ExtResource("2_portrait")
+})
 stage_scale = 1.01

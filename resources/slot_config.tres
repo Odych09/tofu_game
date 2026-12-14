@@ -1,0 +1,94 @@
+[gd_resource type="Resource" script_class="SlotConfig" format=3 uid="uid://hcro4tw4bshf"]
+
+[ext_resource type="Script" uid="uid://b7mxhp4k0hxdw" path="res://Scripts/core/slot_config.gd" id="1_config"]
+[ext_resource type="Script" uid="uid://bli4e3p4jbean" path="res://Scripts/core/slot_symbol.gd" id="2_symbol"]
+[ext_resource type="Script" uid="uid://b26uv21d7pe4t" path="res://Scripts/core/slot_prize.gd" id="3_prize"]
+[ext_resource type="Texture2D" uid="uid://cabg7ieumwn2p" path="res://Assets/slot/symbol_frog.png" id="t_frog"]
+[ext_resource type="Texture2D" uid="uid://d6yd73s1wqbr" path="res://Assets/slot/symbol_sauce.png" id="t_sauce"]
+[ext_resource type="Texture2D" uid="uid://clo6afe3fywyy" path="res://Assets/slot/symbol_scrap.png" id="t_scrap"]
+[ext_resource type="Texture2D" uid="uid://ev3j3f7l7y14" path="res://Assets/slot/symbol_seven.png" id="t_seven"]
+[ext_resource type="Texture2D" uid="uid://t45w8k7moyht" path="res://Assets/slot/symbol_skull.png" id="t_skull"]
+[ext_resource type="Texture2D" uid="uid://dy1vwodbwbnsy" path="res://Assets/slot/symbol_tofu.png" id="t_tofu"]
+
+[sub_resource type="Resource" id="Prize_scrap"]
+script = ExtResource("3_prize")
+symbol_id = &"scrap"
+weight = 10.0
+amount = 8
+banner_text = "THREE COINS!  +8 SCRAP"
+
+[sub_resource type="Resource" id="Prize_sauce"]
+script = ExtResource("3_prize")
+symbol_id = &"sauce"
+weight = 6.0
+reward = 1
+amount = 0
+item_variable = &"has_hot_sauce"
+item_name = "Hot Sauce"
+banner_text = "HOT STUFF!  YOU WON HOT SAUCE"
+
+[sub_resource type="Resource" id="Prize_tofu"]
+script = ExtResource("3_prize")
+symbol_id = &"tofu"
+weight = 5.0
+reward = 2
+amount = 2
+banner_text = "TOFU TRIO!  +2 FREE SPINS"
+
+[sub_resource type="Resource" id="Prize_frog"]
+script = ExtResource("3_prize")
+symbol_id = &"frog"
+weight = 3.0
+amount = 20
+banner_text = "DON RIBBIT SMILES!  +20 SCRAP"
+is_big_win = true
+
+[sub_resource type="Resource" id="Prize_seven"]
+script = ExtResource("3_prize")
+amount = 60
+banner_text = "JACKPOT!!!  +60 SCRAP"
+is_big_win = true
+achievement_id = &"jackpot"
+
+[sub_resource type="Resource" id="Prize_skull"]
+script = ExtResource("3_prize")
+symbol_id = &"skull"
+weight = 6.0
+reward = 3
+amount = 2
+banner_text = "FOOD POISONING!  -2 SCRAP"
+
+[sub_resource type="Resource" id="Symbol_seven"]
+script = ExtResource("2_symbol")
+id = &"seven"
+texture = ExtResource("t_seven")
+
+[sub_resource type="Resource" id="Symbol_tofu"]
+script = ExtResource("2_symbol")
+id = &"tofu"
+texture = ExtResource("t_tofu")
+
+[sub_resource type="Resource" id="Symbol_frog"]
+script = ExtResource("2_symbol")
+id = &"frog"
+texture = ExtResource("t_frog")
+
+[sub_resource type="Resource" id="Symbol_scrap"]
+script = ExtResource("2_symbol")
+id = &"scrap"
+texture = ExtResource("t_scrap")
+
+[sub_resource type="Resource" id="Symbol_sauce"]
+script = ExtResource("2_symbol")
+id = &"sauce"
+texture = ExtResource("t_sauce")
+
+[sub_resource type="Resource" id="Symbol_skull"]
+script = ExtResource("2_symbol")
+id = &"skull"
+texture = ExtResource("t_skull")
+
+[resource]
+script = ExtResource("1_config")
+symbols = Array[ExtResource("2_symbol")]([SubResource("Symbol_seven"), SubResource("Symbol_tofu"), SubResource("Symbol_frog"), SubResource("Symbol_scrap"), SubResource("Symbol_sauce"), SubResource("Symbol_skull")])
+prizes = Array[ExtResource("3_prize")]([SubResource("Prize_scrap"), SubResource("Prize_sauce"), SubResource("Prize_tofu"), SubResource("Prize_frog"), SubResource("Prize_seven"), SubResource("Prize_skull")])

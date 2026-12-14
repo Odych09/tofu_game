@@ -1,0 +1,286 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/ui/slot_reel.gd" id="1_scri"]
+
+[node name="SlotReel" type="Control"]
+custom_minimum_size = Vector2(170, 450)
+clip_contents = true
+mouse_filter = 2
+script = ExtResource("1_scri")
+offset_left = 0
+offset_top = 0
+offset_right = 170
+offset_bottom = 450
+
+[node name="Strip" type="Control" parent="."]
+mouse_filter = 2
+
+[node name="Cell0" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 0
+offset_right = 170
+offset_bottom = 150
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell1" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 150
+offset_right = 170
+offset_bottom = 300
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell2" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 300
+offset_right = 170
+offset_bottom = 450
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell3" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 450
+offset_right = 170
+offset_bottom = 600
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell4" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 600
+offset_right = 170
+offset_bottom = 750
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell5" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 750
+offset_right = 170
+offset_bottom = 900
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell6" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 900
+offset_right = 170
+offset_bottom = 1050
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell7" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 1050
+offset_right = 170
+offset_bottom = 1200
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell8" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 1200
+offset_right = 170
+offset_bottom = 1350
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell9" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 1350
+offset_right = 170
+offset_bottom = 1500
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell10" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 1500
+offset_right = 170
+offset_bottom = 1650
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell11" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 1650
+offset_right = 170
+offset_bottom = 1800
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell12" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 1800
+offset_right = 170
+offset_bottom = 1950
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell13" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 1950
+offset_right = 170
+offset_bottom = 2100
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell14" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 2100
+offset_right = 170
+offset_bottom = 2250
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell15" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 2250
+offset_right = 170
+offset_bottom = 2400
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell16" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 2400
+offset_right = 170
+offset_bottom = 2550
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell17" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 2550
+offset_right = 170
+offset_bottom = 2700
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell18" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 2700
+offset_right = 170
+offset_bottom = 2850
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell19" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 2850
+offset_right = 170
+offset_bottom = 3000
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell20" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 3000
+offset_right = 170
+offset_bottom = 3150
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell21" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 3150
+offset_right = 170
+offset_bottom = 3300
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell22" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 3300
+offset_right = 170
+offset_bottom = 3450
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell23" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 3450
+offset_right = 170
+offset_bottom = 3600
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell24" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 3600
+offset_right = 170
+offset_bottom = 3750
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell25" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 3750
+offset_right = 170
+offset_bottom = 3900
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell26" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 3900
+offset_right = 170
+offset_bottom = 4050
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell27" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 4050
+offset_right = 170
+offset_bottom = 4200
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell28" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 4200
+offset_right = 170
+offset_bottom = 4350
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cell29" type="TextureRect" parent="Strip"]
+offset_left = 0
+offset_top = 4350
+offset_right = 170
+offset_bottom = 4500
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

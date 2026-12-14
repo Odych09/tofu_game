@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueSpeaker" format=3 uid="uid://cnpxam06p8oaw"]
+
+[ext_resource type="Texture2D" uid="uid://mkupvj66v55s" path="res://Assets/bg/elevator/speaker.png" id="1_clxqv"]
+[ext_resource type="Script" uid="uid://bwu5uqtveqnqp" path="res://addons/dialfox/runtime/dialogue_speaker.gd" id="1_hcj36"]
+
+[resource]
+script = ExtResource("1_hcj36")
+id = "scientist_speaker"
+display_name = "Scientist(through speaker)"
+color = Color(0.41785955, 0.859375, 0.23834229, 1)
+blip_frequency = 332.0
+portraits = Dictionary[String, Texture2D]({
+"neutral": ExtResource("1_clxqv")
+})
+stage_scale = 0.99

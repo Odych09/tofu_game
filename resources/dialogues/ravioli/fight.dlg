@@ -1,0 +1,39 @@
+~ hit
+@event theme ravioli_bubble
+@if rv_hits == 1 => hit_one
+@if rv_hits == 2 => hit_two
+@if rv_hits == 3 => hit_three
+=> hit_more
+
+~ hit_one
+Ravioli (hurt): OW. Ow ow ow. Okay. Okay, that was a free sample.
+@end
+
+~ hit_two
+Ravioli (angry): Hey! Not the face! That's the face I do business with!
+@end
+
+~ hit_three
+Ravioli (sad): I'm gonna have a [i]bruise[/i], man. Who files a complaint for a bruise?
+@end
+
+~ hit_more
+Ravioli (hurt): I'm still standing. I'm just standing [i]sideways[/i].
+@end
+
+~ miss
+@event theme ravioli_flavor
+@speaker _
+Ravioli sidesteps with a speed that surprises both of you.
+@event theme ravioli_bubble
+Ravioli (laugh): Too slow, block! I once dodged a bus. A slow bus, but still.
+@end
+
+~ knocked_out
+@event theme ravioli_bubble
+Ravioli (hurt): ...You got me.
+Ravioli (sad): Guess... the corner's yours.
+@event theme ravioli_flavor
+@speaker _
+Ravioli slumps beside the bucket. For a moment, he looks completely still.
+@end

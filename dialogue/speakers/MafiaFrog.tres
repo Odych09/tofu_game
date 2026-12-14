@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DialogueSpeaker" format=3 uid="uid://cexmm1okq1h5n"]
+
+[ext_resource type="Script" uid="uid://bwu5uqtveqnqp" path="res://addons/dialfox/runtime/dialogue_speaker.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "frog"
+display_name = "The croackfather"
+color = Color(0.55, 0.85, 0.35, 1)
+blip_wave = 1
+blip_frequency = 150.0
+blip_pitch = 0.85
+blip_pitch_variance = 0.18
+blip_volume_db = -9.0
+speed_multiplier = 0.85
+side = 1

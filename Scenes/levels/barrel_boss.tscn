@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://btwqfbh70vi14"]
+
+[ext_resource type="Script" uid="uid://bn2max3ceqbnj" path="res://Scripts/boss/barrel_boss_level.gd" id="1_lij0f"]
+[ext_resource type="Texture2D" uid="uid://5hdcc204xeml" path="res://Assets/bg/lab/lab_bg.png" id="2_4ryjq"]
+[ext_resource type="TileSet" uid="uid://dl1v0m55pawos" path="res://resources/lab_tileset.tres" id="4_oxevi"]
+[ext_resource type="TileSet" uid="uid://bn18gydkb03xw" path="res://resources/sewer_tileset.tres" id="5_dfyhq"]
+[ext_resource type="TileSet" uid="uid://okq2lj83b47p" path="res://resources/city_tileset.tres" id="6_hbmgf"]
+[ext_resource type="PackedScene" uid="uid://dbgmc7sctu3su" path="res://Scenes/boss/lab_boss.tscn" id="7_yh6au"]
+[ext_resource type="PackedScene" uid="uid://dvdbb3myuldp5" path="res://Scenes/entities/player.tscn" id="11_o12as"]
+[ext_resource type="Script" uid="uid://bebjq0n6n4srf" path="res://Scripts/gameplay/level_manager.gd" id="13_3i6am"]
+[ext_resource type="PackedScene" uid="uid://dnw1dbwkmogid" path="res://Scenes/ui/hud.tscn" id="14_kl7vk"]
+[ext_resource type="AudioStream" uid="uid://dr068n0bmmop2" path="res://Audio/music/bossfight theme.ogg" id="16_akimc"]
+[ext_resource type="PackedScene" uid="uid://0w7yeddvhn66" path="res://Scenes/ui/crt_overlay.tscn" id="16_kochq"]
+[ext_resource type="Script" uid="uid://db1tq0x558u8" path="res://Scripts/ui/crt_overlay.gd" id="17_46e8u"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/pause_menu.tscn" id="18_qtpth"]
+[ext_resource type="PackedScene" uid="uid://dbss6erll77mo" path="res://Scenes/ui/results_screen.tscn" id="20_vvaii"]
+[ext_resource type="Script" uid="uid://bifd4wjg65g1u" path="res://Scripts/boss/boss_ui.gd" id="22_3yfkh"]
+[ext_resource type="FontFile" uid="uid://c2jw2561bmt8g" path="res://Assets/fonts/Funzytoon.ttf" id="23_rdvuj"]
+
+[sub_resource type="Animation" id="Animation_kgfh1"]
+length = 4.0
+loop_mode = 1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2sa6m"]
+_data = {
+&"glow": SubResource("Animation_kgfh1")
+}
+
+[sub_resource type="Animation" id="Animation_vq1ge"]
+length = 2.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Root/Banner:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 1.7, 2.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.9, 0.3, 0), Color(1, 0.9, 0.3, 1), Color(1, 0.9, 0.3, 1), Color(1, 0.9, 0.3, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Root/Banner:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.6, 1.6), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4eqf0"]
+_data = {
+&"banner": SubResource("Animation_vq1ge")
+}
+
+[node name="BarrelBoss" type="Node2D" unique_id=1415155926]
+script = ExtResource("1_lij0f")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1864066653]
+repeat_size = Vector2(1059.45, 596.945)
+repeat_times = 5
+
+[node name="WallSewer" type="Sprite2D" parent="Parallax2D" unique_id=356240665]
+position = Vector2(182.00009, 884)
+scale = Vector2(0.5527778, 0.55277777)
+texture = ExtResource("2_4ryjq")
+
+[node name="BackgroundAnimations" type="AnimationPlayer" parent="." unique_id=1720736533]
+libraries/ = SubResource("AnimationLibrary_2sa6m")
+autoplay = &"glow"
+
+[node name="Tiles" type="Node2D" parent="." unique_id=1722281914]
+scale = Vector2(2, 2)
+
+[node name="Lab" type="TileMapLayer" parent="Tiles" unique_id=1259436148]
+tile_set = ExtResource("4_oxevi")
+
+[node name="Sewer" type="TileMapLayer" parent="Tiles" unique_id=1168089414]
+tile_set = ExtResource("5_dfyhq")
+
+[node name="City" type="TileMapLayer" parent="Tiles" unique_id=1602936445]
+tile_set = ExtResource("6_hbmgf")
+
+[node name="Boss" parent="." unique_id=224840793 instance=ExtResource("7_yh6au")]
+position = Vector2(700, 400)
+
+[node name="Barrels" type="Node2D" parent="." unique_id=1492840393]
+
+[node name="Player" parent="." unique_id=2037634561 instance=ExtResource("11_o12as")]
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1092193772]
+position = Vector2(0, 892)
+
+[node name="ArenaCamera" type="Camera2D" parent="." unique_id=1886621171]
+position = Vector2(0, 706)
+
+[node name="LevelManager" type="Node" parent="." unique_id=387593304]
+script = ExtResource("13_3i6am")
+level_name = "THE BARREL RUN"
+player_path = NodePath("../Player")
+spawn_point_path = NodePath("../SpawnPoint")
+fall_death_y = 2100.0
+par_time = 90.0
+
+[node name="Hud" parent="." unique_id=1913937257 instance=ExtResource("14_kl7vk")]
+player_path = NodePath("../Player")
+
+[node name="CrtOverlay" parent="." unique_id=580726889 instance=ExtResource("16_kochq")]
+script = ExtResource("17_46e8u")
+player_path = NodePath("../Player")
+
+[node name="PauseMenu" parent="." unique_id=787131137 instance=ExtResource("18_qtpth")]
+
+[node name="ResultsScreen" parent="." unique_id=1513865649 instance=ExtResource("20_vvaii")]
+
+[node name="BossUi" type="CanvasLayer" parent="." unique_id=1025759946]
+layer = 5
+script = ExtResource("22_3yfkh")
+
+[node name="Root" type="Control" parent="BossUi" unique_id=591923121]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BossName" type="Label" parent="BossUi/Root" unique_id=495895711]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 8.0
+offset_right = 1440.0
+offset_bottom = 68.0
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.09, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("23_rdvuj")
+theme_override_font_sizes/font_size = 44
+text = "THE HEAD SCIENTIST"
+horizontal_alignment = 1
+
+[node name="Bar" type="ColorRect" parent="BossUi/Root" unique_id=927007837]
+layout_mode = 0
+offset_left = 504.0
+offset_top = 74.0
+offset_right = 1416.0
+offset_bottom = 114.0
+color = Color(0.04, 0.03, 0.09, 1)
+
+[node name="Fill" type="ColorRect" parent="BossUi/Root/Bar" unique_id=1545991399]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 906.0
+offset_bottom = 34.0
+color = Color(0.92, 0.3, 0.28, 1)
+
+[node name="Banner" type="Label" parent="BossUi/Root" unique_id=295543374]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_top = 380.0
+offset_right = 1920.0
+offset_bottom = 540.0
+pivot_offset = Vector2(960, 80)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.09, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("23_rdvuj")
+theme_override_font_sizes/font_size = 110
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BossUi" unique_id=287438104]
+libraries/ = SubResource("AnimationLibrary_4eqf0")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=654538820]
+stream = ExtResource("16_akimc")
+autoplay = true

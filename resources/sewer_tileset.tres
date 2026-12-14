@@ -1,0 +1,148 @@
+[gd_resource type="TileSet" format=3 uid="uid://bn18gydkb03xw"]
+
+[ext_resource type="Texture2D" uid="uid://cf3dgvfbsqt3g" path="res://Assets/enemies/spike.png" id="1_1l6f1"]
+[ext_resource type="Texture2D" uid="uid://b0mmincj7d4ja" path="res://Assets/tilesets/tileset_sewer.png" id="1_pctjt"]
+[ext_resource type="PackedScene" uid="uid://6bw3fo11f0co" path="res://Scenes/objects/collectible.tscn" id="3_pctjt"]
+[ext_resource type="PackedScene" path="res://Scenes/objects/breakable.tscn" id="4_1l6f1"]
+[ext_resource type="PackedScene" uid="uid://du0yycfs4f73h" path="res://Scenes/props/pipe.tscn" id="5_1l6f1"]
+[ext_resource type="PackedScene" uid="uid://chotm28i0ksjv" path="res://Scenes/objects/checkpoint.tscn" id="5_gth7j"]
+[ext_resource type="PackedScene" uid="uid://hnq7ncy61kvk" path="res://Scenes/objects/hazard.tscn" id="6_g0ive"]
+[ext_resource type="PackedScene" path="res://Scenes/objects/interact_zone.tscn" id="7_jvcm1"]
+[ext_resource type="PackedScene" path="res://Scenes/objects/launch_pad.tscn" id="8_10be5"]
+[ext_resource type="PackedScene" path="res://Scenes/objects/level_goal.tscn" id="9_bwn5b"]
+[ext_resource type="PackedScene" path="res://Scenes/objects/moving_platform.tscn" id="10_3nq4w"]
+[ext_resource type="PackedScene" uid="uid://cpvwnvwdj5okc" path="res://Scenes/objects/zipline.tscn" id="11_nc8qm"]
+[ext_resource type="PackedScene" path="res://Scenes/objects/block.tscn" id="12_gl5r8"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gth7j"]
+texture = ExtResource("1_1l6f1")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.9558945, -7.965769, 16, 16, -16, 16)
+0:0/0/custom_data_0 = true
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_b8qrx"]
+scenes/1/scene = ExtResource("3_pctjt")
+scenes/2/scene = ExtResource("5_gth7j")
+scenes/3/scene = ExtResource("6_g0ive")
+scenes/4/scene = ExtResource("7_jvcm1")
+scenes/5/scene = ExtResource("8_10be5")
+scenes/6/scene = ExtResource("9_bwn5b")
+scenes/7/scene = ExtResource("10_3nq4w")
+scenes/8/scene = ExtResource("11_nc8qm")
+scenes/9/scene = ExtResource("12_gl5r8")
+scenes/10/scene = ExtResource("4_1l6f1")
+scenes/11/scene = ExtResource("5_1l6f1")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pctjt"]
+texture = ExtResource("1_pctjt")
+texture_region_size = Vector2i(32, 32)
+9:0/0 = 0
+9:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+10:0/0 = 0
+10:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+11:0/0 = 0
+11:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+12:1/0 = 0
+12:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -16, 16, 16, -16, 16)
+13:1/0 = 0
+13:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, 16, -16, 16, -16, -16)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+6:2/0 = 0
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+8:2/0 = 0
+8:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+12:2/0 = 0
+12:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16)
+13:2/0 = 0
+13:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 16, -16, -16, 16, -16)
+14:2/0 = 0
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+4:3/0 = 0
+4:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+5:3/0 = 0
+6:3/0 = 0
+6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+8:3/0 = 0
+8:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+3:4/0 = 0
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+4:4/0 = 0
+4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+5:4/0 = 0
+5:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+6:4/0 = 0
+6:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+10:4/0 = 0
+10:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+4:5/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+10:9/0 = 0
+3:10/0 = 0
+4:10/0 = 0
+5:10/0 = 0
+6:10/0 = 0
+7:10/0 = 0
+8:10/0 = 0
+9:10/0 = 0
+3:11/0 = 0
+4:11/0 = 0
+5:11/0 = 0
+6:11/0 = 0
+7:11/0 = 0
+8:11/0 = 0
+12:4/0 = 0
+14:4/0 = 0
+13:4/0 = 0
+
+[resource]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+custom_data_layer_0/name = "hazard"
+custom_data_layer_0/type = 1
+sources/3 = SubResource("TileSetScenesCollectionSource_b8qrx")
+sources/4 = SubResource("TileSetAtlasSource_pctjt")
+sources/0 = SubResource("TileSetAtlasSource_gth7j")

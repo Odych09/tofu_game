@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bgpvl2dvhb2ur"]
+
+[ext_resource type="Texture2D" path="res://Assets/particles/Particle.png" id="1_lrx72"]
+
+[sub_resource type="Gradient" id="Gradient_osn54"]
+offsets = PackedFloat32Array(0, 0.518519, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.101961, 0.101961, 0.117647, 0.623529, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lw14o"]
+gradient = SubResource("Gradient_osn54")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xg6am"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1200, 800, 1)
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 0.05
+initial_velocity_max = 1.0
+angular_velocity_min = 0.05
+angular_velocity_max = 1.0
+orbit_velocity_min = 0.01
+orbit_velocity_max = 0.05
+gravity = Vector3(-6, -5, 0)
+radial_accel_min = 0.01
+radial_accel_max = 0.05
+scale_min = 0.01
+scale_max = 0.4
+color_ramp = SubResource("GradientTexture1D_lw14o")
+
+[node name="Particles" type="GPUParticles2D" unique_id=264237676]
+z_index = 50
+amount = 120
+texture = ExtResource("1_lrx72")
+lifetime = 15.0
+preprocess = 10.0
+speed_scale = 0.2
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_xg6am")

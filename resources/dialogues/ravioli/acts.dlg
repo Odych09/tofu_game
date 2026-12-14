@@ -1,0 +1,124 @@
+# Every ACT option. The variables rv_* are set up by the battle controller.
+# rv_trust goes up when McDaniel does something Ravioli actually likes. At 3 or more he accepts mercy.
+
+~ check
+@event theme ravioli_flavor
+@speaker _
+RAVIOLI - ATK 8 DEF 2
+Street rat. Self-employed. Mostly employed by his own confidence.
+@if rv_checked == 0 => check_hint
+@end
+
+~ check_hint
+@set rv_checked = 1
+He keeps patting his left pocket, like something in there has feelings.
+@end
+
+~ squeak
+@event theme ravioli_flavor
+@speaker _
+@set rv_squeaks += 1
+@if rv_squeaks == 1 => squeak_one
+@if rv_squeaks == 2 => squeak_two
+=> squeak_more
+
+~ squeak_one
+McDaniel squeaks. It sounds like a haunted door that is trying its best.
+@event sfx squeak_long
+@event theme ravioli_bubble
+Ravioli (surprised): Did you just do the [i]accent[/i]? You can't do the accent. That's [b]ours[/b].
+Ravioli (angry): Say it again. Slower. I wanna see what you did to it.
+@end
+
+~ squeak_two
+McDaniel squeaks again. Better. Somewhere above you, a pigeon winces.
+@event sfx squeak
+@event theme ravioli_bubble
+Ravioli (laugh): No no no, that's "hello." You just said "my knees are soup."
+Ravioli (sad): ...Still. Nobody ever tried before.
+@set rv_trust += 1
+@if rv_trust >= 3 => spare_hint
+@end
+
+~ squeak_more
+McDaniel squeaks. Ravioli answers, very quietly, in rat. You don't know the words. The tone was "thanks."
+@end
+
+~ business
+@event theme ravioli_flavor
+@speaker _
+@if rv_business > 0 => business_again
+@set rv_business = 1
+McDaniel gestures at the alley, then at Ravioli, then raises the eyebrows he doesn't have.
+@event theme ravioli_bubble
+Ravioli (surprised): You're asking about the [i]business[/i]? Nobody asks about the business.
+Ravioli (smug): Ravioli and Associates. Established last Tuesday. Core services: finding stuff, keeping stuff, and standing near stuff.
+Ravioli (sad): Staff is a little pigeon-heavy. Hiring's been slow.
+Ravioli (smug): But since you asked, Mc-Whatever. [shake]LOOK.[/shake]
+@event theme ravioli_flavor
+@speaker _
+Ravioli holds up a bottle cap like it's a crown jewel. It says COLA.
+Ravioli seems lighter. Heavily pigeon-adjacent, but lighter.
+@set rv_trust += 1
+@set rv_coin_seen = 1
+@if rv_trust >= 3 => spare_hint
+@end
+
+~ business_again
+Ravioli is mid-sentence about quarterly projections. You nod. He's thrilled. It's the same nod.
+@end
+
+~ flip
+@event theme ravioli_flavor
+@speaker _
+@set rv_flips += 1
+@if rv_flips == 1 => flip_one
+@if rv_flips == 2 => flip_two
+=> flip_more
+
+~ flip_one
+McDaniel attempts a flip. He is a cube. He tips over one face and lands upside down.
+@event theme ravioli_bubble
+Ravioli (laugh): HA! No — hold on —
+Ravioli (smug): ...do it again.
+@end
+
+~ flip_two
+McDaniel flips again. Face up this time. Pure luck, but a pigeon claps.
+@event theme ravioli_bubble
+Ravioli (surprised): ...Okay. That was good. That was [i]objectively[/i] good.
+Ravioli (sad): I can't even do that. I just fall over on purpose.
+@set rv_trust += 1
+@if rv_trust >= 3 => spare_hint
+@end
+
+~ flip_more
+McDaniel flips. The pigeons throw a bottle cap at him. It's the highest honor they have.
+@end
+
+~ coin
+@event theme ravioli_flavor
+@speaker _
+@if rv_coin_admired > 0 => coin_again
+@set rv_coin_admired = 1
+McDaniel leans in to admire the Coin. It's a bottle cap. McDaniel has the grace not to say so.
+@event theme ravioli_bubble
+Ravioli (surprised): ...You see it. You see the [i]sheen[/i].
+Ravioli (angry): Everyone says it's a cap. A [i]pigeon[/i] said that. To my face.
+Ravioli (sad): Everything I own, somebody else threw out first. That's fine. That's how it works.
+Ravioli (sad): But this one I [b]picked[/b].
+Ravioli (angry): Don't make it weird.
+@event theme ravioli_flavor
+@speaker _
+The Coin gleams. It's a bottle cap, but it gleams.
+@set rv_trust += 2
+@if rv_trust >= 3 => spare_hint
+@end
+
+~ coin_again
+McDaniel admires the Coin again. Ravioli polishes it on his shirt. He is not wearing a shirt.
+@end
+
+~ spare_hint
+Ravioli's guard is down. Mercy might actually work.
+@end

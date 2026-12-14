@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="DialogueTheme" format=3 uid="uid://bx0op7doorond"]
 
-[ext_resource type="Script" path="res://addons/dialfox/runtime/dialogue_theme.gd" id="1_theme"]
+[ext_resource type="Script" uid="uid://fgpngmrgtut5" path="res://addons/dialfox/runtime/dialogue_theme.gd" id="1_theme"]
 
 [resource]
 script = ExtResource("1_theme")

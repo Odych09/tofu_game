@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://cmiefors1nsmf"]
+
+[ext_resource type="Texture2D" uid="uid://djtsllvewd6wp" path="res://Assets/bg/elevator/overlay_elevator.png" id="1_pc862"]
+[ext_resource type="Script" uid="uid://dinu7vdctvxya" path="res://Scripts/levels/elevator.gd" id="1_wyc3y"]
+[ext_resource type="Texture2D" uid="uid://c8hbjj470fu4a" path="res://Assets/bg/elevator/bg_elevator.png" id="2_a1q2r"]
+[ext_resource type="PackedScene" uid="uid://0w7yeddvhn66" path="res://Scenes/ui/crt_overlay.tscn" id="3_a1q2r"]
+[ext_resource type="Script" uid="uid://bebjq0n6n4srf" path="res://Scripts/gameplay/level_manager.gd" id="5_hr1cl"]
+[ext_resource type="PackedScene" uid="uid://bgpvl2dvhb2ur" path="res://Scenes/particles/particles.tscn" id="28_56017"]
+[ext_resource type="Texture2D" uid="uid://krx4cuevvnpp" path="res://Assets/lights/light.png" id="29_2tdmb"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/pause_menu.tscn" id="30_wyc3y"]
+[ext_resource type="Texture2D" uid="uid://mkupvj66v55s" path="res://Assets/bg/elevator/speaker.png" id="31_vk214"]
+[ext_resource type="AudioStream" uid="uid://ccy42ulm2s6ev" path="res://Audio/music/elevator tofu.ogg" id="32_vk214"]
+[ext_resource type="AudioStream" uid="uid://e4ar0s8d22v3" path="res://Audio/sfx/anouncement.mp3" id="34_r86i6"]
+
+[ext_resource type="PackedScene" path="res://Scenes/entities/player.tscn" id="player_scene"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(2144, 74)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
+size = Vector2(196, 803)
+
+[sub_resource type="Gradient" id="Gradient_light_falloff"]
+offsets = PackedFloat32Array(0, 0.32, 1)
+colors = PackedColorArray(1, 1, 1, 0.78, 1, 1, 1, 0.2, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_light"]
+gradient = SubResource("Gradient_light_falloff")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0.98)
+
+[sub_resource type="Animation" id="Animation_r86i6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Speaker:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.436, 0.436)]
+}
+
+[sub_resource type="Animation" id="Animation_2w2h3"]
+resource_name = "talking_speaker"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Speaker:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.436, 0.436), Vector2(0.561, 0.561), Vector2(0.436, 0.436)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kjs3s"]
+_data = {
+&"RESET": SubResource("Animation_r86i6"),
+&"talking_speaker": SubResource("Animation_2w2h3")
+}
+
+[node name="Elevator" type="Node2D" unique_id=909896064]
+script = ExtResource("1_wyc3y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1829327120]
+z_index = -100
+texture = ExtResource("2_a1q2r")
+centered = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=639342526]
+position = Vector2(54, 156)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1656297633]
+position = Vector2(929, 846)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1702672085]
+position = Vector2(54, -708)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1523844852]
+position = Vector2(929, 846)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="CrtOverlay" parent="." unique_id=580726889 instance=ExtResource("3_a1q2r")]
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1660111212]
+position = Vector2(942, 838)
+
+[node name="LevelManager" type="Node" parent="." unique_id=1127666876]
+script = ExtResource("5_hr1cl")
+level_name = "elevator"
+player_path = NodePath("../Player")
+spawn_point_path = NodePath("../SpawnPoint")
+next_level_path = "res://Scenes/levels/city_level_2.tscn"
+main_menu_path = "uid://bxexvibd0tm3r"
+is_cutscene = true
+metadata/_custom_type_script = "uid://bebjq0n6n4srf"
+
+[node name="Player" parent="." unique_id=2037634561 groups=["player"] instance=ExtResource("player_scene")]
+position = Vector2(-187, -63)
+scale = Vector2(2, 2)
+[node name="Camera2D" parent="Player" index="6"]
+enabled = false
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=964270716]
+z_index = 30
+texture = ExtResource("1_pc862")
+centered = false
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=263810540]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1226183417]
+position = Vector2(286, 568)
+shape = SubResource("RectangleShape2D_13qdw")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D3" unique_id=170777372]
+position = Vector2(1594, 568)
+shape = SubResource("RectangleShape2D_13qdw")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1396189991]
+position = Vector2(961, 547)
+
+[node name="Particles" parent="." unique_id=264237676 instance=ExtResource("28_56017")]
+position = Vector2(989, 511)
+
+[node name="WarmCeilingBounce" type="PointLight2D" parent="." unique_id=130261770]
+position = Vector2(959, 203)
+scale = Vector2(4.0039063, 2.1894531)
+color = Color(1, 0.88, 0.72, 1)
+energy = 1.73
+texture = SubResource("GradientTexture2D_light")
+texture_scale = 3.34
+
+[node name="Light" type="Sprite2D" parent="." unique_id=39161644]
+light_mask = 0
+position = Vector2(977.00006, 120)
+scale = Vector2(0.924, 0.924)
+texture = ExtResource("29_2tdmb")
+
+[node name="PauseMenu" parent="." unique_id=1842327456 instance=ExtResource("30_wyc3y")]
+visible = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=41744151]
+stream = ExtResource("32_vk214")
+autoplay = true
+
+[node name="Speaker" type="Sprite2D" parent="." unique_id=1133385242]
+position = Vector2(1043, 486.00003)
+scale = Vector2(0.436, 0.436)
+texture = ExtResource("31_vk214")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=564443481]
+libraries/ = SubResource("AnimationLibrary_kjs3s")
+
+[node name="anouncement" type="AudioStreamPlayer2D" parent="." unique_id=1083944076]
+stream = ExtResource("34_r86i6")
+volume_db = 5.0

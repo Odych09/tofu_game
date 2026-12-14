@@ -1,14 +1,18 @@
 [gd_scene format=3 uid="uid://cpvwnvwdj5okc"]
 
 [ext_resource type="Script" uid="uid://c7kfnvpnlnm1x" path="res://Scripts/gameplay/zipline.gd" id="1_zip"]
+[ext_resource type="Texture2D" uid="uid://d246jmr65hhu0" path="res://Assets/other/wire.png" id="2_idaaq"]
+[ext_resource type="Texture2D" uid="uid://tgpcdx0ospqc" path="res://Assets/other/zipline_holder.png" id="3_rb82k"]
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_zip"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_zip"]
 resource_local_to_scene = true
-b = Vector2(1200, 300)
+radius = 52.0
+height = 1304.0
 
 [node name="Zipline" type="Area2D" unique_id=135424528]
 script = ExtResource("1_zip")
 cable_color = Color(0.24157673, 0.23900965, 0.31884158, 1)
+cable_width = 25.0
 
 [node name="Start" type="Marker2D" parent="." unique_id=1034946143]
 
@@ -16,23 +20,29 @@ cable_color = Color(0.24157673, 0.23900965, 0.31884158, 1)
 position = Vector2(1200, 300)
 
 [node name="GrabShape" type="CollisionShape2D" parent="." unique_id=521773213]
-shape = SubResource("SegmentShape2D_zip")
+shape = SubResource("CapsuleShape2D_zip")
 
 [node name="Cable" type="Line2D" parent="." unique_id=211142649]
+position = Vector2(-1, 0)
 points = PackedVector2Array(0, 0, 1200, 300)
-width = 6.0
+width = 25.0
 default_color = Color(0.24157673, 0.23900965, 0.31884158, 1)
+texture = ExtResource("2_idaaq")
+texture_mode = 1
+round_precision = 32
 
-[node name="StartPost" type="ColorRect" parent="." unique_id=1983793926]
-offset_left = -14.0
-offset_top = -14.0
-offset_right = 14.0
-offset_bottom = 14.0
-color = Color(0.45, 0.45, 0.55, 1)
+[node name="StartPost" type="TextureRect" parent="." unique_id=723866530]
+offset_left = -62.5
+offset_top = -62.5
+offset_right = 62.5
+offset_bottom = 62.5
+texture = ExtResource("3_rb82k")
+expand_mode = 1
 
-[node name="EndPost" type="ColorRect" parent="." unique_id=269078972]
-offset_left = 1186.0
-offset_top = 286.0
-offset_right = 1214.0
-offset_bottom = 314.0
-color = Color(0.45, 0.45, 0.55, 1)
+[node name="EndPost" type="TextureRect" parent="." unique_id=63822212]
+offset_left = 1137.5
+offset_top = 237.5
+offset_right = 1262.5
+offset_bottom = 362.5
+texture = ExtResource("3_rb82k")
+expand_mode = 1

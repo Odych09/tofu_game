@@ -1,0 +1,38 @@
+
+~ top
+Frog (neutral): Neutral. The default face. [b]Bold[/b], [i]italic[/i] and [u]underlined[/u] text.
+Frog (happy): Happy! With a gold tooth and rosy cheeks.
+Frog (angry): Angry. [shake]Shaking with rage.[/shake]
+Frog (sly): Sly. Half-lidded and very pleased with himself.
+Frog (surprised): Surprised! [bounce]Bouncing letters.[/bounce]
+Tofu: And I'm the tofu. I have one face and it is enough.
+Frog (neutral): Effects: [wave]wave[/wave] [tornado]tornado[/tornado] [rainbow]rainbow[/rainbow] [pulse]pulse[/pulse] [jelly]jelly[/jelly] [shiver]shiver[/shiver] [glitch]glitch[/glitch].
+Frog (sly): Pauses work too. {wait 0.5}Like this. {wait 0.5}And this.
+@shake 10 0.4
+Frog (angry): This line comes with a screen shake!
+@flash
+Frog (surprised): And a flash!
+~ wrap_test
+Frog (neutral): Now a very long line, to test how the box wraps and how the text fits when somebody writes a whole speech inside one dialogue box: the sewer is long, the pipes are old, the water is questionable, the mob is loyal, the pizza is mostly cardboard, and the tofu is, against all odds, still here.
+Frog (sly): Choices next, with long options so you can check the wrapping.
+? Pick one.
+- Short one => end_short
+- A medium length option that says a little more => end_medium
+- A very long option that goes on and on to check that the text wraps nicely inside the choice box without breaking the layout => end_long
+- Run the test again => restart
+
+~ end_short
+Frog (happy): Short and sweet. Test finished.
+@end
+
+~ end_medium
+Frog (happy): Medium. Test finished.
+@end
+
+~ end_long
+Frog (surprised): That one was really long. Test finished.
+@end
+
+~ restart
+Frog (neutral): Again, then. [shake]Brace yourself.[/shake]
+=> top

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b0sguhd4veovs"
+path="res://.godot/imported/rat fight.ogg-5694be61dccfdb0f877cc6f04d5c1ac4.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/music/rat fight.ogg"
+dest_files=["res://.godot/imported/rat fight.ogg-5694be61dccfdb0f877cc6f04d5c1ac4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

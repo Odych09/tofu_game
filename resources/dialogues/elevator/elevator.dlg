@@ -1,0 +1,26 @@
+
+scientist_speaker (happy): Good evening, [wave]valued passenger![/wave]
+
+scientist_speaker: If you have escaped from somewhere, please return immediately.
+
+scientist_speaker (thinking): Your creator misses you. {wait 0.4} Probably.
+
+scientist_speaker: Oh... and one more thing.
+
+scientist_speaker (sad): Linda... {wait 0.5} If you're listening, I still have the wedding photos.
+
+scientist_speaker (sad): Please come back. I miss what we had.
+
+tofu: [bounce]Skill issue.[/bounce]
+
+scientist_speaker (angry): EXCUSE ME?!
+
+scientist_speaker (angry): I AM OFFERING YOU A HOME AND A LOVING FAMILY!
+
+scientist_speaker (thinking): A-and by family, I mean... {wait 0.4} Well, me and you, McDaniel.
+
+scientist_speaker (sad): It's been very lonely.
+
+scientist_speaker (angry): [shake]JUST GET BACK HERE, YOU UNGRATEFUL TOFU![/shake]
+
+scientist_speaker (happy): Thank you for choosing Mad Science™. Have a wonderful day!

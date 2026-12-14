@@ -1,7 +1,4 @@
 extends Area2D
-## Test helper for the player controller. Stands in for an enemy, explosion or launcher
-## so you can try knockback, launches and bounces without building a combat system.
-## Touch it with the player to trigger it.
 
 enum Mode {
 	IMPULSE, # Adds "force" to the player's velocity, like an explosion.
@@ -10,9 +7,8 @@ enum Mode {
 }
 
 @export var mode := Mode.IMPULSE
-## Pixels per second. Negative x pushes left, negative y pushes up.
 @export var force := Vector2(-2200.0, -500.0)
-## How long the player can't steer sideways after being hit.
+@export var keep_horizontal_speed := true
 @export var input_lock_time := 0.15
 
 
@@ -21,7 +17,6 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	# The floor and walls also enter this area, only the player has these methods.
 	if not body.has_method("add_impulse"):
 		return
 
@@ -29,6 +24,9 @@ func _on_body_entered(body: Node2D) -> void:
 		Mode.IMPULSE:
 			body.add_impulse(force, input_lock_time)
 		Mode.LAUNCH:
-			body.launch(force, input_lock_time)
+			var launch_velocity := force
+			if keep_horizontal_speed:
+				launch_velocity.x += body.velocity.x
+			body.launch(launch_velocity, input_lock_time)
 		Mode.BOUNCE:
 			body.bounce_off_enemy()

@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/ui/interact_prompt.gd" id="1_scri"]
+[ext_resource type="Theme" path="res://resources/themes/ui_theme.tres" id="2_them"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.03, 0.05, 0.14, 0.96)
+border_color = Color(1, 0.93, 0.82, 1.0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(1, 0.84, 0.12, 1.0)
+border_color = Color(0, 0, 0, 1.0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="InteractPrompt" type="Node2D"]
+script = ExtResource("1_scri")
+
+[node name="Plate" type="PanelContainer" parent="."]
+offset_left = -100
+offset_top = -30
+offset_right = 100
+offset_bottom = 30
+mouse_filter = 2
+theme = ExtResource("2_them")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Margin" type="MarginContainer" parent="Plate"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Row" type="HBoxContainer" parent="Plate/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Badge" type="PanelContainer" parent="Plate/Margin/Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(44, 44)
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
+
+[node name="KeyLabel" type="Label" parent="Plate/Margin/Row/Badge"]
+theme = ExtResource("2_them")
+text = "E"
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.05, 0.03, 0.08, 1.0)
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_constants/outline_size = 0
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+
+[node name="TextLabel" type="Label" parent="Plate/Margin/Row"]
+theme = ExtResource("2_them")
+text = "TALK"
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(1, 0.96, 0.9, 1.0)
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/outline_size = 0

@@ -1,0 +1,141 @@
+
+@if met_frog => welcome_back
+
+Frog (neutral): [shake]So.[/shake] You're the little tofu everybody keeps whispering about.
+Tofu: ...whispering?
+Frog (sly): A block of poisoned bean curd walks out of the lab AND survives my sewer? {wait 0.4}That's news, kid.
+Frog (happy): The name is Croackfather. I run the pipes. Every drain, every puddle, every [wave]slightly suspicious[/wave] puddle.
+Tofu: I just wanted to leave.
+Frog (sly): Nobody just leaves. Sit down!
+@set met_frog = true
+=> menu
+
+~ welcome_back
+@if family => family_greeting
+Frog (happy): Look who came crawling back into my hideout.
+=> menu
+
+~ family_greeting
+Frog (surprised): You know the word? Then you're [b]famiglia[/b]!
+Frog (happy): Family pays half. Don't tell the other frogs.
+=> menu
+
+~ menu
+Frog (neutral): So. What do you need, kid?
+? What do you say?
+- Who are you, really? => about
+- Show me what you've got => shop
+- What's with the machine? => slots
+- Heard anything lately? => gossip
+- Nothing. I'm leaving. => leave
+
+~ about
+Frog (angry): You want to know who I am? I'm the guy whose pond the lab turned into a [shake]chemical swimming pool[/shake].
+Tofu: That's... awful.
+Frog (sly): They dump their failed experiments down my drain. Last month it was a sentient sandwich. {wait 0.4}Nice guy. Terrible with money.
+Frog (neutral): You, though. You're different. You're the first one that came out [i]angry[/i].
+Frog (sly): You are angry, right?
+? Well?
+- Very. => about_angry
+- I mostly want a snack. => about_snack
+
+~ about_angry
+Frog (happy): [b]That's[/b] what I like to hear. Keep that fire, kid.
+@set frog_favor += 1
+Frog (neutral): Don Ribbit remembers friends. Don Ribbit {wait 0.3}[i]also[/i] remembers enemies.
+=> menu
+
+~ about_snack
+Frog (surprised): A... snack? You're made of food.
+Tofu: Don't remind me.
+Frog (neutral): I respect the honesty. Fine. We'll start small.
+=> menu
+
+~ shop
+@if family => shop_family
+Frog (sly): Everything in my hideout has a price. And the price is always scrap.
+=> shop_list
+
+~ shop_family
+Frog (happy): For family? [b]Half price.[/b] Everything.
+=> shop_list
+
+~ shop_list
+Frog (neutral): You're carrying {$scrap} scrap right now.
+? What'll it be?
+- Jar of hot sauce ({$sauce_price} scrap) => buy_sauce
+- Lucky toothpick ({$pick_price} scrap) => buy_toothpick
+- Never mind => menu
+
+~ buy_sauce
+@if has_hot_sauce => already_sauce
+@if (scrap >= sauce_price) => sauce_ok
+Frog (angry): {$sauce_price} scrap, kid. You're [shiver]short[/shiver]. Come back when you can count.
+=> shop
+
+~ sauce_ok
+@calc scrap = scrap - sauce_price
+@set has_hot_sauce = true
+@event give_item Hot Sauce
+Frog (happy): Pleasure doing business! It's extra spicy. Don't ask what's in it.
+=> shop
+
+~ already_sauce
+Frog (neutral): You already have one. How much hot sauce can one tofu need?
+=> shop
+
+~ buy_toothpick
+@if has_toothpick => already_pick
+@if (scrap >= pick_price) => pick_ok
+Frog (angry): {$pick_price} scrap. That's not a hard number.
+=> shop
+
+~ pick_ok
+@calc scrap = scrap - pick_price
+@set has_toothpick = true
+@event give_item Lucky Toothpick
+Frog (happy): A real beauty. Chewed by three generations of my family.
+Tofu: Gross.
+Frog (sly): [b]Lucky[/b], kid. I said lucky.
+=> shop
+
+~ already_pick
+Frog (neutral): One toothpick per customer. House rules.
+=> shop
+
+~ slots
+Frog (sly): Ah, the machine. Three scrap a spin. Three sevens and you can buy this whole hideout.
+Frog (neutral): Mostly it gives you nothing. {wait 0.3}That's how I paid for the neon sign.
+@if family => slots_family
+=> menu
+
+~ slots_family
+Frog (happy): For family, it's cheaper. The odds, though? {wait 0.3}Family gets the [i]same[/i] odds.
+=> menu
+
+~ gossip
+@random gossip_one gossip_two gossip_three
+
+~ gossip_one
+Frog (sly): The city's crawling with security cameras now. Somebody up there is nervous.
+Frog (neutral): Stay low. {wait 0.3}Or don't. You're a tofu. You're already low.
+=> menu
+
+~ gossip_two
+Frog (surprised): Word is the lab hired a new head chemist. A guy who's never been wrong.
+Frog (sly): [wave]Funny[/wave], he's never been right either.
+=> menu
+
+~ gossip_three
+Frog (happy): My cousin runs the noodle stand by the city gate. Tell him Ribbit sent you.
+Frog (neutral): He'll give you a discount. {wait 0.3}Or he'll try to eat you. Fifty-fifty.
+=> menu
+
+~ leave
+@if frog_favor >= 1 => leave_friend
+Frog (neutral): Go on. Try not to get squashed.
+@end
+
+~ leave_friend
+Frog (happy): Watch your back, kid. And {wait 0.3}[b]keep that fire.[/b]
+@end

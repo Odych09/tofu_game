@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/menu/parts/tv_button.tscn" id="1_pack"]
+[ext_resource type="Theme" path="res://resources/themes/ui_theme.tres" id="2_them"]
+[ext_resource type="Script" path="res://Scripts/menu/worlds_page.gd" id="3_scri"]
+
+[node name="WorldsPage" type="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_them")
+script = ExtResource("3_scri")
+page_id = &"worlds"
+
+[node name="Heading" type="Label" parent="."]
+theme_type_variation = &"TvHeading"
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 24
+offset_bottom = 154
+grow_horizontal = 2
+horizontal_alignment = 1
+text = "SELECT WORLD"
+
+[node name="CardTrack" type="Control" parent="."]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 160
+offset_right = 1280
+offset_bottom = 770
+mouse_filter = 2
+
+[node name="LeftButton" type="Button" parent="."]
+unique_name_in_owner = true
+offset_left = 10
+offset_top = 400
+offset_right = 88
+offset_bottom = 510
+focus_mode = 0
+theme_type_variation = &"TvButton"
+text = "<"
+theme_override_font_sizes/font_size = 60
+
+[node name="RightButton" type="Button" parent="."]
+unique_name_in_owner = true
+offset_left = 1192
+offset_top = 400
+offset_right = 1270
+offset_bottom = 510
+focus_mode = 0
+theme_type_variation = &"TvButton"
+text = ">"
+theme_override_font_sizes/font_size = 60
+
+[node name="InfoLabel" type="Label" parent="."]
+theme_type_variation = &"TvBody"
+unique_name_in_owner = true
+offset_left = 160
+offset_top = 765
+offset_right = 1120
+offset_bottom = 835
+autowrap_mode = 3
+vertical_alignment = 1
+horizontal_alignment = 1
+text = "DESCRIPTION"
+
+[node name="ProgressLabel" type="Label" parent="."]
+theme_type_variation = &"TvHint"
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 832
+offset_right = 1280
+offset_bottom = 868
+horizontal_alignment = 1
+text = "WORLD 1 / 4"
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -70.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"TvHint"
+horizontal_alignment = 1
+text = "LEFT / RIGHT - BROWSE     ENTER - OPEN     ESC - BACK"

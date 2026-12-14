@@ -1,0 +1,27 @@
+~ spare_accepted
+@event theme ravioli_flavor
+@speaker _
+McDaniel offers mercy.
+@event theme ravioli_bubble
+Ravioli (surprised): Hold up. [i]Mercy[/i]? From you?
+Ravioli (sad): ...
+Ravioli (smug): Nah. Nah nah nah. You don't get to wrap this up before the finale.
+Ravioli (laugh): I've been practicing. It's a [wave]tradition[/wave]. I just made it a tradition.
+@end
+
+~ spare_refused
+@event theme ravioli_flavor
+@speaker _
+McDaniel spares Ravioli.
+@event theme ravioli_bubble
+Ravioli (angry): Spare [i]me[/i]? I haven't even done my signature move!
+Ravioli (smug): Can't spare the guy who's winning. That's just rude.
+@end
+
+~ flee
+@event theme ravioli_flavor
+@speaker _
+McDaniel tries to run. Ravioli is already there, holding a very small map.
+@event theme ravioli_bubble
+Ravioli (smug): Alley's one-way, block. I made it that way.
+@end

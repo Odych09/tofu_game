@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="CheatCatalog" format=3 uid="uid://b3r5rtmxlouai"]
+
+[ext_resource type="Script" uid="uid://ttommpjrs5dg" path="res://Scripts/core/cheat_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" uid="uid://n65b70tb4yq8" path="res://Scripts/core/cheat_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Cheat_tofu"]
+script = ExtResource("2_data")
+id = &"tofu"
+code = "tofu"
+title = "RAINBOW TOFU"
+description = "Tofu feels fabulous. Your colors never stop changing."
+hint = "What are you?"
+
+[sub_resource type="Resource" id="Cheat_code"]
+script = ExtResource("2_data")
+id = &"code"
+title = "CODE VISION"
+description = "Shows FPS, speed and movement state while you play."
+hint = "What this game is made of."
+
+[sub_resource type="Resource" id="Cheat_gambling"]
+script = ExtResource("2_data")
+id = &"gambling"
+code = "gambling"
+title = "HIGH ROLLER"
+description = "Instantly gives 5 free spins and 20 scrap. Works once."
+hint = "Don Ribbit's favorite hobby."
+kind = 1
+
+[sub_resource type="Resource" id="Cheat_mafia"]
+script = ExtResource("2_data")
+id = &"mafia"
+code = "mafia"
+title = "FAMILY DISCOUNT"
+description = "Everything at the frog's shop and slot machine costs half."
+hint = "Who runs the sewers?"
+
+[sub_resource type="Resource" id="Cheat_mcdaniel"]
+script = ExtResource("2_data")
+id = &"mcdaniel"
+code = "mcdaniel"
+title = "VHS MODE"
+description = "The whole game gets rewound onto a worn-out tape."
+hint = "The tofu's real name."
+
+[sub_resource type="Resource" id="Cheat_override"]
+script = ExtResource("2_data")
+id = &"override"
+code = "override"
+title = "IMMORTAL MODE"
+description = "Deaths do not count. Records and achievements are paused while ON."
+hint = "Take control away from the game."
+blocks_records = true
+
+[resource]
+script = ExtResource("1_catalog")
+cheats = Array[ExtResource("2_data")]([SubResource("Cheat_tofu"), SubResource("Cheat_code"), SubResource("Cheat_gambling"), SubResource("Cheat_mafia"), SubResource("Cheat_mcdaniel"), SubResource("Cheat_override")])

@@ -1,0 +1,130 @@
+~ final_choice
+@event theme ravioli_flavor
+@speaker _
+Ravioli sits down on a bucket, wheezing. The pigeons are asleep. He looks up at you.
+@event theme ravioli_bubble
+Ravioli (sad): So. That's the whole show. That's all I got.
+Ravioli: Go on, block. Do your thing.
+@event theme ravioli_flavor
+@speaker _
+? What will McDaniel do?
+- Spare Ravioli => spare
+- Strike Ravioli => hit
+
+~ spare
+@if rv_trust >= 3 => friends
+=> truce
+
+~ friends
+@set rv_was_spared = 1
+@event theme ravioli_flavor
+@speaker _
+McDaniel spares Ravioli.
+@event theme ravioli_bubble
+Ravioli (surprised): You — wait. You're sparing me? After the [i]carts[/i]?
+Ravioli (sad): Nobody spares me. They just... go around.
+Ravioli (smug): What's your name, block? Properly. I'm asking properly.
+Tofu: McDaniel.
+Ravioli (smug): McDonnell. Mick Daniels. Mc-Dan-yell.
+Tofu: ...McDaniel.
+Ravioli (surprised): ...McDaniel.
+Ravioli (laugh): Got it! Daniel, but with a [i]Mc[/i]. Nobody's gonna forget that.
+Ravioli (smug): Listen, McDaniel. The corner's still mine. But it's got a second chair now.
+Ravioli (smug): It's a bucket. It's not a good chair. It's [i]yours[/i].
+@if rv_ate_sandwich == 0 => sandwich_gift
+=> friends_end
+
+~ sandwich_gift
+@event theme ravioli_flavor
+@speaker _
+McDaniel pulls out the Half Sandwich and holds it out.
+@event theme ravioli_bubble
+Ravioli (surprised): That's for [i]me[/i]? You kept it? The whole fight?
+Ravioli (sad): ...I'm gonna go eat this in a corner and not talk about it.
+=> friends_end
+
+~ friends_end
+@event theme ravioli_flavor
+@speaker _
+Ravioli taps the Coin against McDaniel's head, once. It might be a knighting.
+@event theme ravioli_bubble
+Ravioli (sad): You know what? I think I like you, McDaniel.
+Ravioli (smug): Don't make me say it twice.
+=> poisoned_by_bite
+
+~ truce
+@set rv_was_spared = 1
+@event theme ravioli_flavor
+@speaker _
+McDaniel spares Ravioli.
+@event theme ravioli_bubble
+Ravioli (sad): Spare me? ...Yeah. Yeah, okay. I'm too tired to say no.
+Ravioli (angry): Don't think this makes us friends. We're [i]acquaintances[/i]. With a history. Of violence.
+Ravioli (smug): Go on. Take the alley. But if anybody asks, there's a guy here. Say it like it's scary.
+@event theme ravioli_flavor
+@speaker _
+Ravioli lets you pass. He pretends not to watch you leave.
+=> poisoned_by_bite
+
+~ hit
+@event theme ravioli_flavor
+@speaker _
+McDaniel strikes Ravioli. The exhausted rat barely manages to stay upright.
+@event theme ravioli_bubble
+Ravioli (hurt): ...Yeah. Okay. That's fair.
+Ravioli (sad): Tell the pigeons they're fired.
+=> poisoned_by_bite
+
+# Both choices lead here, but the bite happens for a different reason.
+~ poisoned_by_bite
+@set rv_outcome = ravioli_dead
+@if rv_was_spared == 0 => bite_after_fight
+=> bite_after_spare
+
+~ bite_after_spare
+@event theme ravioli_flavor
+@speaker _
+Ravioli edges closer, almost like he's going to say thank you.
+@event theme ravioli_bubble
+Ravioli (smug): Still think you smell like a snack...
+@event theme ravioli_flavor
+@speaker _
+He gives McDaniel a tiny, almost playful nibble.
+=> poison_reveal
+
+~ bite_after_fight
+@event theme ravioli_flavor
+@speaker _
+Ravioli makes one last desperate lunge and bites McDaniel.
+=> poison_reveal
+
+~ poison_reveal
+@event theme ravioli_bubble
+Ravioli (surprised): ...Huh?
+Ravioli (hurt): My mouth. It's burning.
+Ravioli (surprised): What... are you?
+@event theme ravioli_flavor
+@speaker _
+Ravioli staggers backward. His paws shake. He tries to say something else, but his legs give out.
+@event anim possum
+Ravioli collapses beside the bucket. He doesn't get back up.
+Tofu: Ravioli?
+Tofu: Hey. Get up.
+Tofu: ...Please.
+The bite barely left a mark on McDaniel. But Ravioli is dead.
+@event theme ravioli_bubble
+Tofu: I didn't want you dead.
+Tofu: I tried to spare you. I just wanted this to stop.
+Tofu: I don't want to kill people.
+Tofu: ...But I'm poisonous.
+@event shake big
+Tofu: [shake]The lab made me like this.[/shake]
+Tofu: They turned me into something that kills people just for getting close.
+Tofu: I never wanted this. I don't want anyone else to die because they touched me.
+Tofu: I'm going back there. Whoever did this to me is going to pay.
+Tofu: And they're going to tell me how to stop this before anyone else dies.
+@event theme ravioli_flavor
+@speaker _
+The Coin lies beside Ravioli's hand. It says COLA. It's just a bottle cap.
+It feels heavier than it ever did before.
+@end

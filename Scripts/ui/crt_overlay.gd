@@ -1,33 +1,50 @@
 extends CanvasLayer
 
 
-
 @export var player_path: NodePath
 
 @export var toggle_key: Key = KEY_F1
 @export var enabled_at_start := true
 @export var bounce_pulse_pixels := 2.5
-@export var dash_pulse_pixels := 1.2
+@export var punch_pulse_pixels := 1.4
 
 @onready var screen: ColorRect = $Screen
 
 var screen_material: ShaderMaterial
 var base_chroma: float = 0.0
 var pulse_tween: Tween
+var normal_values := {}
+
+const VHS_VALUES := {
+	"chroma_offset_px": 2.2,
+	"luma_smear_px": 3.0,
+	"jitter_px": 1.4,
+	"wobble_px": 2.0,
+	"tape_noise": 0.3,
+	"tape_lines": 0.4,
+	"roll_strength": 0.25,
+	"interlace_strength": 0.2,
+	"saturation": 1.3,
+}
 
 
 func _ready() -> void:
 	screen_material = screen.material as ShaderMaterial
 	base_chroma = screen_material.get_shader_parameter("chroma_offset_px")
-	screen.visible = enabled_at_start
+	for key in VHS_VALUES:
+		normal_values[key] = screen_material.get_shader_parameter(key)
+	screen.visible = enabled_at_start and SaveData.crt_enabled
+	Cheats.cheat_changed.connect(on_cheat_changed)
+	apply_vhs(Cheats.is_active(&"mcdaniel"))
 
 	var player := get_node_or_null(player_path)
 	if player == null:
 		return
 	if player.has_signal("wall_bounced"):
 		player.wall_bounced.connect(_on_wall_bounced)
-	if player.has_signal("dashed"):
-		player.dashed.connect(_on_dashed)
+	var punch := player.get_node_or_null("PunchController") as PunchController
+	if punch:
+		punch.punched.connect(_on_punched)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -35,8 +52,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		screen.visible = not screen.visible
 
 
-## Briefly splits the colors apart, then eases back to normal. Call it from anywhere
-## for your own impacts: get_node("CrtOverlay").pulse(2.0)
+func on_cheat_changed(id: StringName, is_on: bool) -> void:
+	if id == &"mcdaniel":
+		apply_vhs(is_on)
+
+
+func apply_vhs(is_on: bool) -> void:
+	var values := VHS_VALUES if is_on else normal_values
+	for key in values:
+		screen_material.set_shader_parameter(key, values[key])
+	base_chroma = values["chroma_offset_px"]
+	if is_on:
+		screen.visible = true
+
+
 func pulse(extra_pixels: float, duration := 0.3) -> void:
 	if not screen.visible:
 		return
@@ -48,15 +77,14 @@ func pulse(extra_pixels: float, duration := 0.3) -> void:
 
 
 func set_chroma(pixels: float) -> void:
-	# The shader limits this to 6, so clamp to stay inside its range.
 	screen_material.set_shader_parameter("chroma_offset_px", clampf(pixels, 0.0, 6.0))
 
 
 func _on_wall_bounced(impact_speed: float, _direction: float) -> void:
-	# Harder hits split the colors more.
 	var strength := clampf(impact_speed / 1500.0, 0.5, 1.0)
 	pulse(bounce_pulse_pixels * strength, 0.35)
 
 
-func _on_dashed(_direction: float) -> void:
-	pulse(dash_pulse_pixels, 0.2)
+func _on_punched(power: float, _direction: Vector2) -> void:
+	var strength := clampf(power / 1.5, 0.35, 1.0)
+	pulse(punch_pulse_pixels * strength, 0.22)

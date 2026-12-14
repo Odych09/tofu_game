@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://tij8qmcu8rog"]
+
+[ext_resource type="PackedScene" path="res://Scenes/npcs/npc.tscn" id="1_pack"]
+[ext_resource type="Texture2D" uid="uid://srmt1opt208q" path="res://Assets/enemies/mafia_frog.png" id="2_tigdp"]
+
+[node name="MafiaFrog" unique_id=2147188560 instance=ExtResource("1_pack")]
+dialogue_path = "res://resources/dialogues/mafia_frog/frog_talk.dlg"
+
+[node name="Sprite" parent="." index="0"]
+position = Vector2(-24.375, -60.950962)
+scale = Vector2(0.6335527, 0.6335527)
+texture = ExtResource("2_tigdp")
+offset = Vector2(0, -100)
+hframes = 1
+
+[node name="AnimationPlayer" parent="." index="1"]
+autoplay = &"idle"

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b3am422dec7sk"]
+
+[ext_resource type="Script" uid="uid://cfbi8bvj08qqb" path="res://Scripts/gameplay/slot_machine.gd" id="1_scri"]
+[ext_resource type="Texture2D" uid="uid://bn68gxvwo5a8g" path="res://Assets/other/SLOT_MACHINE.png" id="4_emd72"]
+[ext_resource type="PackedScene" path="res://Scenes/objects/interact_zone.tscn" id="4_pack"]
+[ext_resource type="PackedScene" uid="uid://cexd2bb60spyi" path="res://Scenes/ui/slot_machine_ui.tscn" id="5_pack"]
+
+[sub_resource type="Animation" id="Animation_14"]
+resource_name = "blink"
+length = 0.8
+loop_mode = 1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_15"]
+_data = {
+&"blink": SubResource("Animation_14")
+}
+
+[node name="SlotMachine" type="Node2D" unique_id=1974471721]
+script = ExtResource("1_scri")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=876172180]
+libraries/ = SubResource("AnimationLibrary_15")
+autoplay = &"blink"
+
+[node name="InteractZone" parent="." unique_id=2115039448 instance=ExtResource("4_pack")]
+prompt_text = "PLAY"
+
+[node name="SlotMachineUi" parent="." unique_id=784738344 instance=ExtResource("5_pack")]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1083644115]
+position = Vector2(-9.000009, -114.899994)
+scale = Vector2(0.392, 0.3919999)
+texture = ExtResource("4_emd72")

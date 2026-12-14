@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="DialogueTheme" format=3]
+[gd_resource type="Resource" script_class="DialogueTheme" format=3 uid="uid://btlmvj1b1htct"]
 
-[ext_resource type="Script" path="res://addons/dialfox/runtime/dialogue_theme.gd" id="1_theme"]
+[ext_resource type="Script" uid="uid://fgpngmrgtut5" path="res://addons/dialfox/runtime/dialogue_theme.gd" id="1_theme"]
 
 [resource]
 script = ExtResource("1_theme")
-box_color = Color(1.0, 0.93, 0.86, 1)
+box_color = Color(1, 0.93, 0.86, 1)
 border_color = Color(0.35, 0.12, 0.16, 1)
 inner_border_color = Color(0.98, 0.67, 0.45, 1)
 shadow_color = Color(0.35, 0.1, 0.1, 0.3)

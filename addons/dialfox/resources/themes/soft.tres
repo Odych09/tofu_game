@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="DialogueTheme" format=3]
+[gd_resource type="Resource" script_class="DialogueTheme" format=3 uid="uid://dsgiqmxoxv81a"]
 
-[ext_resource type="Script" path="res://addons/dialfox/runtime/dialogue_theme.gd" id="1_theme"]
+[ext_resource type="Script" uid="uid://fgpngmrgtut5" path="res://addons/dialfox/runtime/dialogue_theme.gd" id="1_theme"]
 
 [resource]
 script = ExtResource("1_theme")
@@ -8,14 +8,14 @@ box_color = Color(1, 0.96, 0.98, 1)
 border_color = Color(0.55, 0.4, 0.7, 1)
 border_width = 4
 corner_radius = 36
+inner_border_color = Color(1, 1, 1, 0)
+inner_border_width = 0
+inner_border_gap = 4
+shadow_offset = Vector2(6, 9)
 shadow_color = Color(0.3, 0.1, 0.4, 0.25)
+shadow_blur = 0
 text_color = Color(0.3, 0.2, 0.4, 1)
 cursor_color = Color(1, 0.4, 0.7, 1)
 cursor_outline_color = Color(0.55, 0.4, 0.7, 1)
 choice_selected_color = Color(0.85, 0.3, 0.6, 1)
 arrow_color = Color(1, 0.4, 0.7, 1)
-inner_border_color = Color(1, 1, 1, 0)
-inner_border_width = 0
-inner_border_gap = 4
-shadow_offset = Vector2(6, 9)
-shadow_blur = 0

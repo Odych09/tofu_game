@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/gameplay/ramp.gd" id="1_ykigb"]
+
+[node name="Ramp" type="StaticBody2D" unique_id=1341249390]
+script = ExtResource("1_ykigb")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=985686482]
+
+[node name="Visual" type="Polygon2D" parent="." unique_id=1214318411]

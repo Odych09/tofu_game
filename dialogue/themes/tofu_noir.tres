@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="DialogueTheme" format=3 uid="uid://doj3xs8ndi1gt"]
+
+[ext_resource type="Script" uid="uid://fgpngmrgtut5" path="res://addons/dialfox/runtime/dialogue_theme.gd" id="1_theme"]
+[ext_resource type="FontFile" uid="uid://c2jw2561bmt8g" path="res://Assets/fonts/Funzytoon.ttf" id="2_font"]
+
+[resource]
+script = ExtResource("1_theme")
+box_width = 0.94
+box_height = 270
+screen_margin = 28
+box_color = Color(0.03, 0.05, 0.14, 0.97)
+border_color = Color(1, 0.93, 0.82, 1)
+border_width = 6
+corner_radius = 14
+inner_border_color = Color(1, 0.84, 0.12, 1)
+inner_border_width = 3
+shadow_offset = Vector2(10, 12)
+shadow_color = Color(0, 0, 0, 0.9)
+shadow_blur = 0
+font = ExtResource("2_font")
+bold_font = ExtResource("2_font")
+font_size = 46
+text_color = Color(1, 0.96, 0.9, 1)
+text_shadow_color = Color(0, 0, 0, 0.85)
+text_shadow_offset = Vector2(3, 3)
+line_spacing = 2
+text_speed = 42.0
+name_font_size = 36
+portrait_size = 214
+portrait_frame = true
+portrait_nearest = true
+cursor = 1
+cursor_color = Color(1, 0.84, 0.12, 1)
+choice_selected_color = Color(1, 0.84, 0.12, 1)
+choice_layout = 1
+arrow_color = Color(1, 0.84, 0.12, 1)

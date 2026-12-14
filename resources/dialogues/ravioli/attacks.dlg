@@ -1,0 +1,34 @@
+# What Ravioli says right before each attack. Short and auto-advancing so the music keeps moving.
+~ MeatballSpecial
+@event theme ravioli_bubble
+Ravioli (smug, auto=1.2): Meatball Special. Limited time. Limited meat.
+@end
+
+~ PigeonSquad
+@event theme ravioli_bubble
+Ravioli (angry, auto=1.2): Fellas! Time to earn your crumbs.
+@end
+
+~ MousetrapBuffet
+@event theme ravioli_bubble
+Ravioli (smug, auto=1.3): You like cheese? Everybody likes cheese.
+@end
+
+~ SpaghettiSlap
+@event theme ravioli_bubble
+Ravioli (laugh, auto=1.3): This noodle has a license to slap. Don't make me show it.
+@end
+
+~ RollingCans
+@event theme ravioli_bubble
+Ravioli (smug, auto=1.2): You like jumping, right?
+Ravioli (laugh, auto=1.4): It's on the poster. [shake]JUMP, block.[/shake]
+@end
+
+# Played after an attack where McDaniel took no damage.
+# Keep this as a normal dialogue label so the battle controller always receives
+# dialogue_finished and can move on to the next turn/finale.
+~ dodged_all
+@event theme ravioli_bubble
+Ravioli (surprised, auto=1.2): Not a scratch? Who taught you that?
+@end

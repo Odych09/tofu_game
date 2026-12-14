@@ -1,0 +1,266 @@
+[gd_scene format=3 uid="uid://dbss6erll77mo"]
+
+[ext_resource type="Script" uid="uid://cchkvowqlv5qo" path="res://Scripts/ui/results_screen.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://dbo4hx425g414" path="res://resources/themes/ui_theme.tres" id="2_theme"]
+[ext_resource type="Shader" uid="uid://d0k7vfe25nca4" path="res://Scripts/shaders/grunge_panel.gdshader" id="6_grunge"]
+[ext_resource type="Shader" uid="uid://ntk8n3ifd1im" path="res://Scripts/shaders/spray_text.gdshader" id="7_spray"]
+[ext_resource type="Shader" uid="uid://bfxvbymfwk65o" path="res://Scripts/shaders/badge.gdshader" id="9_badge"]
+[ext_resource type="Script" uid="uid://bxximgygfr31b" path="res://Scripts/ui/grunge_rect.gd" id="11_gr"]
+
+[sub_resource type="ShaderMaterial" id="Mat_card"]
+resource_local_to_scene = true
+shader = ExtResource("6_grunge")
+shader_parameter/base_color = Color(0.1, 0.03, 0.07, 1)
+shader_parameter/grime_color = Color(0, 0, 0, 1)
+shader_parameter/edge_color = Color(1, 0.82, 0.12, 1)
+shader_parameter/edge_width = 12.0
+shader_parameter/edge_roughness = 4.0
+shader_parameter/wear = 0.65
+shader_parameter/grime = 0.6
+shader_parameter/noise_scale = 28.0
+shader_parameter/rect_size = Vector2(780, 469)
+shader_parameter/seed = 0.0
+
+[sub_resource type="ShaderMaterial" id="Mat_spray"]
+shader = ExtResource("7_spray")
+shader_parameter/breakup = 0.22
+shader_parameter/chunk_size = 9.0
+
+[sub_resource type="ShaderMaterial" id="Mat_rank"]
+resource_local_to_scene = true
+shader = ExtResource("9_badge")
+shader_parameter/fill_color = Color(1, 0.96, 0.85, 1)
+shader_parameter/ring_color = Color(1, 0.82, 0.12, 1)
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/radius = 0.44
+shader_parameter/outline_width = 0.035
+shader_parameter/ring_width = 0.07
+
+[node name="ResultsScreen" type="CanvasLayer" unique_id=1513865649]
+layer = 60
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="." unique_id=90181841]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Dim" type="ColorRect" parent="Root" unique_id=1989251196]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.01, 0.03, 0.85)
+
+[node name="Card" type="PanelContainer" parent="Root" unique_id=1457757821]
+custom_minimum_size = Vector2(780, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.01
+mouse_filter = 2
+theme_type_variation = &"ClearPanel"
+
+[node name="Bg" type="ColorRect" parent="Root/Card" unique_id=1573305759]
+material = SubResource("Mat_card")
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("11_gr")
+
+[node name="Margin" type="MarginContainer" parent="Root/Card" unique_id=1418592351]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 46
+theme_override_constants/margin_top = 34
+theme_override_constants/margin_right = 46
+theme_override_constants/margin_bottom = 34
+
+[node name="Box" type="VBoxContainer" parent="Root/Card/Margin" unique_id=447487418]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="Root/Card/Margin/Box" unique_id=2061609184]
+material = SubResource("Mat_spray")
+layout_mode = 2
+theme_type_variation = &"BigNumber"
+text = "LEVEL CLEAR"
+
+[node name="Rows" type="VBoxContainer" parent="Root/Card/Margin/Box" unique_id=1290762425]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TimeRow" type="HBoxContainer" parent="Root/Card/Margin/Box/Rows" unique_id=466322615]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/Card/Margin/Box/Rows/TimeRow" unique_id=1858339604]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SmallLabel"
+text = "TIME"
+
+[node name="Value" type="Label" parent="Root/Card/Margin/Box/Rows/TimeRow" unique_id=1005003446]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="ScoreRow" type="HBoxContainer" parent="Root/Card/Margin/Box/Rows" unique_id=1680353642]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/Card/Margin/Box/Rows/ScoreRow" unique_id=594102671]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SmallLabel"
+text = "SCORE"
+
+[node name="Value" type="Label" parent="Root/Card/Margin/Box/Rows/ScoreRow" unique_id=1246386048]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="BonusRow" type="HBoxContainer" parent="Root/Card/Margin/Box/Rows" unique_id=1508821475]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/Card/Margin/Box/Rows/BonusRow" unique_id=576185016]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SmallLabel"
+text = "TIME BONUS"
+
+[node name="Value" type="Label" parent="Root/Card/Margin/Box/Rows/BonusRow" unique_id=1136851900]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="ScrapRow" type="HBoxContainer" parent="Root/Card/Margin/Box/Rows" unique_id=1857039356]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/Card/Margin/Box/Rows/ScrapRow" unique_id=1718569259]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SmallLabel"
+text = "SCRAP"
+
+[node name="Value" type="Label" parent="Root/Card/Margin/Box/Rows/ScrapRow" unique_id=597583450]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="SmashRow" type="HBoxContainer" parent="Root/Card/Margin/Box/Rows" unique_id=1723220519]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/Card/Margin/Box/Rows/SmashRow" unique_id=673933605]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SmallLabel"
+text = "SMASHED"
+
+[node name="Value" type="Label" parent="Root/Card/Margin/Box/Rows/SmashRow" unique_id=411752901]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="DeathRow" type="HBoxContainer" parent="Root/Card/Margin/Box/Rows" unique_id=488890485]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/Card/Margin/Box/Rows/DeathRow" unique_id=1293786977]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SmallLabel"
+text = "DEATHS"
+
+[node name="Value" type="Label" parent="Root/Card/Margin/Box/Rows/DeathRow" unique_id=1499745714]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="FinalRow" type="HBoxContainer" parent="Root/Card/Margin/Box" unique_id=267650062]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/Card/Margin/Box/FinalRow" unique_id=1160188326]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TierLabel"
+text = "FINAL SCORE"
+
+[node name="Value" type="Label" parent="Root/Card/Margin/Box/FinalRow" unique_id=407563822]
+material = SubResource("Mat_spray")
+layout_mode = 2
+theme_type_variation = &"BigNumber"
+text = "0"
+horizontal_alignment = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Root/Card/Margin/Box" unique_id=761251441]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="NextButton" type="Button" parent="Root/Card/Margin/Box/Buttons" unique_id=423785090]
+layout_mode = 2
+text = "NEXT LEVEL"
+
+[node name="RetryButton" type="Button" parent="Root/Card/Margin/Box/Buttons" unique_id=1926624462]
+layout_mode = 2
+text = "RETRY"
+
+[node name="MenuButton" type="Button" parent="Root/Card/Margin/Box/Buttons" unique_id=353054619]
+layout_mode = 2
+text = "MENU"
+
+[node name="RankBadge" type="Control" parent="Root" unique_id=92180749]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 300.0
+offset_top = -290.0
+offset_right = 520.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Disc" type="ColorRect" parent="Root/RankBadge" unique_id=1044832776]
+material = SubResource("Mat_rank")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RankLabel" type="Label" parent="Root/RankBadge" unique_id=258453984]
+material = SubResource("Mat_spray")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"RankLabel"
+text = "S"
+horizontal_alignment = 1
+vertical_alignment = 1

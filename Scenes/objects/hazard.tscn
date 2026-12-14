@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://hnq7ncy61kvk"]
+
+[ext_resource type="Script" uid="uid://dvqpw7tg0shu7" path="res://Scripts/gameplay/hazard.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://bfmr6mxc17vr0" path="res://Scripts/shaders/hazard_stripes.gdshader" id="2_stripes"]
+
+[sub_resource type="RectangleShape2D" id="Shape_hazard"]
+resource_local_to_scene = true
+size = Vector2(36, 36)
+
+[sub_resource type="ShaderMaterial" id="Mat_hazard"]
+resource_local_to_scene = true
+shader = ExtResource("2_stripes")
+shader_parameter/color_a = Color(0.9, 0.13, 0.1, 1)
+shader_parameter/color_b = Color(0.07, 0.02, 0.05, 1)
+shader_parameter/stripe_count = 12.0
+shader_parameter/slant = 0.5
+shader_parameter/scroll_speed = 0.0
+
+[node name="Hazard" type="Area2D" unique_id=640790503]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1535922961]
+shape = SubResource("Shape_hazard")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=1676055742]
+material = SubResource("Mat_hazard")
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
+mouse_filter = 2

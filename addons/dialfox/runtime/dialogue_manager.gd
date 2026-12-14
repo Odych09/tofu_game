@@ -599,7 +599,7 @@ func _load_variables_file(path: String, overwrite: bool) -> bool:
 		return false
 	for k in data:
 		var v: Variant = data[k]
-		if v is float and is_equal_approx(v, roundf(v)) and not str(v).contains("."):
+		if v is float and is_equal_approx(v, roundf(v)):
 			v = int(v)
 		if overwrite or not variables.has(k):
 			variables[k] = v

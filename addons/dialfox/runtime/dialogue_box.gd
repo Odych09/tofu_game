@@ -1066,6 +1066,9 @@ func _show_choices() -> void:
 		var label := Label.new()
 		label.text = String(_options[i].get("text", ""))
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		label.custom_minimum_size = Vector2(0.0 if inside else 520.0, 0.0)
 		label.add_theme_font_size_override("font_size", font_size)
 		label.add_theme_font_override("font", style.get_font())
 		label.add_theme_color_override("font_outline_color", style.text_outline_color)
@@ -1197,7 +1200,10 @@ func _layout_floating_parts() -> void:
 		_tag.position = Vector2(_box.position.x + 34, y)
 		_tag.rotation = deg_to_rad(-2.0) if style.tilt_name_tag else 0.0
 	if _arrow.visible:
-		_arrow.position = _box.position + _box.size - Vector2(78, 52) + Vector2(0, sin(_t * 7.0) * 5.0)
+		var arrow_inset := Vector2(78, 52)
+		if _portrait_holder.visible and _hbox.get_child(_hbox.get_child_count() - 1) == _portrait_holder:
+			arrow_inset.x += _portrait_holder.size.x + _hbox.get_theme_constant("separation")
+		_arrow.position = _box.position + _box.size - arrow_inset + Vector2(0, sin(_t * 7.0) * 5.0)
 	if _choice_panel.visible:
 		match style.choice_layout:
 			DialogueTheme.ChoiceLayout.CENTERED:

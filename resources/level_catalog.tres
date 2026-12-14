@@ -1,0 +1,134 @@
+[gd_resource type="Resource" script_class="LevelCatalog" format=3 uid="uid://dk6l35obg3hg4"]
+
+[ext_resource type="Script" uid="uid://bff8wk00r8c3y" path="res://Scripts/core/level_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" uid="uid://d3b8lq5vetwi" path="res://Scripts/core/world_data.gd" id="2_world"]
+[ext_resource type="Script" uid="uid://bscu1tq0mscxl" path="res://Scripts/core/level_data.gd" id="3_level"]
+[ext_resource type="Texture2D" uid="uid://d35nm4aesh2pp" path="res://Assets/bg/sewer/wall_sewer.png" id="4_sewer"]
+[ext_resource type="Texture2D" uid="uid://cetltojuogy2l" path="res://Assets/cutscenes/intro_1.png" id="5_intro"]
+[ext_resource type="Texture2D" uid="uid://djj1rcrcnx1l0" path="res://Assets/bg/city/city_layer_01.png" id="6_city"]
+[ext_resource type="Texture2D" uid="uid://5hdcc204xeml" path="res://Assets/bg/lab/lab_bg.png" id="7_lab"]
+
+[sub_resource type="Resource" id="Level_intro"]
+script = ExtResource("3_level")
+display_name = "THE BEGINNING"
+scene_path = "res://Scenes/cutscenes/intro_gate.tscn"
+tint = Color(0.65, 0.62, 0.75, 1)
+thumbnail = ExtResource("5_intro")
+
+[sub_resource type="Resource" id="Level_sewer_1"]
+script = ExtResource("3_level")
+display_name = "THE BIG SEWER"
+scene_path = "res://Scenes/levels/big_sewer_level.tscn"
+tint = Color(0.18, 0.42, 0.38, 1)
+thumbnail = ExtResource("4_sewer")
+
+[sub_resource type="Resource" id="Level_sewer_2"]
+script = ExtResource("3_level")
+display_name = "THE DRAIN"
+scene_path = "res://Scenes/levels/sewer_level_2.tscn"
+tint = Color(0.45, 0.6, 0.3, 1)
+
+[sub_resource type="Resource" id="Level_hideout"]
+script = ExtResource("3_level")
+display_name = "FROG HIDEOUT"
+scene_path = "res://Scenes/levels/frog_hideout.tscn"
+tint = Color(0.3, 0.55, 0.25, 1)
+
+[sub_resource type="Resource" id="Level_city_1"]
+script = ExtResource("3_level")
+display_name = "DOWNTOWN ROOFTOPS"
+scene_path = "res://Scenes/levels/city_level.tscn"
+tint = Color(0.85, 0.45, 0.2, 1)
+thumbnail = ExtResource("6_city")
+
+[sub_resource type="Resource" id="Level_elevator"]
+script = ExtResource("3_level")
+display_name = "THE ELEVATOR"
+scene_path = "res://Scenes/levels/elevator.tscn"
+tint = Color(0.35, 0.3, 0.55, 1)
+
+[sub_resource type="Resource" id="Level_city_2"]
+script = ExtResource("3_level")
+display_name = "TOWER DROP"
+scene_path = "res://Scenes/levels/city_level_2.tscn"
+tint = Color(0.85, 0.45, 0.2, 1)
+
+[sub_resource type="Resource" id="Level_ravioli"]
+script = ExtResource("3_level")
+display_name = "THE MOUSE"
+scene_path = "res://Scenes/battle/ravioli_battle.tscn"
+tint = Color(0.55, 0.5, 0.65, 1)
+
+[sub_resource type="Resource" id="Level_preboss"]
+script = ExtResource("3_level")
+display_name = "THE LAST WARNING"
+scene_path = "res://Scenes/cutscenes/pre_bossfight_gate.tscn"
+tint = Color(0.7, 0.18, 0.2, 1)
+thumbnail = ExtResource("7_lab")
+
+[sub_resource type="Resource" id="Level_barrel_boss"]
+script = ExtResource("3_level")
+display_name = "THE BARREL RUN"
+scene_path = "res://Scenes/levels/barrel_boss.tscn"
+tint = Color(0.35, 0.75, 0.8, 1)
+
+[sub_resource type="Resource" id="World_intro"]
+script = ExtResource("2_world")
+display_name = "THE INTRO"
+description = "The story begins. Find out how it all started."
+tint = Color(0.65, 0.62, 0.75, 1)
+thumbnail = ExtResource("5_intro")
+levels = Array[ExtResource("3_level")]([SubResource("Level_intro")])
+
+[sub_resource type="Resource" id="World_sewer"]
+script = ExtResource("2_world")
+display_name = "THE SEWERS"
+subtitle = "CHAPTER 2"
+description = "Dark pipes, toxic water and a very powerful frog."
+tint = Color(0.18, 0.42, 0.38, 1)
+thumbnail = ExtResource("4_sewer")
+levels = Array[ExtResource("3_level")]([SubResource("Level_sewer_1"), SubResource("Level_sewer_2"), SubResource("Level_hideout")])
+
+[sub_resource type="Resource" id="World_city"]
+script = ExtResource("2_world")
+display_name = "THE CITY"
+subtitle = "CHAPTER 3"
+description = "Bright lights, big streets and a mouse waiting at the end."
+tint = Color(0.85, 0.45, 0.2, 1)
+thumbnail = ExtResource("6_city")
+levels = Array[ExtResource("3_level")]([SubResource("Level_city_1"), SubResource("Level_elevator"), SubResource("Level_city_2"), SubResource("Level_ravioli")])
+
+[sub_resource type="Resource" id="Resource_8hyrf"]
+script = ExtResource("3_level")
+display_name = "THE BARREL RUN"
+scene_path = "res://Scenes/levels/barrel_boss.tscn"
+tint = Color(0.35, 0.75, 0.8, 1)
+
+[sub_resource type="Resource" id="World_lab"]
+script = ExtResource("2_world")
+display_name = "THE LAB"
+subtitle = "CHAPTER 4"
+description = "Back where it all started. Time for the final fight."
+tint = Color(0.75, 0.15, 0.2, 1)
+thumbnail = ExtResource("7_lab")
+levels = Array[ExtResource("3_level")]([SubResource("Level_preboss"), SubResource("Resource_8hyrf")])
+
+[sub_resource type="Resource" id="Level_test"]
+script = ExtResource("3_level")
+display_name = "TEST LEVEL"
+scene_path = "res://Scenes/levels/test_level.tscn"
+tint = Color(0.3, 0.45, 0.55, 1)
+debug_only = true
+
+[sub_resource type="Resource" id="World_dev"]
+script = ExtResource("2_world")
+display_name = "DEV ROOM"
+subtitle = "DEBUG"
+description = "Test and alternate levels. Hidden in exported builds."
+debug_only = true
+levels = Array[ExtResource("3_level")]([SubResource("Level_test"), SubResource("Level_barrel_boss")])
+
+[resource]
+script = ExtResource("1_catalog")
+levels = Array[ExtResource("3_level")]([SubResource("Level_intro"), SubResource("Level_sewer_1"), SubResource("Level_sewer_2"), SubResource("Level_hideout"), SubResource("Level_city_1"), SubResource("Level_elevator"), SubResource("Level_city_2"), SubResource("Level_ravioli"), SubResource("Level_preboss"), SubResource("Level_barrel_boss")])
+worlds = Array[ExtResource("2_world")]([SubResource("World_intro"), SubResource("World_sewer"), SubResource("World_city"), SubResource("World_lab"), SubResource("World_dev")])

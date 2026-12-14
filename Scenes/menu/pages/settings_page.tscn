@@ -1,0 +1,140 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/menu/parts/setting_slider.tscn" id="1_pack"]
+[ext_resource type="PackedScene" path="res://Scenes/menu/parts/setting_toggle.tscn" id="2_pack"]
+[ext_resource type="Theme" path="res://resources/themes/ui_theme.tres" id="3_them"]
+[ext_resource type="Script" path="res://Scripts/menu/settings_page.gd" id="4_scri"]
+[ext_resource type="PackedScene" path="res://Scenes/menu/parts/tv_button.tscn" id="5_pack"]
+
+[node name="SettingsPage" type="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_them")
+script = ExtResource("4_scri")
+page_id = &"settings"
+
+[node name="Heading" type="Label" parent="."]
+theme_type_variation = &"TvHeading"
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 14
+offset_bottom = 144
+grow_horizontal = 2
+horizontal_alignment = 1
+text = "SETTINGS"
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+offset_left = 110
+offset_top = 150
+offset_right = 1170
+offset_bottom = 870
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Rows" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="MasterRow" parent="Scroll/Rows" instance=ExtResource("1_pack")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "MASTER VOLUME"
+
+[node name="MusicRow" parent="Scroll/Rows" instance=ExtResource("1_pack")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "MUSIC"
+
+[node name="SfxRow" parent="Scroll/Rows" instance=ExtResource("1_pack")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "SOUND FX"
+
+[node name="FullscreenRow" parent="Scroll/Rows" instance=ExtResource("2_pack")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "FULLSCREEN"
+
+[node name="CrtRow" parent="Scroll/Rows" instance=ExtResource("2_pack")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "CRT FILTER"
+
+[node name="MicRow" parent="Scroll/Rows" instance=ExtResource("2_pack")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "MICROPHONE"
+
+[node name="MicSensitivityRow" parent="Scroll/Rows" instance=ExtResource("1_pack")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "MIC SENSITIVITY"
+
+[node name="MicMeterRow" type="HBoxContainer" parent="Scroll/Rows"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+theme_override_constants/separation = 24
+
+[node name="MeterLabel" type="Label" parent="Scroll/Rows/MicMeterRow"]
+theme_type_variation = &"TvSettingLabel"
+layout_mode = 2
+custom_minimum_size = Vector2(380, 0)
+vertical_alignment = 1
+text = "MIC LEVEL"
+
+[node name="MicMeter" type="ProgressBar" parent="Scroll/Rows/MicMeterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+custom_minimum_size = Vector2(0, 32)
+max_value = 1.0
+step = 0.01
+show_percentage = false
+
+[node name="MicStatusLabel" type="Label" parent="Scroll/Rows"]
+theme_type_variation = &"TvHint"
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+text = "MIC STATUS"
+
+[node name="Actions" type="HBoxContainer" parent="Scroll/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CalibrateButton" parent="Scroll/Rows/Actions" instance=ExtResource("5_pack")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 68)
+text = "CALIBRATE MIC"
+theme_override_font_sizes/font_size = 38
+
+[node name="BackButton" parent="Scroll/Rows/Actions" instance=ExtResource("5_pack")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 68)
+text = "BACK"
+theme_override_font_sizes/font_size = 38
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -70.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"TvHint"
+horizontal_alignment = 1
+text = "UP / DOWN - MOVE     LEFT / RIGHT - CHANGE     ESC - BACK"

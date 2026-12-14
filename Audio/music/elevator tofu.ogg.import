@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ccy42ulm2s6ev"
+path="res://.godot/imported/elevator tofu.ogg-b06a190fcedbb6780b7d3f32990d3ea2.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/music/elevator tofu.ogg"
+dest_files=["res://.godot/imported/elevator tofu.ogg-b06a190fcedbb6780b7d3f32990d3ea2.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

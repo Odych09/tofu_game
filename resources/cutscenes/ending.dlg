@@ -1,0 +1,12 @@
+@event cutscene_frame ending_1 0.55
+
+@event cutscene_frame ending_2
+@event cutscene_sfx land
+SCIENTIST: Ow.
+
+@event cutscene_frame ending_3
+@event cutscene_sfx wall_bounce
+@event cutscene_frame ending_4 1
+@event cutscene_frame ending_5 1
+@event cutscene_frame ending_6 1
+@event cutscene_frame ending_7 1

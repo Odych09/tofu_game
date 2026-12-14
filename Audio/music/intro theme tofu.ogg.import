@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cy22t6siebw1s"
+path="res://.godot/imported/intro theme tofu.ogg-03be1df879f5a6ec445e5400b9fb7e18.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/music/intro theme tofu.ogg"
+dest_files=["res://.godot/imported/intro theme tofu.ogg-03be1df879f5a6ec445e5400b9fb7e18.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

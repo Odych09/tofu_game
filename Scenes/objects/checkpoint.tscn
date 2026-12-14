@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://chotm28i0ksjv"]
+
+[ext_resource type="Script" uid="uid://4dgp70dreqx4" path="res://Scripts/gameplay/checkpoint.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://wwvgb2igoqra" path="res://Assets/other/checkpoint.png" id="2_3myyp"]
+
+[sub_resource type="RectangleShape2D" id="Shape_check"]
+resource_local_to_scene = true
+size = Vector2(80, 220)
+
+[node name="Checkpoint" type="Area2D" unique_id=283597750]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1021880966]
+position = Vector2(0, -110)
+shape = SubResource("Shape_check")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=654474222]
+position = Vector2(3, -132)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_3myyp")

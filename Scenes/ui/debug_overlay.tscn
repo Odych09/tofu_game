@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/ui/debug_overlay.gd" id="1_scri"]
+[ext_resource type="Theme" path="res://resources/themes/ui_theme.tres" id="2_them"]
+
+[node name="DebugOverlay" type="CanvasLayer"]
+layer = 120
+script = ExtResource("1_scri")
+visible = false
+
+[node name="InfoLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 420.0
+offset_bottom = 220.0
+mouse_filter = 2
+theme = ExtResource("2_them")
+text = "FPS"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.4, 1, 0.5, 1.0)
+theme_override_constants/outline_size = 10

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cwhas4teryend"
+path="res://.godot/imported/tutorial tofu.ogg-94349e21d27c93df45b20c757b68032d.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/music/tutorial tofu.ogg"
+dest_files=["res://.godot/imported/tutorial tofu.ogg-94349e21d27c93df45b20c757b68032d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

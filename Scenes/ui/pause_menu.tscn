@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" uid="uid://dbo4hx425g414" path="res://resources/themes/ui_theme.tres" id="2_theme"]
+[ext_resource type="Shader" uid="uid://d0k7vfe25nca4" path="res://Scripts/shaders/grunge_panel.gdshader" id="6_grunge"]
+[ext_resource type="Shader" uid="uid://ntk8n3ifd1im" path="res://Scripts/shaders/spray_text.gdshader" id="7_spray"]
+[ext_resource type="Script" uid="uid://bxximgygfr31b" path="res://Scripts/ui/grunge_rect.gd" id="11_gr"]
+[ext_resource type="Script" uid="uid://bw6wc5mv1fgxf" path="res://Scripts/ui/pause_menu.gd" id="1_script"]
+
+[sub_resource type="ShaderMaterial" id="Mat_spray"]
+shader = ExtResource("7_spray")
+shader_parameter/breakup = 0.22
+shader_parameter/chunk_size = 9.0
+
+[sub_resource type="ShaderMaterial" id="Mat_card"]
+resource_local_to_scene = true
+shader = ExtResource("6_grunge")
+shader_parameter/base_color = Color(0.1, 0.03, 0.07, 1)
+shader_parameter/grime_color = Color(0, 0, 0, 1)
+shader_parameter/edge_color = Color(1, 0.82, 0.12, 1)
+shader_parameter/edge_width = 12.0
+shader_parameter/edge_roughness = 4.0
+shader_parameter/wear = 0.65
+shader_parameter/grime = 0.6
+shader_parameter/noise_scale = 28.0
+
+[node name="PauseMenu" type="CanvasLayer"]
+script = ExtResource("1_script")
+layer = 50
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.01, 0.03, 0.7)
+
+[node name="Card" type="PanelContainer" parent="Root"]
+theme_type_variation = &"ClearPanel"
+mouse_filter = 2
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.015
+
+[node name="Bg" type="ColorRect" parent="Root/Card"]
+script = ExtResource("11_gr")
+material = SubResource("Mat_card")
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/Card"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 40
+
+[node name="Box" type="VBoxContainer" parent="Root/Card/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Root/Card/Margin/Box"]
+material = SubResource("Mat_spray")
+layout_mode = 2
+horizontal_alignment = 1
+theme_type_variation = &"BigNumber"
+text = "PAUSED"
+
+[node name="ResumeButton" type="Button" parent="Root/Card/Margin/Box"]
+layout_mode = 2
+text = "RESUME"
+
+[node name="RestartButton" type="Button" parent="Root/Card/Margin/Box"]
+layout_mode = 2
+text = "RESTART"
+
+[node name="MenuButton" type="Button" parent="Root/Card/Margin/Box"]
+layout_mode = 2
+text = "QUIT TO MENU"

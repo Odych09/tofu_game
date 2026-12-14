@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/cutscenes/cutscene_gate.gd" id="1_gate"]
+
+[node name="IntroGate" type="Node"]
+script = ExtResource("1_gate")
+cutscene_name = &"intro"
+next_scene_path = "res://Scenes/levels/big_sewer_level.tscn"

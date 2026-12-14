@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/gameplay/breakable.gd" id="1_script"]
+[ext_resource type="Script" path="res://Scripts/ui/grunge_rect.gd" id="2_gr"]
+[ext_resource type="Shader" path="res://Scripts/shaders/grunge_panel.gdshader" id="3_sh"]
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+resource_local_to_scene = true
+size = Vector2(60, 200)
+
+[sub_resource type="RectangleShape2D" id="Shape_reach"]
+resource_local_to_scene = true
+size = Vector2(200, 340)
+
+[sub_resource type="ShaderMaterial" id="Mat_break"]
+resource_local_to_scene = true
+shader = ExtResource("3_sh")
+shader_parameter/base_color = Color(0.35, 0.12, 0.1, 1)
+shader_parameter/grime_color = Color(0, 0, 0, 1)
+shader_parameter/edge_color = Color(0.9, 0.13, 0.1, 1)
+shader_parameter/edge_width = 6.0
+shader_parameter/edge_roughness = 5.0
+shader_parameter/wear = 0.9
+shader_parameter/grime = 0.7
+shader_parameter/noise_scale = 30.0
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Breakable" type="StaticBody2D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(30, 100)
+shape = SubResource("Shape_body")
+
+[node name="Visual" type="ColorRect" parent="."]
+script = ExtResource("2_gr")
+material = SubResource("Mat_break")
+offset_right = 60.0
+offset_bottom = 200.0
+mouse_filter = 2
+
+[node name="ReachArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ReachArea"]
+position = Vector2(30, 100)
+shape = SubResource("Shape_reach")
+
+[node name="Debris" type="CPUParticles2D" parent="."]
+position = Vector2(30, 100)
+emitting = false
+amount = 28
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(30, 100)
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 1400)
+initial_velocity_min = 250.0
+initial_velocity_max = 800.0
+scale_amount_min = 5.0
+scale_amount_max = 13.0
+color = Color(0.75, 0.2, 0.15, 1)
+color_ramp = SubResource("Gradient_fade")

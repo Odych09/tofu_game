@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://fk6l38ekrdka"]
+
+[ext_resource type="Script" uid="uid://b5ift2gibitpo" path="res://Scripts/ui/screen_wipe.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://b8pxq6o33riv" path="res://Scripts/shaders/wipe.gdshader" id="2_wipe"]
+[ext_resource type="Theme" uid="uid://dbo4hx425g414" path="res://resources/themes/ui_theme.tres" id="3_cu7f8"]
+
+[sub_resource type="ShaderMaterial" id="Mat_wipe"]
+resource_local_to_scene = true
+shader = ExtResource("2_wipe")
+shader_parameter/progress = 0.0
+shader_parameter/reveal = 0.0
+shader_parameter/fill_color = Color(0.1, 0.03, 0.07, 1)
+shader_parameter/edge_color = Color(1, 0.82, 0.12, 1)
+shader_parameter/slant = 0.35
+shader_parameter/edge_width = 0.04
+
+[node name="ScreenWipe" type="CanvasLayer" unique_id=789604980]
+layer = 90
+script = ExtResource("1_script")
+
+[node name="Wipe" type="ColorRect" parent="." unique_id=1860480290]
+material = SubResource("Mat_wipe")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_cu7f8")

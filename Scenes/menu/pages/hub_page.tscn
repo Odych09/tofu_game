@@ -1,0 +1,133 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://resources/themes/ui_theme.tres" id="1_them"]
+[ext_resource type="Script" path="res://Scripts/menu/hub_page.gd" id="2_scri"]
+[ext_resource type="PackedScene" path="res://Scenes/menu/parts/tv_button.tscn" id="3_pack"]
+[ext_resource type="Texture2D" path="res://Assets/characters/potrait_tofu.png" id="4_text"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.17, 0.09, 0.1, 1.0)
+border_color = Color(1, 0.93, 0.82, 1.0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.8)
+shadow_size = 1
+shadow_offset = Vector2(10, 12)
+
+[node name="HubPage" type="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_them")
+script = ExtResource("2_scri")
+page_id = &"hub"
+back_page_id = &""
+
+[node name="Title" type="Label" parent="."]
+theme_type_variation = &"TitleLabel"
+offset_left = 60
+offset_top = 40
+offset_right = 1220
+offset_bottom = 160
+theme_override_colors/font_color = Color(1, 0.84, 0.12, 1.0)
+theme_override_font_sizes/font_size = 92
+text = "TOFU OVERDRIVE"
+
+[node name="Tagline" type="Label" parent="."]
+offset_left = 66
+offset_top = 150
+offset_right = 666
+offset_bottom = 210
+theme_override_colors/font_color = Color(0.95, 0.3, 0.12, 1.0)
+theme_override_font_sizes/font_size = 40
+text = "CRANK IT TO 11"
+
+[node name="Buttons" type="VBoxContainer" parent="."]
+offset_left = 60
+offset_top = 250
+offset_right = 640
+offset_bottom = 850
+theme_override_constants/separation = 14
+
+[node name="PlayButton" parent="Buttons" instance=ExtResource("3_pack")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "PLAY"
+
+[node name="SettingsButton" parent="Buttons" instance=ExtResource("3_pack")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SETTINGS"
+
+[node name="AchievementsButton" parent="Buttons" instance=ExtResource("3_pack")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ACHIEVEMENTS"
+
+[node name="CodesButton" parent="Buttons" instance=ExtResource("3_pack")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "CODES"
+
+[node name="QuitButton" parent="Buttons" instance=ExtResource("3_pack")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "QUIT"
+
+[node name="PortraitFrame" type="Panel" parent="."]
+unique_name_in_owner = true
+offset_left = 700
+offset_top = 250
+offset_right = 1200
+offset_bottom = 590
+rotation = 0.0523599
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="Portrait" type="TextureRect" parent="PortraitFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 14.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = -14.0
+texture = ExtResource("4_text")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="StatsLabel" type="Label" parent="."]
+theme_type_variation = &"SmallLabel"
+unique_name_in_owner = true
+offset_left = 710
+offset_top = 650
+offset_right = 1230
+offset_bottom = 750
+theme_override_colors/font_color = Color(0.75, 0.65, 0.6, 1.0)
+theme_override_font_sizes/font_size = 30
+text = "STATS"
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -70.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"TvHint"
+horizontal_alignment = 1
+text = "ARROWS - MOVE     ENTER - SELECT     ESC - TV OFF"

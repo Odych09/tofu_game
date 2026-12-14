@@ -1,0 +1,18 @@
+@event cutscene_frame pre-bossfight_1
+SCIENTIST: Oh, man… This is why my ex-wife left me… I can’t do anything right…
+
+@event cutscene_frame pre-bossfight_2
+SCIENTIST: Ah, you came back! Finally-
+
+@event cutscene_frame pre-bossfight_3
+SCIENTIST: Wait, why? What’s the catch? Why are you back?
+
+@event cutscene_frame pre-bossfight_4
+SCIENTIST: To taunt me? Laugh at me while I’m at my lowest? Typical. First my wife leaves me and takes the kids, then I lose you, AND THEN you come back just to mess with me?!
+
+@event cutscene_frame pre-bossfight_5
+SCIENTIST: Oh, screw it!
+
+@event cutscene_frame pre-bossfight_6
+@event cutscene_sfx punch
+@wait 0.4

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ieog8rbb2omc"]
+
+[ext_resource type="Script" uid="uid://t0g3fnlo2jyn" path="res://Scripts/cutscenes/cutscene_gate.gd" id="1_gate"]
+
+[node name="PreBossFightGate" type="Node" unique_id=1123547770]
+script = ExtResource("1_gate")
+next_scene_path = "uid://btwqfbh70vi14"

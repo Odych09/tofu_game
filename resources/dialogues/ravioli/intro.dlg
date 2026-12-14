@@ -1,0 +1,9 @@
+# Right after Ravioli lands. The first command menu opens when this ends.
+~ encounter
+@event theme ravioli_bubble
+Ravioli (smug, auto=0.9): Ay. You.
+Ravioli: Yeah, you, the cube. You smell like a lab and a Tuesday.
+Ravioli (angry): Everything that comes out of that building is mine. Trash. Crying interns. Today, a [wave]walking snack[/wave].
+Tofu: I'm not a snack.
+Ravioli (laugh): It talks! Finders keepers, tofu!
+@end

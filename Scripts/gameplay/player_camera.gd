@@ -36,6 +36,10 @@ var zoom_punch := 0.0
 var kick_tween: Tween
 var zoom_tween: Tween
 
+var is_position_frozen := false
+var _frozen_world_pos := Vector2.ZERO
+var _freeze_timer: SceneTreeTimer
+
 
 func _ready() -> void:
 	target_body = get_parent() as CharacterBody2D
@@ -52,10 +56,48 @@ func snap_to_target() -> void:
 	followed_y = target_body.global_position.y
 	vertical_lag = 0.0
 	look_ahead = Vector2.ZERO
+	_frozen_world_pos = global_position + offset
+
+
+func freeze_position(duration: float, release_snap := true) -> void:
+	if duration <= 0.0:
+		return
+
+	if not is_position_frozen:
+		_frozen_world_pos = global_position + offset
+		is_position_frozen = true
+
+	if _freeze_timer and _freeze_timer.timeout.is_connected(_on_freeze_timeout):
+		_freeze_timer.timeout.disconnect(_on_freeze_timeout)
+
+	_freeze_timer = get_tree().create_timer(duration)
+	_freeze_timer.timeout.connect(_on_freeze_timeout.bind(release_snap), CONNECT_ONE_SHOT)
+
+
+func unfreeze_position(snap_on_release := true) -> void:
+	if _freeze_timer and _freeze_timer.timeout.is_connected(_on_freeze_timeout):
+		_freeze_timer.timeout.disconnect(_on_freeze_timeout)
+	_freeze_timer = null
+	is_position_frozen = false
+	if snap_on_release:
+		snap_to_target()
+
+
+func _on_freeze_timeout(snap_on_release: bool) -> void:
+	_freeze_timer = null
+	is_position_frozen = false
+	if snap_on_release:
+		snap_to_target()
 
 
 func _physics_process(delta: float) -> void:
 	if target_body == null:
+		return
+
+	if is_position_frozen:
+		if target_body:
+			followed_y = target_body.global_position.y
+			vertical_lag = 0.0
 		return
 
 	update_look_ahead(delta)
@@ -105,6 +147,10 @@ func update_shake(delta: float) -> void:
 		shake_strength = lerpf(shake_strength, 0.0, 1.0 - exp(-shake_decay * delta))
 	else:
 		shake_strength = 0.0
+
+	if is_position_frozen:
+		offset = (_frozen_world_pos - global_position) + kick_offset + shake_offset
+		return
 
 	var screen_height := get_viewport_rect().size.y
 	var framing_offset := Vector2(0.0, -(feet_screen_position - 0.5) * screen_height / zoom.y)

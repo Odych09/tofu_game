@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="AchievementCatalog" format=3 uid="uid://c1hg0enjle2fq"]
+
+[ext_resource type="Script" uid="uid://2qltncboti1g" path="res://Scripts/core/achievement_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" uid="uid://dva1dmsbb1qjg" path="res://Scripts/core/achievement_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Ach_first_flush"]
+script = ExtResource("2_data")
+id = &"first_flush"
+title = "FIRST FLUSH"
+description = "Finish any level"
+kind = 1
+
+[sub_resource type="Resource" id="Ach_sewer_rat"]
+script = ExtResource("2_data")
+id = &"sewer_rat"
+title = "SEWER RAT"
+description = "Finish The Big Sewer"
+kind = 2
+level_scene_path = "res://Scenes/levels/big_sewer_level.tscn"
+
+[sub_resource type="Resource" id="Ach_clean_sweep"]
+script = ExtResource("2_data")
+id = &"clean_sweep"
+title = "CLEAN SWEEP"
+description = "Collect all the scrap in a level"
+kind = 3
+
+[sub_resource type="Resource" id="Ach_speed_demon"]
+script = ExtResource("2_data")
+id = &"speed_demon"
+title = "SPEED DEMON"
+description = "Finish a level under par time"
+kind = 4
+
+[sub_resource type="Resource" id="Ach_flawless"]
+script = ExtResource("2_data")
+id = &"flawless"
+title = "FLAWLESS TOFU"
+description = "Finish a level without dying"
+kind = 5
+
+[sub_resource type="Resource" id="Ach_squasher"]
+script = ExtResource("2_data")
+id = &"squasher"
+title = "SQUASHER"
+description = "Defeat 10 enemies"
+kind = 6
+goal = 10
+
+[sub_resource type="Resource" id="Ach_jackpot"]
+script = ExtResource("2_data")
+id = &"jackpot"
+title = "JACKPOT!"
+description = "Hit three sevens on Ribbit's slot machine"
+
+[sub_resource type="Resource" id="Ach_code_master"]
+script = ExtResource("2_data")
+id = &"code_master"
+title = "CODE MASTER"
+description = "Discover all the secret codes"
+
+[resource]
+script = ExtResource("1_catalog")
+achievements = Array[ExtResource("2_data")]([SubResource("Ach_first_flush"), SubResource("Ach_sewer_rat"), SubResource("Ach_clean_sweep"), SubResource("Ach_speed_demon"), SubResource("Ach_flawless"), SubResource("Ach_squasher"), SubResource("Ach_jackpot"), SubResource("Ach_code_master")])

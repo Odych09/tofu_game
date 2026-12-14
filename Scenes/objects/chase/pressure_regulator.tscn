@@ -1,0 +1,193 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/gameplay/chase/pressure_regulator.gd" id="1_78yo2"]
+[ext_resource type="Theme" path="res://resources/themes/ui_theme.tres" id="2_hmojb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p6xmx"]
+size = Vector2(170, 170)
+
+[sub_resource type="Animation" id="Animation_jf73r"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Core:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(4, 4, 4, 1), Color(4, 4, 4, 1), Color(0.25, 0.25, 0.25, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Core:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.5, 1.5), Vector2(0.7, 0.7)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Machine:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(2.5, 2.5, 2.5, 1), Color(0.35, 0.35, 0.35, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_t6oy2"]
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Core:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.12, 1.12), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Core:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1.5, 1.1, 1.1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_2ul8e"]
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Core:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(3, 3, 3, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_61aco"]
+_data = {
+&"destroy": SubResource("Animation_jf73r"),
+&"pulse": SubResource("Animation_t6oy2"),
+&"reject": SubResource("Animation_2ul8e")
+}
+
+[node name="PressureRegulator" type="Area2D" unique_id=633194225]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_78yo2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2058065901]
+shape = SubResource("RectangleShape2D_p6xmx")
+
+[node name="Machine" type="Node2D" parent="." unique_id=382366899]
+z_index = -1
+
+[node name="Body" type="ColorRect" parent="Machine" unique_id=1451304045]
+offset_left = -280.0
+offset_top = -470.0
+offset_right = 280.0
+offset_bottom = 90.0
+mouse_filter = 2
+color = Color(0.2, 0.45, 0.5, 1)
+
+[node name="Tank" type="ColorRect" parent="Machine" unique_id=1064064931]
+offset_left = -190.0
+offset_top = -640.0
+offset_right = 190.0
+offset_bottom = -470.0
+mouse_filter = 2
+color = Color(0.25, 0.55, 0.6, 1)
+
+[node name="PipeLeft" type="ColorRect" parent="Machine" unique_id=1380551218]
+offset_left = -340.0
+offset_top = -560.0
+offset_right = -280.0
+offset_bottom = 90.0
+mouse_filter = 2
+color = Color(0.15, 0.3, 0.35, 1)
+
+[node name="PipeRight" type="ColorRect" parent="Machine" unique_id=906541370]
+offset_left = 280.0
+offset_top = -560.0
+offset_right = 340.0
+offset_bottom = 90.0
+mouse_filter = 2
+color = Color(0.15, 0.3, 0.35, 1)
+
+[node name="GaugeFrame" type="ColorRect" parent="Machine" unique_id=663363242]
+offset_left = -90.0
+offset_top = -420.0
+offset_right = 90.0
+offset_bottom = -270.0
+mouse_filter = 2
+color = Color(0.05, 0.1, 0.12, 1)
+
+[node name="GaugeRedZone" type="ColorRect" parent="Machine" unique_id=1822298756]
+offset_left = -80.0
+offset_top = -410.0
+offset_right = 80.0
+offset_bottom = -330.0
+mouse_filter = 2
+color = Color(0.9, 0.13, 0.1, 1)
+
+[node name="Core" type="ColorRect" parent="." unique_id=1514806411]
+offset_left = -85.0
+offset_top = -85.0
+offset_right = 85.0
+offset_bottom = 85.0
+pivot_offset = Vector2(85, 85)
+mouse_filter = 2
+color = Color(1, 0.35, 0.1, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1091034388]
+offset_left = -200.0
+offset_top = -770.0
+offset_right = 200.0
+offset_bottom = -690.0
+theme = ExtResource("2_hmojb")
+theme_type_variation = &"CalloutLabel"
+text = "PUNCH"
+horizontal_alignment = 1
+
+[node name="Steam" type="CPUParticles2D" parent="." unique_id=1140418069]
+position = Vector2(0, -300)
+emitting = false
+amount = 40
+lifetime = 1.4
+one_shot = true
+explosiveness = 0.8
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, -200)
+initial_velocity_min = 200.0
+initial_velocity_max = 600.0
+scale_amount_min = 10.0
+scale_amount_max = 26.0
+color = Color(0.9, 0.95, 1, 0.8)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=458308726]
+libraries/ = SubResource("AnimationLibrary_61aco")

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://6bw3fo11f0co"]
+
+[ext_resource type="Script" uid="uid://b1xbxrndjb4v8" path="res://Scripts/gameplay/collectible.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dr0g1fbiks3qo" path="res://junkpile_splash/art/logo/star.png" id="2_6n7vu"]
+
+[sub_resource type="CircleShape2D" id="Shape_scrap"]
+radius = 30.0
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Collectible" type="Area2D" unique_id=1560645347]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1917749459]
+shape = SubResource("Shape_scrap")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1193156908]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual" unique_id=732739990]
+position = Vector2(2, -1)
+scale = Vector2(0.37261146, 0.37261146)
+texture = ExtResource("2_6n7vu")
+
+[node name="Burst" type="CPUParticles2D" parent="." unique_id=221879676]
+emitting = false
+amount = 16
+texture = ExtResource("2_6n7vu")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 600)
+initial_velocity_min = 150.0
+initial_velocity_max = 450.0
+scale_amount_min = 0.09
+scale_amount_max = 0.3
+color = Color(1, 0.82, 0.12, 1)
+color_ramp = SubResource("Gradient_fade")

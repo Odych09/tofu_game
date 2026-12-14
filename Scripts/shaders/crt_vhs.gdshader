@@ -4,27 +4,22 @@ render_mode unshaded;
 
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
 
-//Color controls
 uniform float brightness : hint_range(0.0, 2.0) = 1.02;
 uniform float contrast   : hint_range(0.0, 2.0) = 1.08;
 uniform float saturation : hint_range(0.0, 2.0) = 1.10;
 uniform float gamma      : hint_range(0.2, 3.0) = 1.05;
 
-//CRT geometry / lens
 uniform float curvature     : hint_range(0.0, 0.40) = 0.14;
 uniform float corner_soften : hint_range(0.0, 0.20) = 0.06;
 uniform float vignette      : hint_range(0.0, 1.00) = 0.38;
 
-//Scanlines / phosphor
 uniform float scanline_strength : hint_range(0.0, 2.0) = 0.95;
 uniform float scanline_density  : hint_range(0.5, 3.0) = 1.15; // 1.0 = native-ish
 uniform float interlace_strength: hint_range(0.0, 1.0) = 0.20;
 
-// Shadow mask
 uniform float mask_strength : hint_range(0.0, 1.0) = 0.22;
 uniform float mask_scale    : hint_range(0.5, 4.0) = 1.0;
 
-//VHS/VCR artifacts
 uniform float chroma_offset_px : hint_range(0.0, 6.0) = 1.6; 
 uniform float luma_smear_px    : hint_range(0.0, 8.0) = 2.2; 
 uniform float jitter_px        : hint_range(0.0, 8.0) = 1.8; 
@@ -36,7 +31,6 @@ uniform float tape_lines       : hint_range(0.0, 1.0) = 0.35;
 uniform float roll_speed       : hint_range(0.0, 1.5) = 0.10;
 uniform float roll_strength    : hint_range(0.0, 0.6) = 0.15; 
 
-//Bloom-ish glow
 uniform float glow_strength  : hint_range(0.0, 2.0) = 0.25;
 uniform float glow_threshold : hint_range(0.0, 1.0) = 0.65;
 
@@ -61,17 +55,13 @@ float inside01(vec2 uv) {
 }
 
 vec3 apply_color_controls(vec3 c) {
-	// brightness
 	c *= brightness;
 
-	// contrast
 	c = mix(vec3(0.5), c, contrast);
 
-	// saturation
 	float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
 	c = mix(vec3(l), c, saturation);
 
-	// gamma-ish
 	c = pow(max(c, vec3(0.0)), vec3(1.0 / max(gamma, 0.0001)));
 	return c;
 }
@@ -93,22 +83,17 @@ void fragment() {
 	vec2 res  = 1.0 / px;
 	float t   = TIME;
 
-	// Start from screen UV
 	vec2 uv = SCREEN_UV;
 
-	// VHS line jitter
 	float y_line = floor(uv.y * res.y);
 	float jitter = (hash11(y_line + floor(t * 15.0) * 37.0) - 0.5) * 2.0;
 	uv.x += jitter * (jitter_px * px.x);
 
-	// Slow wobble
 	uv.x += sin(uv.y * 8.0 + t * 1.2) * (wobble_px * px.x);
 
-	// CRT curve
 	vec2 cuv = crt_curve(uv, curvature);
 	float in_bounds = inside01(cuv);
 
-	// Rounded corners
 vec2 d = abs(cuv - 0.5) * 2.0; 
 float edge = max(d.x, d.y);
 
@@ -116,49 +101,40 @@ float edge = max(d.x, d.y);
 float corner_mask = 1.0 - smoothstep(1.0 - corner_soften, 1.0, edge);
 
 
-	//  Chromatic aberration / VHS chroma shift
 	vec2 chroma = vec2(chroma_offset_px * px.x, 0.0);
 	float r = sample_screen(cuv + chroma).r;
 	float g = sample_screen(cuv).g;
 	float b = sample_screen(cuv - chroma).b;
 	vec3 col = vec3(r, g, b);
 
-	// Luma smear
 	float smear = luma_smear_px * px.x;
 	vec3 s1 = sample_screen(cuv + vec2(smear, 0.0));
 	vec3 s2 = sample_screen(cuv - vec2(smear, 0.0));
 	col = mix(col, (col + s1 + s2) / 3.0, 0.35);
 
-	// Scanlines
 	float scan = sin((cuv.y * res.y) * 3.14159 * scanline_density);
 	float scan_mul = 1.0 - scanline_strength * (0.5 - 0.5 * scan); 
 	col *= scan_mul;
 
-	// Interlacing
 	float field = mod(floor(FRAGCOORD.y) + floor(t * 60.0), 2.0);
 	col *= 1.0 - interlace_strength * field * 0.10;
 
-	// Rolling tracking bar 
 	float roll_y = fract(t * max(roll_speed, 0.0001));
 	float dist = abs(cuv.y - roll_y);
 	float bar = smoothstep(0.20, 0.0, dist);
 	col += bar * roll_strength * vec3(0.12, 0.12, 0.12);
 
-	// Tape lines
 	float line_n = hash11(y_line * 0.7 + floor(t * 12.0) * 11.0);
 	float line = smoothstep(0.985, 1.0, line_n) * tape_lines;
 	col += line * vec3(0.18, 0.18, 0.18);
 
-	//Grain / specks
 	float n = hash12(FRAGCOORD.xy + vec2(t * 120.0, t * 90.0));
 	float grain = (n - 0.5) * 2.0;
 	col += grain * (tape_noise * 0.06);
 
-	// Occasional white specks
 	float speck = smoothstep(0.995, 1.0, hash12(FRAGCOORD.xy * 0.73 + t * 40.0));
 	col += speck * (tape_noise * 0.25);
 
-	// glow
 	vec3 c0 = col;
 	vec3 cx1 = sample_screen(cuv + vec2(px.x, 0.0));
 	vec3 cx2 = sample_screen(cuv - vec2(px.x, 0.0));
@@ -169,16 +145,13 @@ float corner_mask = 1.0 - smoothstep(1.0 - corner_soften, 1.0, edge);
 	vec3 glow = max(blur - vec3(glow_threshold), vec3(0.0));
 	col += glow * glow_strength * (0.5 + 0.5 * br);
 
-	//Vignette
 	vec2 v = cuv - 0.5;
 	float vig = smoothstep(0.9, 0.2, dot(v, v) * 2.2);
 	col *= mix(1.0 - vignette, 1.0, vig);
 
-	// Shadow mask
 	vec3 mask = triad_mask(FRAGCOORD.xy);
 	col *= mix(vec3(1.0), mask, mask_strength);
 
-	// Color grading last
 	col = apply_color_controls(col);
 
 	col *= in_bounds * corner_mask;

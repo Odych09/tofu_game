@@ -1,0 +1,579 @@
+[gd_scene format=3 uid="uid://dnw1dbwkmogid"]
+
+[ext_resource type="Script" uid="uid://c0axggdu37srd" path="res://Scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="Theme" uid="uid://dbo4hx425g414" path="res://resources/themes/ui_theme.tres" id="2_theme"]
+[ext_resource type="Shader" uid="uid://cgiy1sscags6k" path="res://Scripts/shaders/speed_lines.gdshader" id="3_lines"]
+[ext_resource type="Shader" uid="uid://dsbjg652bw7a6" path="res://Scripts/shaders/edge_glow.gdshader" id="4_glow"]
+[ext_resource type="Shader" uid="uid://d0k7vfe25nca4" path="res://Scripts/shaders/grunge_panel.gdshader" id="6_grunge"]
+[ext_resource type="Shader" uid="uid://ntk8n3ifd1im" path="res://Scripts/shaders/spray_text.gdshader" id="7_spray"]
+[ext_resource type="Texture2D" uid="uid://b8fsqwueml1rx" path="res://Assets/characters/potrait_tofu.png" id="8_thj43"]
+[ext_resource type="Shader" uid="uid://ks4agh2o4270" path="res://Scripts/shaders/tv_static.gdshader" id="10_tv"]
+[ext_resource type="Script" uid="uid://bxximgygfr31b" path="res://Scripts/ui/grunge_rect.gd" id="11_gr"]
+
+[sub_resource type="ShaderMaterial" id="Mat_lines"]
+shader = ExtResource("3_lines")
+shader_parameter/intensity = 0.0
+shader_parameter/direction = 1.0
+shader_parameter/line_color = Color(1, 0.96, 0.85, 1)
+shader_parameter/rows = 46.0
+shader_parameter/line_speed = 2.6
+shader_parameter/clear_zone = 0.26
+
+[sub_resource type="ShaderMaterial" id="Mat_glow"]
+shader = ExtResource("4_glow")
+shader_parameter/intensity = 0.0
+shader_parameter/glow_color = Color(1, 0.96, 0.85, 1)
+shader_parameter/width = 0.14
+shader_parameter/pulse_speed = 6.0
+
+[sub_resource type="ShaderMaterial" id="Mat_timer"]
+resource_local_to_scene = true
+shader = ExtResource("6_grunge")
+shader_parameter/base_color = Color(0.1, 0.03, 0.07, 1)
+shader_parameter/grime_color = Color(0, 0, 0, 1)
+shader_parameter/edge_color = Color(1, 0.45, 0.08, 1)
+shader_parameter/edge_width = 8.0
+shader_parameter/edge_roughness = 3.0
+shader_parameter/wear = 0.5
+shader_parameter/grime = 0.5
+shader_parameter/noise_scale = 28.0
+shader_parameter/rect_size = Vector2(210, 83)
+shader_parameter/seed = 0.0
+
+[sub_resource type="ShaderMaterial" id="Mat_tvframe"]
+resource_local_to_scene = true
+shader = ExtResource("6_grunge")
+shader_parameter/base_color = Color(0.07, 0.02, 0.05, 1)
+shader_parameter/grime_color = Color(0, 0, 0, 1)
+shader_parameter/edge_color = Color(1, 0.82, 0.12, 1)
+shader_parameter/edge_width = 10.0
+shader_parameter/edge_roughness = 3.5
+shader_parameter/wear = 0.6
+shader_parameter/grime = 0.6
+shader_parameter/noise_scale = 28.0
+shader_parameter/rect_size = Vector2(246, 184)
+shader_parameter/seed = 0.0
+
+[sub_resource type="ShaderMaterial" id="Mat_tv"]
+resource_local_to_scene = true
+shader = ExtResource("10_tv")
+shader_parameter/screen_color = Color(0.16, 0.05, 0.09, 1)
+shader_parameter/static_amount = 0.08
+
+[sub_resource type="Shader" id="Shader_316cg"]
+code = "shader_type canvas_item;
+render_mode unshaded;
+
+// A spiky comic-style burst with a thick outline. Used behind the combo counter.
+// Put it on a square ColorRect.
+
+uniform vec4 fill_color : source_color = vec4(1.0, 0.82, 0.12, 1.0);
+uniform vec4 outline_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform float spikes = 11.0;
+// 0 = a circle, bigger = deeper spikes.
+uniform float spike_depth : hint_range(0.0, 0.6) = 0.22;
+// Radius of the shape, as a fraction of the rectangle.
+uniform float radius : hint_range(0.1, 0.5) = 0.42;
+uniform float outline_width : hint_range(0.0, 0.1) = 0.04;
+// Makes the spikes shiver.
+uniform float wobble : hint_range(0.0, 0.1) = 0.02;
+// Rotation speed in radians per second.
+uniform float spin = 0.0;
+
+void fragment() {
+	vec2 centered = UV - 0.5;
+	float distance_from_center = length(centered);
+	float angle = atan(centered.y, centered.x) + TIME * spin;
+
+	// A triangle wave going round the circle: 0 at each spike tip, 1 in each valley.
+	float wave = abs(fract(angle / 6.28318 * spikes) - 0.5) * 2.0;
+	float shape_radius = radius * (1.0 - spike_depth * wave);
+	shape_radius += sin(TIME * 18.0 + angle * 3.0) * wobble * radius;
+
+	float outside_edge = distance_from_center - shape_radius;
+	float outer = 1.0 - smoothstep(-0.004, 0.004, outside_edge);
+	float inner = 1.0 - smoothstep(-0.004, 0.004, outside_edge + outline_width);
+
+	vec4 color = vec4(outline_color.rgb, outer);
+	color = mix(color, vec4(fill_color.rgb, 1.0), inner);
+	COLOR = color;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="Mat_burst"]
+resource_local_to_scene = true
+shader = SubResource("Shader_316cg")
+shader_parameter/fill_color = Color(1, 0.82, 0.12, 1)
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/spikes = 6.0
+shader_parameter/spike_depth = 0.22
+shader_parameter/radius = 0.37600001460012
+shader_parameter/outline_width = 0.070000003325
+shader_parameter/wobble = 0.02
+shader_parameter/spin = 0.35
+
+[sub_resource type="ShaderMaterial" id="Mat_spray"]
+shader = ExtResource("7_spray")
+shader_parameter/breakup = 0.22
+shader_parameter/chunk_size = 9.0
+
+[sub_resource type="ShaderMaterial" id="Mat_amp"]
+resource_local_to_scene = true
+shader = ExtResource("6_grunge")
+shader_parameter/base_color = Color(0.1, 0.03, 0.07, 1)
+shader_parameter/grime_color = Color(0, 0, 0, 1)
+shader_parameter/edge_color = Color(1, 0.82, 0.12, 1)
+shader_parameter/edge_width = 8.0
+shader_parameter/edge_roughness = 3.0
+shader_parameter/wear = 0.55
+shader_parameter/grime = 0.55
+shader_parameter/noise_scale = 28.0
+shader_parameter/rect_size = Vector2(274, 76)
+shader_parameter/seed = 0.0
+
+[sub_resource type="ShaderMaterial" id="Mat_charge"]
+resource_local_to_scene = true
+shader = ExtResource("6_grunge")
+shader_parameter/base_color = Color(0.1, 0.03, 0.07, 1)
+shader_parameter/grime_color = Color(0, 0, 0, 1)
+shader_parameter/edge_color = Color(1, 0.45, 0.08, 1)
+shader_parameter/edge_width = 7.0
+shader_parameter/edge_roughness = 3.0
+shader_parameter/wear = 0.5
+shader_parameter/grime = 0.5
+shader_parameter/noise_scale = 28.0
+shader_parameter/rect_size = Vector2(356, 42)
+shader_parameter/seed = 0.0
+
+[sub_resource type="ShaderMaterial" id="Mat_callout"]
+resource_local_to_scene = true
+shader = ExtResource("6_grunge")
+shader_parameter/base_color = Color(0.9, 0.13, 0.1, 1)
+shader_parameter/grime_color = Color(0.3, 0.02, 0.03, 1)
+shader_parameter/edge_color = Color(0, 0, 0, 1)
+shader_parameter/edge_width = 7.0
+shader_parameter/edge_roughness = 2.5
+shader_parameter/wear = 0.5
+shader_parameter/grime = 0.4
+shader_parameter/noise_scale = 28.0
+shader_parameter/rect_size = Vector2(241, 60)
+shader_parameter/seed = 0.0
+
+[sub_resource type="ShaderMaterial" id="Mat_tape0"]
+resource_local_to_scene = true
+shader = ExtResource("6_grunge")
+shader_parameter/base_color = Color(0.93, 0.86, 0.68, 0.82)
+shader_parameter/grime_color = Color(0.55, 0.42, 0.25, 1)
+shader_parameter/edge_color = Color(1, 0.96, 0.85, 1)
+shader_parameter/edge_width = 0.0
+shader_parameter/edge_roughness = 2.5
+shader_parameter/wear = 0.7
+shader_parameter/grime = 0.7
+shader_parameter/noise_scale = 14.0
+shader_parameter/rect_size = Vector2(100, 30)
+shader_parameter/seed = 0.0
+
+[sub_resource type="ShaderMaterial" id="Mat_tape1"]
+resource_local_to_scene = true
+shader = ExtResource("6_grunge")
+shader_parameter/base_color = Color(0.93, 0.86, 0.68, 0.82)
+shader_parameter/grime_color = Color(0.55, 0.42, 0.25, 1)
+shader_parameter/edge_color = Color(1, 0.96, 0.85, 1)
+shader_parameter/edge_width = 0.0
+shader_parameter/edge_roughness = 2.5
+shader_parameter/wear = 0.7
+shader_parameter/grime = 0.7
+shader_parameter/noise_scale = 14.0
+shader_parameter/rect_size = Vector2(100, 30)
+shader_parameter/seed = 0.0
+
+[node name="Hud" type="CanvasLayer" unique_id=1913937257]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="Control" type="Control" parent="." unique_id=648023379]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="SpeedLines" type="ColorRect" parent="Control" unique_id=306410010]
+material = SubResource("Mat_lines")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="EdgeGlow" type="ColorRect" parent="Control" unique_id=861380267]
+material = SubResource("Mat_glow")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TimerPlaque" type="PanelContainer" parent="Control" unique_id=1229777506]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 50.000004
+offset_right = 253.0
+offset_bottom = 133.0
+rotation = -0.02
+mouse_filter = 2
+theme_type_variation = &"ClearPanel"
+
+[node name="Bg" type="ColorRect" parent="Control/TimerPlaque" unique_id=372173337]
+material = SubResource("Mat_timer")
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("11_gr")
+
+[node name="Margin" type="MarginContainer" parent="Control/TimerPlaque" unique_id=656767942]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 10
+
+[node name="TimerBox" type="VBoxContainer" parent="Control/TimerPlaque/Margin" unique_id=949605017]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -4
+
+[node name="TimerLabel" type="Label" parent="Control/TimerPlaque/Margin/TimerBox" unique_id=971144722]
+layout_mode = 2
+theme_type_variation = &"TimerLabel"
+text = "0:00.00"
+
+[node name="ScrapLabel" type="Label" parent="Control/TimerPlaque/Margin/TimerBox" unique_id=1148355848]
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "SCRAP 0/0"
+
+[node name="TvBlock" type="Control" parent="Control" unique_id=1190573169]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -290.0
+offset_top = 28.0
+offset_right = -44.0
+offset_bottom = 212.0
+grow_horizontal = 0
+rotation = 0.03
+mouse_filter = 2
+
+[node name="TvFrame" type="ColorRect" parent="Control/TvBlock" unique_id=666677943]
+material = SubResource("Mat_tvframe")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("11_gr")
+
+[node name="TvScreen" type="ColorRect" parent="Control/TvBlock" unique_id=1757757195]
+material = SubResource("Mat_tv")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="Control/TvBlock" unique_id=1435627346]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.654452
+offset_top = 21.630157
+offset_right = -17.464325
+offset_bottom = -8.314682
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_thj43")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ComboBlock" type="Control" parent="Control" unique_id=1989657632]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 230.0
+offset_right = -70.0
+offset_bottom = 440.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="Burst" type="ColorRect" parent="Control/ComboBlock" unique_id=874448220]
+material = SubResource("Mat_burst")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -2.0
+offset_right = 3.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ComboCount" type="Label" parent="Control/ComboBlock" unique_id=426494923]
+material = SubResource("Mat_spray")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ComboCount"
+text = "x2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ComboBar" type="ProgressBar" parent="Control/ComboBlock" unique_id=209638112]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -22.0
+offset_right = 60.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+max_value = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="AmpPanel" type="PanelContainer" parent="Control" unique_id=932070128]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = -110.0
+offset_right = 318.0
+offset_bottom = -34.0
+grow_vertical = 0
+rotation = -0.02
+mouse_filter = 2
+theme_type_variation = &"ClearPanel"
+
+[node name="Bg" type="ColorRect" parent="Control/AmpPanel" unique_id=1327419292]
+material = SubResource("Mat_amp")
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("11_gr")
+
+[node name="Margin" type="MarginContainer" parent="Control/AmpPanel" unique_id=1232831987]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 10
+
+[node name="Segments" type="HBoxContainer" parent="Control/AmpPanel/Margin" unique_id=1938892592]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Seg1" type="ColorRect" parent="Control/AmpPanel/Margin/Segments" unique_id=1398098001]
+custom_minimum_size = Vector2(18, 12)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.25, 0.09, 0.12, 1)
+
+[node name="Seg2" type="ColorRect" parent="Control/AmpPanel/Margin/Segments" unique_id=344700976]
+custom_minimum_size = Vector2(18, 15)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.25, 0.09, 0.12, 1)
+
+[node name="Seg3" type="ColorRect" parent="Control/AmpPanel/Margin/Segments" unique_id=1411557754]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.25, 0.09, 0.12, 1)
+
+[node name="Seg4" type="ColorRect" parent="Control/AmpPanel/Margin/Segments" unique_id=1234433592]
+custom_minimum_size = Vector2(18, 22)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.25, 0.09, 0.12, 1)
+
+[node name="Seg5" type="ColorRect" parent="Control/AmpPanel/Margin/Segments" unique_id=1223945844]
+custom_minimum_size = Vector2(18, 25)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.25, 0.09, 0.12, 1)
+
+[node name="Seg6" type="ColorRect" parent="Control/AmpPanel/Margin/Segments" unique_id=1978123379]
+custom_minimum_size = Vector2(18, 28)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.25, 0.09, 0.12, 1)
+
+[node name="Seg7" type="ColorRect" parent="Control/AmpPanel/Margin/Segments" unique_id=1995750376]
+custom_minimum_size = Vector2(18, 31)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.25, 0.09, 0.12, 1)
+
+[node name="Seg8" type="ColorRect" parent="Control/AmpPanel/Margin/Segments" unique_id=1671484344]
+custom_minimum_size = Vector2(18, 34)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.25, 0.09, 0.12, 1)
+
+[node name="Seg9" type="ColorRect" parent="Control/AmpPanel/Margin/Segments" unique_id=1481688842]
+custom_minimum_size = Vector2(18, 38)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.25, 0.09, 0.12, 1)
+
+[node name="Seg10" type="ColorRect" parent="Control/AmpPanel/Margin/Segments" unique_id=132053304]
+custom_minimum_size = Vector2(18, 41)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.25, 0.09, 0.12, 1)
+
+[node name="Seg11" type="ColorRect" parent="Control/AmpPanel/Margin/Segments" unique_id=1424711441]
+custom_minimum_size = Vector2(18, 44)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(0.25, 0.09, 0.12, 1)
+
+[node name="ChargePlaque" type="PanelContainer" parent="Control" unique_id=208575053]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -178.0
+offset_top = -138.0
+offset_right = 178.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"ClearPanel"
+
+[node name="Bg" type="ColorRect" parent="Control/ChargePlaque" unique_id=575355443]
+material = SubResource("Mat_charge")
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("11_gr")
+
+[node name="Margin" type="MarginContainer" parent="Control/ChargePlaque" unique_id=562795666]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 10
+
+[node name="ChargeBar" type="ProgressBar" parent="Control/ChargePlaque/Margin" unique_id=1075918294]
+custom_minimum_size = Vector2(320, 22)
+layout_mode = 2
+mouse_filter = 2
+max_value = 1.0
+show_percentage = false
+
+[node name="Callout" type="PanelContainer" parent="Control" unique_id=219180351]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.5
+offset_top = 40.0
+offset_right = 120.5
+offset_bottom = 100.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"ClearPanel"
+
+[node name="Bg" type="ColorRect" parent="Control/Callout" unique_id=1929269664]
+material = SubResource("Mat_callout")
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("11_gr")
+
+[node name="Margin" type="MarginContainer" parent="Control/Callout" unique_id=27070007]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 8
+
+[node name="CalloutLabel" type="Label" parent="Control/Callout/Margin" unique_id=1286117373]
+material = SubResource("Mat_spray")
+layout_mode = 2
+theme_type_variation = &"CalloutLabel"
+text = "CALLOUT"
+horizontal_alignment = 1
+
+[node name="TapeTimer" type="ColorRect" parent="Control" unique_id=1840908443]
+material = SubResource("Mat_tape0")
+layout_mode = 0
+offset_left = 5.0
+offset_top = 61.0
+offset_right = 105.0
+offset_bottom = 91.0
+rotation = -0.5
+mouse_filter = 2
+script = ExtResource("11_gr")
+
+[node name="TapeTv" type="ColorRect" parent="Control" unique_id=917554806]
+material = SubResource("Mat_tape1")
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_bottom = 30.0
+grow_horizontal = 0
+rotation = 0.5
+mouse_filter = 2
+script = ExtResource("11_gr")

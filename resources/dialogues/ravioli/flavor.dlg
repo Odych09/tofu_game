@@ -1,0 +1,36 @@
+# The text typed in the box while the command buttons are open. One label per upcoming attack.
+~ turn_one
+@event theme ravioli_menu_text
+@speaker _
+Ravioli blocks the way!
+@end
+
+~ MeatballSpecial
+@event theme ravioli_menu_text
+@speaker _
+Ravioli is juggling meatballs. He's dropped two and is acting like that was the plan.
+@end
+
+~ PigeonSquad
+@event theme ravioli_menu_text
+@speaker _
+Pigeons are lining up on the pipes overhead. They look like employees.
+@end
+
+~ MousetrapBuffet
+@event theme ravioli_menu_text
+@speaker _
+Something smells like cheese. Something else smells like a bad idea.
+@end
+
+~ SpaghettiSlap
+@event theme ravioli_menu_text
+@speaker _
+Ravioli is flexing a strand of spaghetti. It flexes back, reluctantly.
+@end
+
+~ RollingCans
+@event theme ravioli_menu_text
+@speaker _
+The ground feels heavier. Somewhere in the dark, cans are rattling toward you.
+@end

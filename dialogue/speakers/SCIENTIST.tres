@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueSpeaker" format=3 uid="uid://bdphqgnbrnciq"]
+
+[ext_resource type="Script" uid="uid://bwu5uqtveqnqp" path="res://addons/dialfox/runtime/dialogue_speaker.gd" id="1_381dt"]
+
+[resource]
+script = ExtResource("1_381dt")
+id = "SCIENTIST"
+display_name = "Scientist"
+color = Color(0.71525526, 1, 0.55, 1)
+blip_frequency = 337.0
+blip_pitch = 1.44
+blip_pitch_variance = 0.32
+blip_volume_db = -11.0
+speed_multiplier = 0.75

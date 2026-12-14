@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://cly4i2qvsbirl"]
+
+[ext_resource type="Shader" uid="uid://d0k7vfe25nca4" path="res://Scripts/shaders/grunge_panel.gdshader" id="1_shad"]
+[ext_resource type="Shader" uid="uid://cgiy1sscags6k" path="res://Scripts/shaders/speed_lines.gdshader" id="2_shad"]
+[ext_resource type="Theme" uid="uid://dbo4hx425g414" path="res://resources/themes/ui_theme.tres" id="3_them"]
+[ext_resource type="Script" uid="uid://dd5txrpjl52" path="res://Scripts/menu/tv_screen.gd" id="4_scri"]
+[ext_resource type="Script" uid="uid://bxximgygfr31b" path="res://Scripts/ui/grunge_rect.gd" id="5_scri"]
+[ext_resource type="PackedScene" path="res://Scenes/menu/pages/attract_page.tscn" id="6_pack"]
+[ext_resource type="PackedScene" path="res://Scenes/menu/pages/hub_page.tscn" id="7_pack"]
+[ext_resource type="PackedScene" path="res://Scenes/menu/pages/worlds_page.tscn" id="8_pack"]
+[ext_resource type="PackedScene" path="res://Scenes/menu/pages/levels_page.tscn" id="9_pack"]
+[ext_resource type="PackedScene" path="res://Scenes/menu/pages/settings_page.tscn" id="10_pack"]
+[ext_resource type="PackedScene" path="res://Scenes/menu/pages/achievements_page.tscn" id="11_pack"]
+[ext_resource type="PackedScene" path="res://Scenes/menu/pages/cheats_page.tscn" id="12_pack"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+resource_local_to_scene = true
+shader = ExtResource("1_shad")
+shader_parameter/base_color = Color(0.13, 0.04, 0.08, 1)
+shader_parameter/grime_color = Color(0.02, 0, 0.02, 1)
+shader_parameter/edge_color = Color(0.1, 0.03, 0.07, 1)
+shader_parameter/edge_width = 0.0
+shader_parameter/edge_roughness = 0.0
+shader_parameter/wear = 0.9
+shader_parameter/grime = 0.95
+shader_parameter/noise_scale = 140.0
+shader_parameter/rect_size = Vector2(1280, 960)
+shader_parameter/seed = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
+shader = ExtResource("2_shad")
+shader_parameter/intensity = 0.150000007125
+shader_parameter/direction = -1.0
+shader_parameter/line_color = Color(1, 0.45, 0.08, 1)
+shader_parameter/rows = 30.0
+shader_parameter/line_speed = 1.0
+shader_parameter/clear_zone = 0.3
+
+[sub_resource type="Gradient" id="Gradient_3"]
+colors = PackedColorArray(0.45, 0.14, 0.08, 0.55, 0.45, 0.14, 0.08, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4"]
+gradient = SubResource("Gradient_3")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.45)
+fill_to = Vector2(1, 0.5)
+
+[node name="TvScreen" type="Control" unique_id=1509065506]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 960.0
+theme = ExtResource("3_them")
+script = ExtResource("4_scri")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=325213640]
+material = SubResource("ShaderMaterial_1")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_scri")
+
+[node name="Lines" type="ColorRect" parent="." unique_id=902144649]
+material = SubResource("ShaderMaterial_2")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Glow" type="TextureRect" parent="." unique_id=1168730837]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_4")
+expand_mode = 1
+
+[node name="Pages" type="Control" parent="." unique_id=1019912825]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AttractPage" parent="Pages" unique_id=23464883 instance=ExtResource("6_pack")]
+
+[node name="HubPage" parent="Pages" unique_id=1888938970 instance=ExtResource("7_pack")]
+
+[node name="WorldsPage" parent="Pages" unique_id=357741855 instance=ExtResource("8_pack")]
+
+[node name="LevelsPage" parent="Pages" unique_id=2058656263 instance=ExtResource("9_pack")]
+
+[node name="SettingsPage" parent="Pages" unique_id=408492042 instance=ExtResource("10_pack")]
+
+[node name="AchievementsPage" parent="Pages" unique_id=585548307 instance=ExtResource("11_pack")]
+
+[node name="CheatsPage" parent="Pages" unique_id=2034325764 instance=ExtResource("12_pack")]

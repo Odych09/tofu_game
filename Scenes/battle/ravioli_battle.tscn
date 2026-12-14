@@ -1,0 +1,1158 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/battle/battle_controller.gd" id="1_hnnvu"]
+[ext_resource type="Texture2D" path="res://Assets/bg/sewer/wall_sewer.png" id="2_5amlr"]
+[ext_resource type="Texture2D" path="res://Assets/bg/sewer/fog.png" id="3_03h54"]
+[ext_resource type="Texture2D" path="res://Assets/bg/sewer/motes.png" id="4_i37x6"]
+[ext_resource type="PackedScene" path="res://Scenes/battle/ravioli.tscn" id="5_je07v"]
+[ext_resource type="Script" path="res://Scripts/battle/ravioli.gd" id="6_bo2ff"]
+[ext_resource type="Texture2D" path="res://Assets/battle/ravioli/ravioli_angry.png" id="7_q302a"]
+[ext_resource type="Texture2D" path="res://Assets/battle/ravioli/ravioli_hurt.png" id="8_uiv15"]
+[ext_resource type="Texture2D" path="res://Assets/battle/ravioli/ravioli_laugh.png" id="9_qq276"]
+[ext_resource type="Texture2D" path="res://Assets/battle/ravioli/ravioli_neutral.png" id="10_naul0"]
+[ext_resource type="Texture2D" path="res://Assets/battle/ravioli/ravioli_sad.png" id="11_db8ym"]
+[ext_resource type="Texture2D" path="res://Assets/battle/ravioli/ravioli_smug.png" id="12_lnko4"]
+[ext_resource type="Texture2D" path="res://Assets/battle/ravioli/ravioli_surprised.png" id="13_pqpfm"]
+[ext_resource type="Script" path="res://Scripts/battle/battle_box.gd" id="14_8p838"]
+[ext_resource type="PackedScene" path="res://Scenes/battle/soul.tscn" id="15_3oskq"]
+[ext_resource type="Script" path="res://Scripts/battle/soul.gd" id="16_km1ba"]
+[ext_resource type="Script" path="res://Scripts/battle/attack_bar.gd" id="17_qbvw7"]
+[ext_resource type="Texture2D" path="res://Assets/characters/fist.png" id="18_ffrrq"]
+[ext_resource type="FontFile" path="res://addons/dialfox/resources/fonts/DialoguePixel-Regular.ttf" id="19_2wgmx"]
+[ext_resource type="Script" path="res://Scripts/battle/battle_menu.gd" id="20_ai8o7"]
+[ext_resource type="Texture2D" path="res://Assets/battle/ui/tofu_icon.png" id="21_4e7qo"]
+[ext_resource type="Texture2D" path="res://Assets/battle/ui/btn_fight.png" id="22_l0wru"]
+[ext_resource type="Texture2D" path="res://Assets/battle/ui/btn_act.png" id="23_kvhst"]
+[ext_resource type="Texture2D" path="res://Assets/battle/ui/btn_item.png" id="24_ko4rp"]
+[ext_resource type="Texture2D" path="res://Assets/battle/ui/btn_mercy.png" id="25_enpyp"]
+[ext_resource type="Texture2D" path="res://Assets/battle/soul/tofu_health_sheet.png" id="26_r7ary"]
+[ext_resource type="AudioStream" path="res://Audio/music/bossfight theme.ogg" id="27_1wyel"]
+[ext_resource type="Script" path="res://Scripts/battle/music_clock.gd" id="28_h1110"]
+[ext_resource type="Script" path="res://Scripts/battle/battle_sfx.gd" id="29_ycx67"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/menu_move.wav" id="30_ubru7"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/menu_select.wav" id="31_mdolm"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/menu_back.wav" id="32_2f3mx"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/hurt.wav" id="33_n80tp"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/slash.wav" id="34_42m67"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/hit_enemy.wav" id="35_sdh8m"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/miss.wav" id="36_x8v08"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/heal.wav" id="37_w2qs7"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/warning.wav" id="38_yxt7c"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/trap_snap.wav" id="39_lrlo6"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/squeak.wav" id="40_7s305"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/squeak_long.wav" id="41_q8qmm"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/thud.wav" id="42_0s8gm"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/whoosh.wav" id="43_ty4p7"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/noodle_slap.wav" id="44_r3gm6"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/spare.wav" id="45_pougk"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/soul_break.wav" id="46_kq0x4"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/encounter.wav" id="47_hrhmf"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/bounce.wav" id="48_trg6n"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/battle/coin.wav" id="49_3wfuc"]
+[ext_resource type="Script" path="res://Scripts/battle/attacks/attack_meatball_special.gd" id="50_2l6eo"]
+[ext_resource type="Script" path="res://Scripts/battle/attacks/attack_pigeon_squad.gd" id="51_wuuqo"]
+[ext_resource type="Script" path="res://Scripts/battle/attacks/attack_mousetrap_buffet.gd" id="52_g1vmf"]
+[ext_resource type="Script" path="res://Scripts/battle/attacks/attack_spaghetti_slap.gd" id="53_f5wed"]
+[ext_resource type="Script" path="res://Scripts/battle/attacks/attack_rolling_cans.gd" id="54_bp20t"]
+[ext_resource type="Script" path="res://Scripts/battle/attacks/attack_rat_race.gd" id="55_psbsi"]
+
+[sub_resource type="Gradient" id="Gradient_8xvbb"]
+offsets = PackedFloat32Array(0.45, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.85)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3n0f4"]
+gradient = SubResource("Gradient_8xvbb")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Animation" id="Animation_cj4af"]
+length = 30.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fog1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 30),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-600, 330), Vector2(2200, 330)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fog2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 30),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(800, 380), Vector2(3600, 380)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Motes:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 15, 30),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(960, 560), Vector2(980, 520), Vector2(960, 560)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nmexj"]
+_data = {
+&"ambient": SubResource("Animation_cj4af")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dfns5"]
+bg_color = Color(0, 0, 0, 0.9)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkqw6"]
+bg_color = Color(0, 0, 0, 0.9)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_whhxs"]
+bg_color = Color(0, 0, 0, 0.9)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4yx7j"]
+bg_color = Color(0, 0, 0, 0.9)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_xe6g3"]
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Overlay/Flash:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.85), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stage:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.18, 0.32, 0.5, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 26), Vector2(-20, -18), Vector2(14, 12), Vector2(-8, -6), Vector2(3, 2), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_y3i7v"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Overlay/Danger:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.1, 0.1, 0), Color(1, 0.1, 0.1, 0.32), Color(1, 0.1, 0.1, 0), Color(1, 0.1, 0.1, 0.32), Color(1, 0.1, 0.1, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Audio/Sfx")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"warning", 1.0],
+"method": &"play"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Audio/Sfx")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"warning", 1.2],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_01sm5"]
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Overlay/GameOver:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stage:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_uri15"]
+length = 3.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Overlay/Fade:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stage/Ravioli:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stage/Ravioli")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"enter"],
+"method": &"play_reaction"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Audio/Sfx")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"encounter", 1.0],
+"method": &"play"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Audio/Sfx")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"thud", 1.0],
+"method": &"play"
+}]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Stage:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 2, 2.06, 2.14, 2.24, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 18), Vector2(0, -12), Vector2(0, 7), Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Stage/BattleBox:visible")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Stage/BattleBox:size")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 2.4, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1100, 6), Vector2(1100, 6), Vector2(1100, 300)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("UI:offset")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.9, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 200), Vector2(0, 200), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_5dihe"]
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Overlay/Fade:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Audio/Music:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -40.0]
+}
+
+[sub_resource type="Animation" id="Animation_oig6r"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stage:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.12, 0.2, 0.3, 0.45, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(18, -12), Vector2(-16, 10), Vector2(12, -8), Vector2(-8, 5), Vector2(3, -2), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jb8xk"]
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stage:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.16, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(8, -5), Vector2(-7, 4), Vector2(4, -2), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bov1h"]
+length = 0.45
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stage/SlashEffect:visible")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stage/SlashEffect:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(900, 380), Vector2(810, 320), Vector2(800, 310)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stage/SlashEffect:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.2, 0.2), Vector2(0.5, 0.5), Vector2(0.6, 0.6)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Stage/SlashEffect:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.6, 0.3]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Stage/SlashEffect:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rk4fi"]
+_data = {
+&"finale_slam": SubResource("Animation_xe6g3"),
+&"finale_warning": SubResource("Animation_y3i7v"),
+&"game_over": SubResource("Animation_01sm5"),
+&"intro": SubResource("Animation_uri15"),
+&"outro_fade": SubResource("Animation_5dihe"),
+&"shake_big": SubResource("Animation_oig6r"),
+&"shake_small": SubResource("Animation_jb8xk"),
+&"slash": SubResource("Animation_bov1h")
+}
+
+[node name="RavioliBattle" type="Node2D" unique_id=1316539389]
+script = ExtResource("1_hnnvu")
+next_scene_path = "res://Scenes/cutscenes/pre_bossfight_gate.tscn"
+
+[node name="Background" type="Node2D" parent="." unique_id=1471219933]
+
+[node name="BackgroundSlot" type="Sprite2D" parent="Background" unique_id=1785403712]
+modulate = Color(0.26, 0.28, 0.33, 1)
+position = Vector2(960, 540)
+texture = ExtResource("2_5amlr")
+
+[node name="Fog1" type="Sprite2D" parent="Background" unique_id=894414162]
+modulate = Color(0.7, 0.8, 0.9, 0.22)
+position = Vector2(-600, 330)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("3_03h54")
+
+[node name="Fog2" type="Sprite2D" parent="Background" unique_id=1006822081]
+modulate = Color(0.7, 0.8, 0.9, 0.22)
+position = Vector2(800, 330)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("3_03h54")
+
+[node name="Motes" type="Sprite2D" parent="Background" unique_id=1573513048]
+modulate = Color(1, 1, 1, 0.3)
+position = Vector2(960, 540)
+scale = Vector2(2, 2)
+texture = ExtResource("4_i37x6")
+
+[node name="Drips1" type="CPUParticles2D" parent="Background" unique_id=43250541]
+position = Vector2(260, 20)
+amount = 4
+lifetime = 1.6
+emission_shape = 3
+emission_rect_extents = Vector2(40, 1)
+direction = Vector2(0, 1)
+spread = 0.0
+gravity = Vector2(0, 700)
+scale_amount_min = 4.0
+scale_amount_max = 5.0
+color = Color(0.6, 0.8, 1, 0.7)
+
+[node name="Drips2" type="CPUParticles2D" parent="Background" unique_id=10427211]
+position = Vector2(1660, 20)
+amount = 4
+lifetime = 1.6
+emission_shape = 3
+emission_rect_extents = Vector2(40, 1)
+direction = Vector2(0, 1)
+spread = 0.0
+gravity = Vector2(0, 700)
+scale_amount_min = 4.0
+scale_amount_max = 5.0
+color = Color(0.6, 0.8, 1, 0.7)
+
+[node name="Vignette" type="TextureRect" parent="Background" unique_id=1736779384]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_3n0f4")
+expand_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Background" unique_id=1773460403]
+libraries/ = SubResource("AnimationLibrary_nmexj")
+autoplay = &"ambient"
+
+[node name="Stage" type="Node2D" parent="." unique_id=108050287]
+
+[node name="Ravioli" type="Node2D" parent="Stage" unique_id=1562515576 instance=ExtResource("5_je07v")]
+visible = false
+position = Vector2(800, 300)
+script = ExtResource("6_bo2ff")
+expression_textures = Dictionary[StringName, Texture2D]({
+&"angry": ExtResource("7_q302a"),
+&"hurt": ExtResource("8_uiv15"),
+&"laugh": ExtResource("9_qq276"),
+&"neutral": ExtResource("10_naul0"),
+&"sad": ExtResource("11_db8ym"),
+&"smug": ExtResource("12_lnko4"),
+&"surprised": ExtResource("13_pqpfm")
+})
+
+[node name="BattleBox" type="Node2D" parent="Stage" unique_id=1700462053]
+visible = false
+position = Vector2(960, 900)
+script = ExtResource("14_8p838")
+
+[node name="Bullets" type="Node2D" parent="Stage" unique_id=1267507526]
+
+[node name="Soul" type="Area2D" parent="Stage" unique_id=1263654294 instance=ExtResource("15_3oskq")]
+collision_mask = 2
+script = ExtResource("16_km1ba")
+
+[node name="AttackBar" type="Node2D" parent="Stage" unique_id=844273625]
+position = Vector2(960, 750)
+script = ExtResource("17_qbvw7")
+
+[node name="SlashEffect" type="Sprite2D" parent="Stage" unique_id=2084154340]
+visible = false
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("18_ffrrq")
+
+[node name="DamagePopup" type="Label" parent="Stage" unique_id=1095253465]
+visible = false
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "0"
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=986083701]
+layer = 10
+offset = Vector2(0, 200)
+transform = Transform2D(1, 0, 0, 1, 0, 200)
+
+[node name="BattleMenu" type="Control" parent="UI" unique_id=1417554247]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("20_ai8o7")
+
+[node name="HpRow" type="Control" parent="UI/BattleMenu" unique_id=774679140]
+anchors_preset = 0
+offset_left = 410.0
+offset_top = 922.0
+offset_right = 410.0
+offset_bottom = 922.0
+
+[node name="Icon" type="TextureRect" parent="UI/BattleMenu/HpRow" unique_id=254119902]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 48.0
+texture = ExtResource("21_4e7qo")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="NameLabel" type="Label" parent="UI/BattleMenu/HpRow" unique_id=281534335]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 2.0
+offset_right = 64.0
+offset_bottom = 2.0
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "MCDANIEL   LV 1"
+
+[node name="HpLabel" type="Label" parent="UI/BattleMenu/HpRow" unique_id=381245232]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 8.0
+offset_right = 500.0
+offset_bottom = 8.0
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "HP"
+
+[node name="HpBack" type="ColorRect" parent="UI/BattleMenu/HpRow" unique_id=1785998803]
+layout_mode = 0
+offset_left = 550.0
+offset_top = 6.0
+offset_right = 720.0
+offset_bottom = 42.0
+color = Color(0.75, 0.1, 0.1, 1)
+
+[node name="HpFill" type="ColorRect" parent="UI/BattleMenu/HpRow" unique_id=1873591583]
+layout_mode = 0
+offset_left = 550.0
+offset_top = 6.0
+offset_right = 720.0
+offset_bottom = 42.0
+color = Color(1, 0.9, 0.1, 1)
+
+[node name="HpValue" type="Label" parent="UI/BattleMenu/HpRow" unique_id=2026219586]
+layout_mode = 0
+offset_left = 740.0
+offset_top = 2.0
+offset_right = 740.0
+offset_bottom = 2.0
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "20 / 20"
+
+[node name="Buttons" type="Control" parent="UI/BattleMenu" unique_id=1134273434]
+anchors_preset = 0
+
+[node name="Fight" type="Control" parent="UI/BattleMenu/Buttons" unique_id=539488112]
+anchors_preset = 0
+offset_left = 410.0
+offset_top = 985.0
+offset_right = 655.0
+offset_bottom = 1057.0
+
+[node name="Frame" type="Panel" parent="UI/BattleMenu/Buttons/Fight" unique_id=778534009]
+layout_mode = 0
+offset_right = 245.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dfns5")
+
+[node name="Icon" type="TextureRect" parent="UI/BattleMenu/Buttons/Fight" unique_id=795134982]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 52.0
+offset_bottom = 52.0
+texture = ExtResource("22_l0wru")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Text" type="Label" parent="UI/BattleMenu/Buttons/Fight" unique_id=2118689228]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 14.0
+offset_right = 70.0
+offset_bottom = 14.0
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 38
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "FIGHT"
+
+[node name="Act" type="Control" parent="UI/BattleMenu/Buttons" unique_id=720536892]
+anchors_preset = 0
+offset_left = 685.0
+offset_top = 985.0
+offset_right = 930.0
+offset_bottom = 1057.0
+
+[node name="Frame" type="Panel" parent="UI/BattleMenu/Buttons/Act" unique_id=1445476633]
+layout_mode = 0
+offset_right = 245.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nkqw6")
+
+[node name="Icon" type="TextureRect" parent="UI/BattleMenu/Buttons/Act" unique_id=1156685571]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 52.0
+offset_bottom = 52.0
+texture = ExtResource("23_kvhst")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Text" type="Label" parent="UI/BattleMenu/Buttons/Act" unique_id=722205730]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 14.0
+offset_right = 70.0
+offset_bottom = 14.0
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 38
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "ACT"
+
+[node name="Item" type="Control" parent="UI/BattleMenu/Buttons" unique_id=209306084]
+anchors_preset = 0
+offset_left = 960.0
+offset_top = 985.0
+offset_right = 1205.0
+offset_bottom = 1057.0
+
+[node name="Frame" type="Panel" parent="UI/BattleMenu/Buttons/Item" unique_id=740510138]
+layout_mode = 0
+offset_right = 245.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_whhxs")
+
+[node name="Icon" type="TextureRect" parent="UI/BattleMenu/Buttons/Item" unique_id=723537390]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 52.0
+offset_bottom = 52.0
+texture = ExtResource("24_ko4rp")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Text" type="Label" parent="UI/BattleMenu/Buttons/Item" unique_id=784878801]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 14.0
+offset_right = 70.0
+offset_bottom = 14.0
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 38
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "ITEM"
+
+[node name="Mercy" type="Control" parent="UI/BattleMenu/Buttons" unique_id=1097630322]
+anchors_preset = 0
+offset_left = 1235.0
+offset_top = 985.0
+offset_right = 1480.0
+offset_bottom = 1057.0
+
+[node name="Frame" type="Panel" parent="UI/BattleMenu/Buttons/Mercy" unique_id=264480971]
+layout_mode = 0
+offset_right = 245.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4yx7j")
+
+[node name="Icon" type="TextureRect" parent="UI/BattleMenu/Buttons/Mercy" unique_id=1281771016]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 52.0
+offset_bottom = 52.0
+texture = ExtResource("25_enpyp")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Text" type="Label" parent="UI/BattleMenu/Buttons/Mercy" unique_id=730721813]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 14.0
+offset_right = 70.0
+offset_bottom = 14.0
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 38
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "MERCY"
+
+[node name="List" type="Control" parent="UI/BattleMenu" unique_id=989610947]
+anchors_preset = 0
+
+[node name="Slot0" type="Label" parent="UI/BattleMenu/List" unique_id=24071848]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 640.0
+offset_right = 470.0
+offset_bottom = 640.0
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "* "
+
+[node name="Slot1" type="Label" parent="UI/BattleMenu/List" unique_id=1897805948]
+layout_mode = 0
+offset_left = 1030.0
+offset_top = 640.0
+offset_right = 1030.0
+offset_bottom = 640.0
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "* "
+
+[node name="Slot2" type="Label" parent="UI/BattleMenu/List" unique_id=127971428]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 718.0
+offset_right = 470.0
+offset_bottom = 718.0
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "* "
+
+[node name="Slot3" type="Label" parent="UI/BattleMenu/List" unique_id=732352611]
+layout_mode = 0
+offset_left = 1030.0
+offset_top = 718.0
+offset_right = 1030.0
+offset_bottom = 718.0
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "* "
+
+[node name="Slot4" type="Label" parent="UI/BattleMenu/List" unique_id=1227700900]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 796.0
+offset_right = 470.0
+offset_bottom = 796.0
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "* "
+
+[node name="Slot5" type="Label" parent="UI/BattleMenu/List" unique_id=900268164]
+layout_mode = 0
+offset_left = 1030.0
+offset_top = 796.0
+offset_right = 1030.0
+offset_bottom = 796.0
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "* "
+
+[node name="TargetHp" type="Control" parent="UI/BattleMenu/List" unique_id=537514798]
+anchors_preset = 0
+offset_left = 790.0
+offset_top = 656.0
+offset_right = 790.0
+offset_bottom = 656.0
+
+[node name="Back" type="ColorRect" parent="UI/BattleMenu/List/TargetHp" unique_id=504652520]
+layout_mode = 0
+offset_right = 170.0
+offset_bottom = 30.0
+color = Color(0.75, 0.1, 0.1, 1)
+
+[node name="Fill" type="ColorRect" parent="UI/BattleMenu/List/TargetHp" unique_id=568974139]
+layout_mode = 0
+offset_right = 170.0
+offset_bottom = 30.0
+color = Color(0.2, 0.9, 0.3, 1)
+
+[node name="Heart" type="Sprite2D" parent="UI/BattleMenu" unique_id=933206122]
+scale = Vector2(2, 2)
+texture = ExtResource("26_r7ary")
+hframes = 3
+
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=1029131507]
+layer = 20
+
+[node name="Fade" type="ColorRect" parent="Overlay" unique_id=1541192957]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flash" type="ColorRect" parent="Overlay" unique_id=144346410]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Danger" type="ColorRect" parent="Overlay" unique_id=714979995]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.1, 0.1, 0)
+
+[node name="GameOver" type="Control" parent="Overlay" unique_id=584440953]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Back" type="ColorRect" parent="Overlay/GameOver" unique_id=318895605]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="Label" parent="Overlay/GameOver" unique_id=1928637764]
+layout_mode = 0
+offset_top = 380.0
+offset_right = 1920.0
+offset_bottom = 549.0
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 130
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Overlay/GameOver" unique_id=879784658]
+layout_mode = 0
+offset_top = 560.0
+offset_right = 1920.0
+offset_bottom = 622.4
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 48
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "McDaniel crumbled. Stay firm."
+horizontal_alignment = 1
+
+[node name="Quip" type="Label" parent="Overlay/GameOver" unique_id=1436407961]
+layout_mode = 0
+offset_top = 650.0
+offset_right = 1920.0
+offset_bottom = 691.6
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+text = "Somewhere, a rat is asking if that counts as a win."
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Overlay/GameOver" unique_id=1134093142]
+layout_mode = 0
+offset_top = 880.0
+offset_right = 1920.0
+offset_bottom = 926.8
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Press Z to try again"
+horizontal_alignment = 1
+
+[node name="EndCard" type="Control" parent="Overlay" unique_id=269251338]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Back" type="ColorRect" parent="Overlay/EndCard" unique_id=719358778]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.92)
+
+[node name="Title" type="Label" parent="Overlay/EndCard" unique_id=2044964541]
+layout_mode = 0
+offset_top = 330.0
+offset_right = 1920.0
+offset_bottom = 447.0
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 90
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "McDANIEL vs. RAVIOLI"
+horizontal_alignment = 1
+
+[node name="Outcome" type="Label" parent="Overlay/EndCard" unique_id=1778510660]
+layout_mode = 0
+offset_top = 500.0
+offset_right = 1920.0
+offset_bottom = 572.8
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 56
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+text = "Outcome"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Overlay/EndCard" unique_id=1720680680]
+layout_mode = 0
+offset_top = 780.0
+offset_right = 1920.0
+offset_bottom = 826.8
+theme_override_fonts/font = ExtResource("19_2wgmx")
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Press Z to fight again"
+horizontal_alignment = 1
+
+[node name="Audio" type="Node" parent="." unique_id=1737575034]
+
+[node name="Music" type="AudioStreamPlayer" parent="Audio" unique_id=817618680]
+stream = ExtResource("27_1wyel")
+bus = &"Music"
+script = ExtResource("28_h1110")
+
+[node name="Sfx" type="Node" parent="Audio" unique_id=804002322]
+script = ExtResource("29_ycx67")
+
+[node name="MenuMove" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=195482998]
+stream = ExtResource("30_ubru7")
+bus = &"SFX"
+
+[node name="MenuSelect" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=2102831611]
+stream = ExtResource("31_mdolm")
+bus = &"SFX"
+
+[node name="MenuBack" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=1701937827]
+stream = ExtResource("32_2f3mx")
+bus = &"SFX"
+
+[node name="Hurt" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=136681954]
+stream = ExtResource("33_n80tp")
+bus = &"SFX"
+
+[node name="Slash" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=1161876579]
+stream = ExtResource("34_42m67")
+bus = &"SFX"
+
+[node name="HitEnemy" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=2006698698]
+stream = ExtResource("35_sdh8m")
+bus = &"SFX"
+
+[node name="Miss" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=1432831866]
+stream = ExtResource("36_x8v08")
+bus = &"SFX"
+
+[node name="Heal" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=1290869866]
+stream = ExtResource("37_w2qs7")
+bus = &"SFX"
+
+[node name="Warning" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=1219941129]
+stream = ExtResource("38_yxt7c")
+bus = &"SFX"
+
+[node name="TrapSnap" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=45997955]
+stream = ExtResource("39_lrlo6")
+bus = &"SFX"
+
+[node name="Squeak" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=1756178013]
+stream = ExtResource("40_7s305")
+bus = &"SFX"
+
+[node name="SqueakLong" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=1013950442]
+stream = ExtResource("41_q8qmm")
+bus = &"SFX"
+
+[node name="Thud" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=1895160066]
+stream = ExtResource("42_0s8gm")
+bus = &"SFX"
+
+[node name="Whoosh" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=1554677629]
+stream = ExtResource("43_ty4p7")
+bus = &"SFX"
+
+[node name="NoodleSlap" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=2094629920]
+stream = ExtResource("44_r3gm6")
+bus = &"SFX"
+
+[node name="Spare" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=270933711]
+stream = ExtResource("45_pougk")
+bus = &"SFX"
+
+[node name="SoulBreak" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=1609698609]
+stream = ExtResource("46_kq0x4")
+bus = &"SFX"
+
+[node name="Encounter" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=68013761]
+stream = ExtResource("47_hrhmf")
+bus = &"SFX"
+
+[node name="Bounce" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=596795274]
+stream = ExtResource("48_trg6n")
+bus = &"SFX"
+
+[node name="Coin" type="AudioStreamPlayer" parent="Audio/Sfx" unique_id=865002421]
+stream = ExtResource("49_3wfuc")
+bus = &"SFX"
+
+[node name="Attacks" type="Node" parent="." unique_id=1639470829]
+
+[node name="MeatballSpecial" type="Node" parent="Attacks" unique_id=1316610995]
+script = ExtResource("50_2l6eo")
+
+[node name="PigeonSquad" type="Node" parent="Attacks" unique_id=1838492074]
+script = ExtResource("51_wuuqo")
+
+[node name="MousetrapBuffet" type="Node" parent="Attacks" unique_id=1404914760]
+script = ExtResource("52_g1vmf")
+
+[node name="SpaghettiSlap" type="Node" parent="Attacks" unique_id=1899185198]
+script = ExtResource("53_f5wed")
+
+[node name="RollingCans" type="Node" parent="Attacks" unique_id=2064834573]
+script = ExtResource("54_bp20t")
+
+[node name="RatRace" type="Node" parent="Attacks" unique_id=774957115]
+script = ExtResource("55_psbsi")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=608963547]
+libraries/ = SubResource("AnimationLibrary_rk4fi")

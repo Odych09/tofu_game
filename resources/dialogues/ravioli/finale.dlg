@@ -1,0 +1,30 @@
+# Everything here is auto-advancing, because the drop at 0:68 does not wait for anyone.
+~ buildup
+@event theme ravioli_bubble
+Ravioli (smug, auto=1.0): Okay okay okay.
+Ravioli (angry, auto=1.1): I wasn't gonna do this.
+Ravioli (laugh, auto=1.1): I was [i]definitely[/i] gonna do this.
+@event shake big
+Ravioli (angry, auto=0.8): [shake]ALL STAFF TO THE CORNER![/shake]
+@end
+
+~ buildup_friendly
+@event theme ravioli_bubble
+Ravioli (smug, auto=1.4): Fine. Mercy's on the table. [i]Pending[/i].
+Ravioli (laugh, auto=1.3): But first you're gonna see my best thing.
+@event shake big
+Ravioli (laugh, auto=0.8): [shake]THE RAT RACE![/shake]
+@end
+
+~ menu_taken
+@event theme ravioli_bubble
+Ravioli (angry, auto=1.4): Okay, that's enough menu.
+@end
+
+~ outro
+@event theme ravioli_flavor
+@speaker _
+_ (auto=2.2): Ravioli is out of breath, out of ammo, and out of dignity.
+@event theme ravioli_bubble
+Ravioli (hurt, auto=1.6): ...need... a moment.
+@end

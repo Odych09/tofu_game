@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://d04xk5wtdebm8"]
+
+[ext_resource type="Script" uid="uid://dcchtd5w2bv6k" path="res://Scripts/enemies/enemy.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cd338bm3lcbqk" path="res://Assets/enemies/enemy_tofu.png" id="2_notgg"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(52, 38)
+
+[sub_resource type="SpriteFrames" id="f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_notgg")
+}],
+"loop": 1,
+"name": &"die",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_notgg")
+}],
+"loop": 1,
+"name": &"hurt",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_notgg")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_notgg")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(60, 46)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=894093038]
+collision_layer = 2
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=517130345]
+position = Vector2(0, -19)
+shape = SubResource("body")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=957963616]
+position = Vector2(-4, -46)
+sprite_frames = SubResource("f")
+animation = &"die"
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=779727215]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2010724734]
+position = Vector2(0, -23)
+shape = SubResource("hurt")
+
+[node name="LedgeCheck" type="RayCast2D" parent="." unique_id=109909474]
+position = Vector2(-34, -10)
+target_position = Vector2(0, 40)
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="." unique_id=2069906741]

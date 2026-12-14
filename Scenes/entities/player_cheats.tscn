@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://Scripts/shaders/rainbow_tint.gdshader" id="1_shad"]
+[ext_resource type="Script" path="res://Scripts/gameplay/player_cheats.gd" id="2_scri"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("1_shad")
+
+[node name="PlayerCheats" type="Node"]
+script = ExtResource("2_scri")
+rainbow_material = SubResource("ShaderMaterial_1")

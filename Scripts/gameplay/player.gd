@@ -1,9 +1,9 @@
+
 extends CharacterBody2D
 
 signal state_changed(old_state, new_state)
 signal jumped
 signal landed(impact_speed: float)
-signal dashed(direction: float)
 signal slide_started
 signal zipline_grabbed
 signal zipline_released
@@ -12,7 +12,6 @@ signal wall_bounced(impact_speed: float, direction: float)
 
 enum State {
 	NORMAL,
-	DASHING,
 	SLIDING,
 	CROUCHING,
 	ZIPLINING,
@@ -28,21 +27,21 @@ enum SpeedTier {
 @export var run_speed := 1200.0
 @export var max_run_speed := 1300.0
 @export var sprint_build_rate := 180.0
-@export var ground_acceleration := 4500.0
-@export var ground_turn_acceleration := 9000.0
-@export var ground_friction := 4000.0
+@export var ground_acceleration := 3800.0
+@export var ground_turn_acceleration := 6500.0
+@export var ground_friction := 3200.0
 
 @export_group("Air Control")
-@export var air_acceleration := 3800.0
-@export var air_turn_acceleration := 7500.0
-@export var air_friction := 400.0
+@export var air_acceleration := 2600.0
+@export var air_turn_acceleration := 4200.0
+@export var air_friction := 220.0
 
 @export_group("Momentum")
-@export var ground_overspeed_deceleration := 2500.0
-@export var air_overspeed_deceleration := 150.0
+@export var ground_overspeed_deceleration := 1000.0
+@export var air_overspeed_deceleration := 120.0
 @export var max_horizontal_speed := 2600.0
 @export var absolute_max_speed := 4500.0
-@export var overspeed_limit_decay := 1500.0
+@export var overspeed_limit_decay := 1200.0
 
 @export_group("Jumping")
 @export var jump_speed := 700.0
@@ -53,46 +52,44 @@ enum SpeedTier {
 @export var coyote_time := 0.1
 @export var jump_buffer_time := 0.12
 
-@export_group("Dash")
-@export var dash_boost := 600.0
-@export var dash_duration := 0.14
-@export var dash_cooldown := 0.15
-@export var dash_buffer_time := 0.1
-@export var max_air_dashes := 1
-@export var dash_ignores_gravity := true
-
 @export_group("Slide and Crouch")
 @export var slide_min_speed := 900.0
 @export var slide_friction := 0.0
-@export var slide_slope_acceleration := 1000.0
+@export var slide_slope_acceleration := 1100.0
+@export var slide_steering := 750.0
+@export var slide_turn_acceleration := 5000.0
 @export var slide_end_speed := 250.0
 @export_range(0.1, 1.0) var sliding_height_ratio := 0.35
 @export var crawl_speed := 800.0
 
 @export_group("Zipline")
-@export var zipline_min_speed := 900.0
-@export var zipline_max_speed := 2400.0
-@export var zipline_gravity := 2400.0
-@export var zipline_hang_distance := 80.0
-@export var zipline_attach_time := 0.12
-@export var zipline_jump_speed := 750.0
-@export var zipline_regrab_delay := 0.35
-@export var zipline_release_control_time := 0.15
+@export var zipline_min_speed := 800.0
+@export var zipline_max_speed := 2800.0
+@export var zipline_gravity := 2200.0
+@export var zipline_drag := 24.0
+@export var zipline_pump_acceleration := 500.0
+@export var zipline_brake_acceleration := 1100.0
+@export var zipline_hang_distance := 78.0
+@export var zipline_attach_time := 0.1
+@export var zipline_jump_speed := 850.0
+@export var zipline_end_launch_lift := 520.0
+@export var zipline_end_tangent_boost := 180.0
+@export var zipline_regrab_delay := 0.3
 
 @export_group("Wall Bounce")
 @export var wall_bounce_enabled := true
-@export var wall_bounce_min_speed := 700.0
-@export var wall_bounce_energy_kept := 0.7
+@export var wall_bounce_min_speed := 1700.0
+@export var wall_bounce_energy_kept := 0.75
 @export var wall_bounce_min_speed_out := 500.0
 @export var wall_bounce_lift_ratio := 0.25
-@export var wall_bounce_max_lift := 500.0
-@export var wall_bounce_control_return_time := 0.3
-@export var wall_bounce_cooldown := 0.12
-@export var wall_bounce_refreshes_air_dash := true
-@export var wall_bounce_hit_stop := 0.04
+@export var wall_bounce_max_lift := 480.0
+@export_range(0.0, 25.0, 0.5) var wall_normal_tolerance_degrees := 10.0
+@export var wall_bounce_cooldown := 0.16
+@export var wall_bounce_hit_stop := 0.025
 
 @export_group("Floor")
-@export var floor_snap_distance := 60.0
+@export var floor_snap_distance := 32.0
+@export var slide_floor_snap_distance := 56.0
 @export var max_floor_angle_degrees := 47.0
 
 @export_group("Combat")
@@ -101,7 +98,6 @@ enum SpeedTier {
 
 @export_group("Juice")
 @export var jump_stretch := Vector2(0.8, 1.25)
-@export var dash_stretch := Vector2(1.5, 0.75)
 @export var wall_squash := Vector2(0.55, 1.2)
 @export var landing_squash_strength := 0.35
 @export var landing_effect_min_speed := 450.0
@@ -114,16 +110,19 @@ enum SpeedTier {
 @export var art_faces_right := true
 @export var fast_speed := 1600.0
 @export var insane_speed := 2200.0
-@export var afterimage_interval := 0.04
+@export var afterimage_interval := 0.06
+@export_range(1, 32) var max_active_afterimages := 10
 @export var afterimage_color := Color(0.5, 0.9, 1.0, 0.5)
 
-const WALL_CHECK_DISTANCE := 2.0
+const AFTERIMAGE_SCENE := preload("res://Scenes/entities/afterimage.tscn")
+const RELEASE_BURST_SCENE := preload("res://Scenes/entities/punch_impact.tscn")
 
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var visual: Node2D = $Visual
 @onready var sprite: AnimatedSprite2D = $Visual/AnimatedSprite2D
 @onready var effects_player: AnimationPlayer = $AnimationPlayer
 @onready var camera: PlayerCamera = $Camera2D
+@onready var zipline_grip: Line2D = $ZiplineGrip
 
 @onready var feet_marker: Marker2D = $Markers/Feet
 @onready var front_marker: Marker2D = $Markers/Front
@@ -134,13 +133,10 @@ const WALL_CHECK_DISTANCE := 2.0
 @onready var slide_sparks: CPUParticles2D = $Markers/Feet/SlideSparks
 @onready var land_dust: CPUParticles2D = $Markers/Feet/LandDust
 @onready var jump_puff: CPUParticles2D = $Markers/Feet/JumpPuff
-@onready var dash_trail: CPUParticles2D = $Markers/Back/DashTrail
 @onready var zip_sparks: CPUParticles2D = $Markers/Head/ZipSparks
 @onready var wall_burst: CPUParticles2D = $Particles/WallBurst
-
-@onready var zipline: AudioStreamPlayer2D = $Audio/zipline
-@onready var footstep: AudioStreamPlayer2D = $Audio/footstep
-
+@onready var punch_controller: PunchController = $PunchController
+@onready var punch_sprite: Sprite2D = $PunchController/Fist/Sprite2D
 
 var state := State.NORMAL
 var facing_direction := 1.0
@@ -154,7 +150,6 @@ var jump_buffer_timer := 0.0
 var launch_pending := false
 
 var wall_bounce_cooldown_timer := 0.0
-var dash_buffer_timer := 0.0
 var one_shot_timer := 0.0
 var afterimage_timer := 0.0
 var speed_tier := SpeedTier.NORMAL
@@ -167,15 +162,12 @@ var zipline_speed := 0.0
 var zipline_regrab_timer := 0.0
 var zipline_snap_offset := Vector2.ZERO
 var zipline_tween: Tween
+var active_zipline: Zipline
 
 var control_strength := 1.0
 var control_tween: Tween
 
-var dash_timer := 0.0
-var dash_cooldown_timer := 0.0
-var dash_direction := 1.0
-var dash_current_speed := 0.0
-var air_dashes_remaining := 0
+var active_afterimages: Array[Afterimage] = []
 
 var horizontal_speed_limit := 0.0
 var jump_cut_enabled := true
@@ -184,17 +176,18 @@ var velocity_before_move := Vector2.ZERO
 var body_shape: RectangleShape2D
 var standing_height := 0.0
 var shape_bottom_y := 0.0
-var wall_check_result := KinematicCollision2D.new()
 
 var visual_tween: Tween
 var tilt_angle := 0.0
 var recoil_angle := 0.0
 var sprite_rest_x := 0.0
 var marker_side_offset := 0.0
+var slide_anim_pos := Vector2(-24, -24)
+var normal_anim_pos := Vector2(0.994, -34.83)
 
 
 func _ready() -> void:
-	DialFox.register_target("res://dialogue/speakers/Tofu.tres",sprite)
+	DialFox.register_target("res://dialogue/speakers/Tofu.tres", sprite)
 	body_shape = collision_shape.shape.duplicate() as RectangleShape2D
 	collision_shape.shape = body_shape
 	standing_height = body_shape.size.y
@@ -215,13 +208,10 @@ func _physics_process(delta: float) -> void:
 	update_timers(delta)
 	update_floor_state()
 	read_input()
-	play_sfx()
 
 	match state:
 		State.NORMAL:
 			process_normal_state(delta)
-		State.DASHING:
-			process_dash_state(delta)
 		State.SLIDING:
 			process_slide_state(delta)
 		State.CROUCHING:
@@ -233,11 +223,32 @@ func _physics_process(delta: float) -> void:
 	limit_horizontal_speed()
 
 	velocity_before_move = velocity
+	floor_snap_length = slide_floor_snap_distance if state == State.SLIDING else floor_snap_distance
+
 	if state != State.ZIPLINING:
 		move_and_slide()
 		handle_wall_hit()
 
+	check_hazards()
 	update_visuals(delta)
+
+
+func check_hazards() -> void:
+	for tilemap in get_tree().get_nodes_in_group("hazard_tilemaps"):
+		if not tilemap is TileMapLayer:
+			continue
+
+		var tile_position = tilemap.local_to_map(
+			tilemap.to_local(global_position)
+		)
+
+		var tile_data = tilemap.get_cell_tile_data(tile_position)
+
+		if tile_data != null and tile_data.get_custom_data("hazard") == true:
+			var manager := LevelUtils.get_manager(get_tree())
+			if manager:
+				manager.kill_player()
+			return
 
 
 func read_input() -> void:
@@ -261,16 +272,12 @@ func read_input() -> void:
 
 	if Input.is_action_just_pressed("jump"):
 		jump_buffer_timer = jump_buffer_time
-	if Input.is_action_just_pressed("dash"):
-		dash_buffer_timer = dash_buffer_time
 
 
 func update_timers(delta: float) -> void:
 	coyote_timer = maxf(coyote_timer - delta, 0.0)
 	jump_buffer_timer = maxf(jump_buffer_timer - delta, 0.0)
-	dash_cooldown_timer = maxf(dash_cooldown_timer - delta, 0.0)
 	wall_bounce_cooldown_timer = maxf(wall_bounce_cooldown_timer - delta, 0.0)
-	dash_buffer_timer = maxf(dash_buffer_timer - delta, 0.0)
 	zipline_regrab_timer = maxf(zipline_regrab_timer - delta, 0.0)
 	one_shot_timer = maxf(one_shot_timer - delta, 0.0)
 
@@ -289,13 +296,9 @@ func update_floor_state() -> void:
 
 	if is_on_ground:
 		coyote_timer = coyote_time
-		if state != State.DASHING:
-			air_dashes_remaining = max_air_dashes
 
 
 func process_normal_state(delta: float) -> void:
-	if try_start_dash():
-		return
 	if try_start_slide():
 		return
 
@@ -338,10 +341,14 @@ func apply_horizontal_movement(delta: float) -> void:
 
 
 func apply_friction(delta: float, is_on_ground: bool) -> void:
+	var speed := absf(velocity.x)
 	var friction := air_friction
+
 	if is_on_ground:
 		friction = ground_friction
-	elif absf(velocity.x) > run_speed:
+		if speed > current_run_speed:
+			friction = ground_overspeed_deceleration
+	elif speed > run_speed:
 		friction = air_overspeed_deceleration
 
 	velocity.x = move_toward(velocity.x, 0.0, friction * control_strength * delta)
@@ -349,6 +356,10 @@ func apply_friction(delta: float, is_on_ground: bool) -> void:
 
 func apply_gravity(delta: float) -> void:
 	var gravity := rise_gravity
+	var fall_limit := max_fall_speed
+
+	if is_instance_valid(punch_controller) and punch_controller.is_slam_active():
+		fall_limit = punch_controller.slam_max_speed
 
 	if velocity.y > 0.0:
 		gravity = fall_gravity
@@ -356,7 +367,7 @@ func apply_gravity(delta: float) -> void:
 	elif jump_cut_enabled and not Input.is_action_pressed("jump"):
 		gravity = rise_gravity * jump_release_gravity_multiplier
 
-	velocity.y = minf(velocity.y + gravity * delta, max_fall_speed)
+	velocity.y = minf(velocity.y + gravity * delta, fall_limit)
 
 
 func limit_horizontal_speed() -> void:
@@ -387,78 +398,6 @@ func jump_from_ground() -> void:
 	jumped.emit()
 
 
-func try_start_dash() -> bool:
-	if dash_buffer_timer <= 0.0:
-		return false
-	if dash_cooldown_timer > 0.0:
-		return false
-
-	var is_air_dash := not is_on_floor()
-	if is_air_dash and air_dashes_remaining <= 0:
-		return false
-
-	var direction := input_direction if input_direction != 0.0 else facing_direction
-
-	if is_touching_wall(direction):
-		return false
-
-	if state == State.SLIDING or state == State.CROUCHING:
-		if not can_stand_up():
-			return false
-		stand_up()
-
-	dash_buffer_timer = 0.0
-	if is_air_dash:
-		air_dashes_remaining -= 1
-
-	var speed_in_dash_direction := maxf(velocity.x * direction, run_speed)
-
-	change_state(State.DASHING)
-	dash_direction = direction
-	facing_direction = direction
-	dash_timer = dash_duration
-	dash_current_speed = minf(speed_in_dash_direction + dash_boost, absolute_max_speed)
-	horizontal_speed_limit = maxf(horizontal_speed_limit, dash_current_speed)
-	velocity.x = dash_direction * dash_current_speed
-	if dash_ignores_gravity:
-		velocity.y = 0.0
-
-	play_squash(dash_stretch, 0.25)
-	spawn_afterimage()
-	camera.kick(Vector2(dash_direction, 0.0), 40.0)
-	dashed.emit(dash_direction)
-	return true
-
-
-func process_dash_state(delta: float) -> void:
-	dash_timer -= delta
-
-	if jump_buffer_timer > 0.0 and coyote_timer > 0.0:
-		finish_dash()
-		jump_from_ground()
-		return
-
-	if is_on_floor() and Input.is_action_just_pressed("slide"):
-		finish_dash()
-		try_start_slide()
-		return
-
-	velocity.x = dash_direction * dash_current_speed
-	if dash_ignores_gravity:
-		velocity.y = 0.0
-	else:
-		apply_gravity(delta)
-
-	if dash_timer <= 0.0:
-		finish_dash()
-
-
-func finish_dash() -> void:
-	change_state(State.NORMAL)
-	dash_cooldown_timer = dash_cooldown
-	velocity.x = dash_direction * dash_current_speed
-
-
 func try_start_slide() -> bool:
 	if not is_on_floor():
 		return false
@@ -468,10 +407,10 @@ func try_start_slide() -> bool:
 	if not wants_to_slide:
 		return false
 
-	var direction := input_direction if input_direction != 0.0 else signf(velocity.x)
 	var is_moving_fast := absf(velocity.x) >= crawl_speed
+	var direction := signf(velocity.x) if is_moving_fast else input_direction
 
-	if direction == 0.0 or (input_direction == 0.0 and not is_moving_fast):
+	if direction == 0.0:
 		start_crouch()
 		return true
 
@@ -485,6 +424,7 @@ func try_start_slide() -> bool:
 
 func begin_slide(direction: float, speed: float) -> void:
 	change_state(State.SLIDING)
+	sprite.position.y = slide_anim_pos.y
 	facing_direction = direction
 	velocity.x = direction * speed
 	set_body_height(standing_height * sliding_height_ratio)
@@ -497,13 +437,17 @@ func start_crouch() -> void:
 
 
 func process_slide_state(delta: float) -> void:
-	if try_start_dash():
-		return
-
 	apply_gravity(delta)
 
 	if is_on_floor():
 		velocity.x += get_floor_normal().x * slide_slope_acceleration * delta
+
+	if input_direction != 0.0:
+		if velocity.x * input_direction < 0.0:
+			velocity.x = move_toward(velocity.x, input_direction * slide_min_speed, slide_turn_acceleration * delta)
+		else:
+			velocity.x += input_direction * slide_steering * delta
+
 	velocity.x = move_toward(velocity.x, 0.0, slide_friction * delta)
 
 	var has_headroom := can_stand_up()
@@ -518,6 +462,7 @@ func process_slide_state(delta: float) -> void:
 	var slide_is_over := not is_on_floor() \
 			or not Input.is_action_pressed("slide") \
 			or absf(velocity.x) <= slide_end_speed
+
 	if slide_is_over:
 		end_slide()
 
@@ -532,6 +477,7 @@ func crawl_under_ceiling(delta: float) -> void:
 
 
 func end_slide() -> void:
+	sprite.position.y = normal_anim_pos.y
 	if can_stand_up():
 		stand_up()
 	else:
@@ -539,9 +485,6 @@ func end_slide() -> void:
 
 
 func process_crouch_state(delta: float) -> void:
-	if try_start_dash():
-		return
-
 	apply_gravity(delta)
 
 	var has_headroom := can_stand_up()
@@ -572,12 +515,15 @@ func move_while_crouched(delta: float) -> void:
 
 
 func stand_up() -> void:
+	sprite.position.y = normal_anim_pos.y
 	change_state(State.NORMAL)
 	set_body_height(standing_height)
 
 
 func can_stand_up() -> bool:
 	var missing_height := standing_height - body_shape.size.y
+	if missing_height <= 0.1:
+		return true
 	return not test_move(global_transform, Vector2(0.0, -missing_height))
 
 
@@ -586,7 +532,7 @@ func set_body_height(new_height: float) -> void:
 	collision_shape.position.y = shape_bottom_y - new_height / 2.0
 
 
-func try_grab_zipline(line_start: Vector2, line_end: Vector2) -> bool:
+func try_grab_zipline(line_start: Vector2, line_end: Vector2, zipline: Zipline = null) -> bool:
 	if state == State.ZIPLINING or zipline_regrab_timer > 0.0:
 		return false
 	if state == State.SLIDING or state == State.CROUCHING:
@@ -596,9 +542,7 @@ func try_grab_zipline(line_start: Vector2, line_end: Vector2) -> bool:
 	if line.length() < 1.0:
 		return false
 
-	if state == State.DASHING:
-		finish_dash()
-
+	active_zipline = zipline
 	zipline_start = line_start
 	zipline_length = line.length()
 	zipline_direction = line / zipline_length
@@ -609,11 +553,13 @@ func try_grab_zipline(line_start: Vector2, line_end: Vector2) -> bool:
 	var entry_speed := velocity.dot(zipline_direction)
 	var travel_sign := signf(entry_speed)
 	if absf(entry_speed) < 300.0:
-		if absf(zipline_direction.y) > 0.01:
+		if absf(zipline_direction.y) > 0.05:
 			travel_sign = signf(zipline_direction.y)
 		else:
 			travel_sign = facing_direction * signf(zipline_direction.x)
+
 	zipline_speed = travel_sign * clampf(absf(entry_speed), zipline_min_speed, zipline_max_speed)
+	update_zipline_cable()
 
 	var hanging_position := zipline_hanging_position()
 	zipline_snap_offset = (global_position - hanging_position).limit_length(160.0)
@@ -626,99 +572,144 @@ func try_grab_zipline(line_start: Vector2, line_end: Vector2) -> bool:
 	velocity = zipline_direction * zipline_speed
 	jump_buffer_timer = 0.0
 	coyote_timer = 0.0
-	refresh_air_dash()
+	refill_punches()
 
 	play_squash(Vector2(0.85, 1.2), 0.25)
 	play_effect(&"flash")
 	camera.shake(4.0)
-	camera.kick(zipline_direction * signf(zipline_speed), 25.0)
+	camera.kick(zipline_direction * signf(zipline_speed), 32.0)
+	camera.punch_zoom(0.035)
 	zipline_grabbed.emit()
 	return true
 
 
 func zipline_hanging_position() -> Vector2:
+	if is_instance_valid(active_zipline):
+		return active_zipline.get_rider_position(zipline_progress / maxf(zipline_length, 1.0), zipline_hang_distance)
+
 	var point_on_line := zipline_start + zipline_direction * clampf(zipline_progress, 0.0, zipline_length)
-	return point_on_line + Vector2(0.0, zipline_hang_distance)
+	return point_on_line + Vector2.DOWN * zipline_hang_distance
+
+
+func update_zipline_cable() -> void:
+	if is_instance_valid(active_zipline):
+		active_zipline.set_rider(zipline_progress / maxf(zipline_length, 1.0))
 
 
 func process_zipline_state(delta: float) -> void:
 	zipline_speed += zipline_direction.y * zipline_gravity * delta
-	zipline_speed = signf(zipline_speed) * clampf(absf(zipline_speed), zipline_min_speed, zipline_max_speed)
-	
 
+	if input_direction != 0.0 and absf(zipline_direction.x) > 0.15:
+		var input_along_cable := input_direction * signf(zipline_direction.x)
+		if zipline_speed == 0.0 or signf(zipline_speed) == input_along_cable:
+			zipline_speed += input_along_cable * zipline_pump_acceleration * delta
+		else:
+			zipline_speed = move_toward(zipline_speed, 0.0, zipline_brake_acceleration * delta)
+
+	zipline_speed = move_toward(zipline_speed, 0.0, zipline_drag * delta)
+	zipline_speed = clampf(zipline_speed, -zipline_max_speed, zipline_max_speed)
 	zipline_progress += zipline_speed * delta
 	velocity = zipline_direction * zipline_speed
+
 	if absf(velocity.x) > 1.0:
 		facing_direction = signf(velocity.x)
+
+	update_zipline_cable()
 
 	if jump_buffer_timer > 0.0:
 		jump_buffer_timer = 0.0
 		release_zipline(true)
 		return
-	if dash_buffer_timer > 0.0:
-		release_zipline(false)
-		try_start_dash()
-		return
+
 	if Input.is_action_just_pressed("slide"):
 		release_zipline(false)
 		return
 
 	if zipline_progress <= 0.0 or zipline_progress >= zipline_length:
 		zipline_progress = clampf(zipline_progress, 0.0, zipline_length)
-		release_zipline(false)
+		update_zipline_cable()
+		global_position = zipline_hanging_position() + zipline_snap_offset
+		release_zipline(false, true)
 		return
 
 	global_position = zipline_hanging_position() + zipline_snap_offset
 
 
-func release_zipline(is_jumping: bool) -> void:
+func release_zipline(is_jumping: bool, at_endpoint := false) -> void:
 	if state != State.ZIPLINING:
 		return
+
+	var release_direction := zipline_direction * signf(zipline_speed)
+	var release_strength := clampf(absf(zipline_speed) / zipline_max_speed, 0.0, 1.0)
 
 	if zipline_tween:
 		zipline_tween.kill()
 	zipline_snap_offset = Vector2.ZERO
-	change_state(State.NORMAL)
+	if is_instance_valid(active_zipline):
+		active_zipline.clear_rider()
+	active_zipline = null
 
+	change_state(State.NORMAL)
 	velocity = zipline_direction * zipline_speed
+
 	if is_jumping:
 		velocity.y = minf(velocity.y, -zipline_jump_speed)
 		jump_cut_enabled = true
 		play_squash(jump_stretch, 0.3)
 		jumped.emit()
+	elif at_endpoint:
+		var launch_strength := maxf(release_strength, 0.35)
+		velocity += release_direction * zipline_end_tangent_boost * launch_strength
+		velocity.y = minf(velocity.y, -zipline_end_launch_lift * launch_strength)
+		play_squash(Vector2(1.2, 0.85), 0.2)
 	else:
-		jump_cut_enabled = false
+		play_squash(Vector2(1.12, 0.9), 0.16)
 
 	horizontal_speed_limit = maxf(horizontal_speed_limit, minf(absf(velocity.x), absolute_max_speed))
 	zipline_regrab_timer = zipline_regrab_delay
 	coyote_timer = 0.0
 	launch_pending = true
-	lose_control(zipline_release_control_time)
+
+	camera.kick(release_direction, 48.0 + 34.0 * release_strength, 0.28)
+	camera.shake(2.0 + 5.0 * release_strength)
+	camera.punch_zoom(0.045 + 0.035 * release_strength)
+
+	var burst := RELEASE_BURST_SCENE.instantiate() as Node2D
+	get_parent().add_child(burst)
+	burst.global_position = global_position + Vector2(0.0, -zipline_hang_distance)
+	burst.scale = Vector2.ONE * (0.5 + 0.5 * release_strength)
 	zipline_released.emit()
 
 
 func handle_wall_hit() -> void:
-	if not is_on_wall():
+	for index in range(get_slide_collision_count()):
+		var collision := get_slide_collision(index)
+		var normal := collision.get_normal()
+
+		if not is_vertical_wall(normal):
+			continue
+
+		var impact_speed := -velocity_before_move.dot(normal)
+		if impact_speed <= 0.0:
+			continue
+
+		var can_bounce := wall_bounce_enabled \
+				and wall_bounce_cooldown_timer <= 0.0 \
+				and impact_speed >= wall_bounce_min_speed
+		if can_bounce:
+			bounce_off_wall(signf(normal.x), impact_speed)
+			return
+
 		return
 
-	var wall_normal := get_wall_normal()
-	var speed_into_wall := -velocity_before_move.x * signf(wall_normal.x)
 
-	var can_bounce := wall_bounce_enabled \
-			and wall_bounce_cooldown_timer <= 0.0 \
-			and speed_into_wall >= wall_bounce_min_speed
-	if can_bounce:
-		bounce_off_wall(signf(wall_normal.x), speed_into_wall)
-	elif state == State.DASHING and speed_into_wall > 0.0:
-		finish_dash()
-		velocity.x = 0.0
+func is_vertical_wall(normal: Vector2) -> bool:
+	var allowed_normal_y := sin(deg_to_rad(wall_normal_tolerance_degrees))
+	return absf(normal.y) <= allowed_normal_y
 
 
 func bounce_off_wall(direction_away: float, impact_speed: float) -> void:
 	wall_burst.global_position = global_position + Vector2(-direction_away * body_shape.size.x / 2.0, -standing_height / 2.0)
-
-	if state == State.DASHING:
-		finish_dash()
 
 	var rebound_speed := maxf(impact_speed * wall_bounce_energy_kept, wall_bounce_min_speed_out)
 	velocity.x = direction_away * rebound_speed
@@ -732,11 +723,7 @@ func bounce_off_wall(direction_away: float, impact_speed: float) -> void:
 		coyote_timer = 0.0
 		launch_pending = true
 
-	if wall_bounce_refreshes_air_dash:
-		refresh_air_dash()
-
 	wall_bounce_cooldown_timer = wall_bounce_cooldown
-	lose_control(wall_bounce_control_return_time)
 	play_wall_bounce_effects(direction_away, impact_speed)
 	wall_bounced.emit(impact_speed, direction_away)
 
@@ -764,8 +751,8 @@ func hit_stop(duration: float) -> void:
 		return
 
 	Engine.time_scale = 0.05
-	await get_tree().create_timer(duration, true, false, true).timeout
-	Engine.time_scale = 1.0
+	var timer := get_tree().create_timer(duration, true, false, true)
+	timer.timeout.connect(func() -> void: Engine.time_scale = 1.0)
 
 
 func lose_control(return_time: float) -> void:
@@ -780,18 +767,7 @@ func lose_control(return_time: float) -> void:
 	control_tween.tween_property(self, "control_strength", 1.0, return_time)
 
 
-func is_touching_wall(direction: float) -> bool:
-	var sideways_motion := Vector2(direction * WALL_CHECK_DISTANCE, 0.0)
-	if not test_move(global_transform, sideways_motion, wall_check_result):
-		return false
-
-	return absf(wall_check_result.get_normal().x) > 0.9
-
-
-func add_impulse(impulse: Vector2, control_return_time := 0.15) -> void:
-	if state == State.DASHING:
-		finish_dash()
-
+func add_impulse(impulse: Vector2, control_return_time := 0.0) -> void:
 	velocity += impulse
 	lose_control(control_return_time)
 
@@ -809,9 +785,6 @@ func launch(new_velocity: Vector2, control_return_time := 0.15) -> void:
 
 
 func bounce_off_enemy() -> void:
-	if state == State.DASHING:
-		finish_dash()
-
 	var speed := bounce_speed
 	if Input.is_action_pressed("jump"):
 		speed = bounce_speed_jump_held
@@ -820,20 +793,67 @@ func bounce_off_enemy() -> void:
 	jump_cut_enabled = false
 	coyote_timer = 0.0
 	launch_pending = true
-	refresh_air_dash()
+	refill_punches()
+	refresh_punch()
 
 	play_squash(jump_stretch, 0.3)
 	jump_puff.restart()
 
 
-func refresh_air_dash() -> void:
-	air_dashes_remaining = max_air_dashes
-	dash_cooldown_timer = 0.0
+func refill_punches() -> void:
+	if is_instance_valid(punch_controller):
+		punch_controller.refill_charges()
+
+
+func refresh_punch() -> void:
+	if is_instance_valid(punch_controller):
+		punch_controller.refresh_after_hit()
+
+
+func is_ziplining() -> bool:
+	return state == State.ZIPLINING
 
 
 func teleport_to(new_position: Vector2) -> void:
+	if is_instance_valid(punch_controller):
+		punch_controller.cancel_punch()
+	if is_instance_valid(active_zipline):
+		active_zipline.clear_rider()
+	active_zipline = null
+
+	if zipline_tween:
+		zipline_tween.kill()
+	if control_tween:
+		control_tween.kill()
+
+	change_state(State.NORMAL)
 	global_position = new_position
 	velocity = Vector2.ZERO
+	set_body_height(standing_height)
+	sprite.position.y = normal_anim_pos.y
+	floor_snap_length = floor_snap_distance
+
+	jump_buffer_timer = 0.0
+	coyote_timer = 0.0
+	wall_bounce_cooldown_timer = 0.0
+	zipline_regrab_timer = 0.0
+	zipline_snap_offset = Vector2.ZERO
+	zipline_progress = 0.0
+	zipline_speed = 0.0
+	launch_pending = false
+	was_on_floor = false
+	just_landed = false
+	jump_cut_enabled = true
+	current_run_speed = run_speed
+	horizontal_speed_limit = max_horizontal_speed
+	velocity_before_move = Vector2.ZERO
+	control_strength = 1.0
+	afterimage_timer = 0.0
+	one_shot_timer = 0.0
+
+	for afterimage in active_afterimages:
+		afterimage.hide()
+
 	reset_physics_interpolation()
 	camera.snap_to_target()
 
@@ -851,13 +871,14 @@ func change_state(new_state: State) -> void:
 	state_changed.emit(old_state, new_state)
 
 
-func rest_scale_for(for_state: State) -> Vector2:
-
+func rest_scale_for(_for_state: State) -> Vector2:
 	return Vector2.ONE
 
 
 func on_landed(impact_speed: float) -> void:
 	landed.emit(impact_speed)
+	if is_instance_valid(punch_controller):
+		punch_controller.on_player_landed(impact_speed)
 	if impact_speed < landing_effect_min_speed:
 		return
 
@@ -895,6 +916,7 @@ func tween_to_rest_pose() -> void:
 
 func update_visuals(delta: float) -> void:
 	update_facing_visuals()
+	update_zipline_grip()
 	update_tilt(delta)
 	update_particles()
 	update_speed_tier()
@@ -911,10 +933,22 @@ func update_facing_visuals() -> void:
 	back_marker.position.x = -marker_side_offset * facing_direction
 
 
+func update_zipline_grip() -> void:
+	if state != State.ZIPLINING:
+		zipline_grip.visible = false
+		return
+
+	zipline_grip.visible = true
+	var hand_position := Vector2(facing_direction * 10.0, -56.0)
+	var cable_position := to_local(zipline_hanging_position() - Vector2.DOWN * zipline_hang_distance)
+	zipline_grip.points = PackedVector2Array([hand_position, cable_position])
+
+
 func update_tilt(delta: float) -> void:
 	var target_tilt := 0.0
 	if state == State.ZIPLINING:
-		target_tilt = facing_direction * 0.2
+		var ride_strength := clampf(absf(zipline_speed) / zipline_max_speed, 0.0, 1.0)
+		target_tilt = facing_direction * lerpf(0.16, 0.3, ride_strength)
 	elif is_on_floor():
 		var floor_normal := get_floor_normal()
 		target_tilt = atan2(floor_normal.x, -floor_normal.y) * slope_tilt_strength
@@ -935,9 +969,6 @@ func update_particles() -> void:
 
 	slide_sparks.direction = Vector2(-signf(velocity.x), -0.5)
 	set_emitting(slide_sparks, on_ground and state == State.SLIDING and speed > slide_end_speed)
-
-	dash_trail.direction = Vector2(-dash_direction, 0.0)
-	set_emitting(dash_trail, state == State.DASHING)
 
 	zip_sparks.direction = -velocity.normalized()
 	set_emitting(zip_sparks, state == State.ZIPLINING)
@@ -969,7 +1000,7 @@ func tier_for_speed(speed: float) -> SpeedTier:
 
 
 func update_afterimages(delta: float) -> void:
-	if state != State.DASHING and speed_tier != SpeedTier.INSANE:
+	if speed_tier != SpeedTier.INSANE:
 		afterimage_timer = 0.0
 		return
 
@@ -980,24 +1011,15 @@ func update_afterimages(delta: float) -> void:
 
 
 func spawn_afterimage() -> void:
-	var frame_texture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
-	if frame_texture == null:
-		return
+	var ghost: Afterimage
+	if active_afterimages.size() < maxi(max_active_afterimages, 1):
+		ghost = AFTERIMAGE_SCENE.instantiate() as Afterimage
+		get_parent().add_child(ghost)
+	else:
+		ghost = active_afterimages.pop_front()
 
-	var ghost := Sprite2D.new()
-	ghost.texture = frame_texture
-	ghost.centered = sprite.centered
-	ghost.offset = sprite.offset
-	ghost.flip_h = sprite.flip_h
-	ghost.modulate = afterimage_color
-	ghost.z_index = -1
-	get_parent().add_child(ghost)
-	ghost.global_transform = sprite.global_transform
-	ghost.reset_physics_interpolation()
-
-	var fade := ghost.create_tween()
-	fade.tween_property(ghost, "modulate:a", 0.0, 0.3)
-	fade.tween_callback(ghost.queue_free)
+	active_afterimages.append(ghost)
+	ghost.setup(sprite, afterimage_color)
 
 
 func update_animation() -> void:
@@ -1014,8 +1036,6 @@ func update_animation() -> void:
 
 func choose_animation() -> StringName:
 	match state:
-		State.DASHING:
-			return &"dash"
 		State.SLIDING:
 			return &"slide"
 		State.CROUCHING:
@@ -1025,6 +1045,7 @@ func choose_animation() -> StringName:
 
 	if is_on_floor():
 		return &"run" if absf(velocity.x) > 20.0 else &"idle"
+
 	return &"jump" if velocity.y < 0.0 else &"fall"
 
 
@@ -1055,13 +1076,3 @@ func play_effect(effect_name: StringName) -> void:
 		return
 	effects_player.stop()
 	effects_player.play(effect_name)
-
-
-func play_sfx():
-	if state == State.ZIPLINING:
-		if zipline.playing:
-			return
-		else:
-			zipline.play()
-	else:
-		zipline.stop()

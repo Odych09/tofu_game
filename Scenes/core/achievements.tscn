@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/core/achievements.gd" id="1_script"]
+
+[node name="Achievements" type="Node"]
+process_mode = 3
+script = ExtResource("1_script")
+
+[node name="ToastLayer" type="CanvasLayer" parent="."]
+layer = 110

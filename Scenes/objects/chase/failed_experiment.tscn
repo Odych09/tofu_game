@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://t375i5m3bnye"]
+
+[sub_resource type="GDScript" id="GDScript_4fldx"]
+script/source = "extends Area2D
+class_name FailedExperiment
+
+@export var travel := Vector2(700.0, 0.0)
+@export var duration := 1.6
+@export var points := 150
+
+@onready var visual: Node2D = $Visual
+@onready var shape: CollisionShape2D = $CollisionShape2D
+@onready var debris: CPUParticles2D = $Debris
+
+var start_position := Vector2.ZERO
+var patrol_tween: Tween
+var is_dead := false
+
+
+func _ready() -> void:
+	start_position = position
+	start_patrol()
+	connect_to_level.call_deferred()
+
+
+func connect_to_level() -> void:
+	var manager := LevelUtils.get_manager(get_tree())
+	if manager:
+		manager.player_died.connect(reset)
+
+
+func start_patrol() -> void:
+	if patrol_tween:
+		patrol_tween.kill()
+	position = start_position
+	patrol_tween = create_tween().set_loops().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	patrol_tween.tween_property(self, \"position\", start_position + travel, duration)
+	patrol_tween.tween_property(self, \"position\", start_position, duration)
+
+
+func _physics_process(_delta: float) -> void:
+	if is_dead:
+		return
+	for body in get_overlapping_bodies():
+		if LevelUtils.is_player(body):
+			var manager := LevelUtils.get_manager(get_tree())
+			if manager:
+				manager.kill_player()
+
+
+func take_punch(_power: float, _direction: Vector2, puncher) -> bool:
+	if is_dead:
+		return false
+
+	is_dead = true
+	visual.visible = false
+	shape.set_deferred(\"disabled\", true)
+	debris.emitting = true
+	puncher.refresh_punch()
+
+	var manager := LevelUtils.get_manager(get_tree())
+	if manager:
+		manager.register_action(\"SPLAT\", points)
+	return true
+
+
+func reset() -> void:
+	is_dead = false
+	visual.visible = true
+	shape.set_deferred(\"disabled\", false)
+	start_patrol()
+	reset_physics_interpolation()
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v2wsr"]
+radius = 45.0
+
+[sub_resource type="Gradient" id="Gradient_wcj25"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="FailedExperiment" type="Area2D" unique_id=930325341]
+collision_layer = 2
+script = SubResource("GDScript_4fldx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=647981849]
+shape = SubResource("CircleShape2D_v2wsr")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1680728853]
+
+[node name="Blob" type="ColorRect" parent="Visual" unique_id=932296001]
+offset_left = -45.0
+offset_top = -45.0
+offset_right = 45.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.55, 0.95, 0.25, 1)
+
+[node name="Slime" type="ColorRect" parent="Visual" unique_id=1144581390]
+offset_left = -45.0
+offset_top = 20.0
+offset_right = 45.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.25, 0.6, 0.15, 1)
+
+[node name="EyeLeft" type="ColorRect" parent="Visual" unique_id=751931636]
+offset_left = -28.0
+offset_top = -22.0
+offset_right = -8.0
+mouse_filter = 2
+
+[node name="EyeRight" type="ColorRect" parent="Visual" unique_id=527044415]
+offset_left = 8.0
+offset_top = -22.0
+offset_right = 28.0
+mouse_filter = 2
+
+[node name="PupilLeft" type="ColorRect" parent="Visual" unique_id=652037095]
+offset_left = -22.0
+offset_top = -14.0
+offset_right = -14.0
+offset_bottom = -4.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="PupilRight" type="ColorRect" parent="Visual" unique_id=1875059896]
+offset_left = 14.0
+offset_top = -14.0
+offset_right = 22.0
+offset_bottom = -4.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Debris" type="CPUParticles2D" parent="." unique_id=1025578571]
+emitting = false
+amount = 24
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 1400)
+initial_velocity_min = 250.0
+initial_velocity_max = 800.0
+scale_amount_min = 5.0
+scale_amount_max = 13.0
+color = Color(0.55, 0.95, 0.25, 1)
+color_ramp = SubResource("Gradient_wcj25")

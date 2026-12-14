@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://junkpile_splash/art/logo/mascot.png" id="1_head"]
+[ext_resource type="Texture2D" path="res://junkpile_splash/art/logo/eye_right.png" id="2_eye_left"]
+[ext_resource type="Texture2D" path="res://junkpile_splash/art/logo/eye_left.png" id="3_eye_right"]
+
+[sub_resource type="Animation" id="Animation_blink"]
+resource_name = "blink"
+length = 3.4
+loop_mode = 1
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EyeLeft:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.1, 1.16, 1.26, 2.5, 2.55, 2.62, 2.72, 2.8, 3.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.08), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.08), Vector2(1, 1), Vector2(1, 0.08), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EyeRight:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.1, 1.16, 1.26, 2.5, 2.55, 2.62, 2.72, 2.8, 3.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.08), Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.08), Vector2(1, 1), Vector2(1, 0.08), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EyeLeft:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.4, 1.9, 2.9, 3.4),
+"transitions": PackedFloat32Array(1, -2, 1, -2, 1, -2),
+"update": 0,
+"values": [Vector2(-126, -136.5), Vector2(-117, -136.5), Vector2(-117, -136.5), Vector2(-134, -136.5), Vector2(-134, -136.5), Vector2(-126, -136.5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EyeRight:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.4, 1.9, 2.9, 3.4),
+"transitions": PackedFloat32Array(1, -2, 1, -2, 1, -2),
+"update": 0,
+"values": [Vector2(-0.5, -162.5), Vector2(8.5, -162.5), Vector2(8.5, -162.5), Vector2(-8.5, -162.5), Vector2(-8.5, -162.5), Vector2(-0.5, -162.5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mascot"]
+_data = {
+&"blink": SubResource("Animation_blink")
+}
+
+[node name="Mascot" type="Node2D"]
+
+[node name="Head" type="Sprite2D" parent="."]
+position = Vector2(-64, -211.5)
+texture = ExtResource("1_head")
+
+[node name="EyeLeft" type="Sprite2D" parent="."]
+position = Vector2(-126, -136.5)
+texture = ExtResource("2_eye_left")
+
+[node name="EyeRight" type="Sprite2D" parent="."]
+position = Vector2(-0.5, -162.5)
+texture = ExtResource("3_eye_right")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_mascot")
+}

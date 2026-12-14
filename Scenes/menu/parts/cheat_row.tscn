@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://resources/themes/ui_theme.tres" id="1_them"]
+[ext_resource type="Script" path="res://Scripts/menu/cheat_row.gd" id="2_scri"]
+
+[node name="CheatRow" type="Button"]
+custom_minimum_size = Vector2(0, 112)
+theme = ExtResource("1_them")
+theme_type_variation = &"LevelCard"
+script = ExtResource("2_scri")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 10
+
+[node name="Row" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 22
+
+[node name="Texts" type="VBoxContainer" parent="Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="Margin/Row/Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 42
+text = "TITLE"
+
+[node name="DescriptionLabel" type="Label" parent="Margin/Row/Texts"]
+theme_type_variation = &"SmallLabel"
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 28
+text = "Description"
+
+[node name="StatusLabel" type="Label" parent="Margin/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.12, 1.0)
+theme_override_font_sizes/font_size = 38
+text = "LOCKED"

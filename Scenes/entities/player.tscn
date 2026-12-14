@@ -3,16 +3,26 @@
 [ext_resource type="Script" uid="uid://dppm6miy084py" path="res://Scripts/gameplay/player.gd" id="1_player"]
 [ext_resource type="Texture2D" uid="uid://bly353a35lakv" path="res://Assets/characters/spr_player_crouch_0.png" id="2_h51i4"]
 [ext_resource type="Texture2D" uid="uid://dgps1e11wsfj8" path="res://Assets/particles/dust.png" id="2_i3wst"]
-[ext_resource type="Texture2D" uid="uid://c5nx6l7v0bg1j" path="res://Assets/particles/dash_trail.png" id="3_0bti5"]
 [ext_resource type="Script" uid="uid://bbiv17s30uv6s" path="res://Scripts/gameplay/player_camera.gd" id="3_camera"]
 [ext_resource type="Texture2D" uid="uid://ol4v0fvjf5ct" path="res://Assets/characters/spr_player_fastslide_0.png" id="4_0bti5"]
 [ext_resource type="Texture2D" uid="uid://bbcs85y36ifxy" path="res://Assets/particles/spark.png" id="4_jd4ua"]
 [ext_resource type="Texture2D" uid="uid://cql78h7s1kh1q" path="res://Assets/particles/wall_particles.png" id="5_ruebk"]
 [ext_resource type="Texture2D" uid="uid://bmnsj485war7r" path="res://Assets/characters/tofu_idle.png" id="7_0n7qn"]
-[ext_resource type="Texture2D" uid="uid://b81nc6wu3p180" path="res://Assets/characters/spr_player_land_0.png" id="8_hmetm"]
+[ext_resource type="Texture2D" uid="uid://cgqc3vpkxt0jq" path="res://Assets/characters/spr_player_crouch_1.png" id="7_k7s50"]
 [ext_resource type="Texture2D" uid="uid://durxmaxwr0yt4" path="res://Assets/characters/spr_player_jump_0.png" id="8_kx03k"]
-[ext_resource type="AudioStream" uid="uid://cnddnye6xr80" path="res://Audio/sfx/zipline.mp3" id="11_0n7qn"]
-[ext_resource type="AudioStream" uid="uid://k474j567kf7u" path="res://Audio/sfx/footsteps.wav" id="12_h0qrx"]
+[ext_resource type="Texture2D" uid="uid://dk45msh2s6xq1" path="res://Assets/characters/spr_player_walk_0.png" id="10_4qsbm"]
+[ext_resource type="Texture2D" uid="uid://cbq5bv04kbyv8" path="res://Assets/characters/spr_player_walk_1.png" id="11_3qoqo"]
+[ext_resource type="Texture2D" uid="uid://cg24rn5beoy1u" path="res://Assets/characters/spr_player_fastslide_1.png" id="11_uxjdd"]
+[ext_resource type="Texture2D" uid="uid://cpb0gfya4tye0" path="res://Assets/characters/spr_player_walk_2.png" id="12_48lhy"]
+[ext_resource type="Texture2D" uid="uid://dcsr362dju2rg" path="res://Assets/characters/spr_player_fastslide_2.png" id="12_c0geq"]
+[ext_resource type="Texture2D" uid="uid://d3r4makxgtnek" path="res://Assets/characters/spr_player_walk_3.png" id="13_o8rkc"]
+[ext_resource type="Texture2D" uid="uid://ddrlt2ev8q6ko" path="res://Assets/characters/spr_player_walk_4.png" id="14_nh5rr"]
+[ext_resource type="PackedScene" uid="uid://doplh51jkcs2i" path="res://Scenes/particles/rain_particles.tscn" id="14_nxsgx"]
+[ext_resource type="PackedScene" uid="uid://b41ta2rg2n0cm" path="res://Scenes/entities/punch.tscn" id="15_sijc5"]
+[ext_resource type="Texture2D" uid="uid://cly8coydv7wyv" path="res://Assets/characters/spr_player_walk_5.png" id="15_vkwv4"]
+[ext_resource type="Texture2D" uid="uid://ccmb77dlbv2rf" path="res://Assets/characters/spr_player_walk_6.png" id="16_1vfxd"]
+[ext_resource type="PackedScene" uid="uid://bff5wqvx7l250" path="res://Scenes/entities/player_sfx.tscn" id="16_sfx"]
+[ext_resource type="PackedScene" path="res://Scenes/entities/player_cheats.tscn" id="17_cheats"]
 
 [sub_resource type="RectangleShape2D" id="player_shape"]
 size = Vector2(43, 72)
@@ -25,6 +35,9 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_h51i4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_k7s50")
 }],
 "loop": 1,
 "name": &"crouch",
@@ -33,18 +46,13 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_h51i4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_k7s50")
 }],
 "loop": 1,
 "name": &"crouch_walk",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("7_0n7qn")
-}],
-"loop": 0,
-"name": &"dash",
-"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -72,7 +80,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("8_hmetm")
+"texture": ExtResource("2_h51i4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_k7s50")
 }],
 "loop": 0,
 "name": &"land",
@@ -80,19 +91,43 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_0n7qn")
+"texture": ExtResource("10_4qsbm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_3qoqo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_48lhy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_o8rkc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_nh5rr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_vkwv4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_1vfxd")
 }],
 "loop": 1,
 "name": &"run",
-"speed": 10.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("4_0bti5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_uxjdd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_c0geq")
 }],
 "loop": 1,
 "name": &"slide",
-"speed": 5.0
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -113,6 +148,9 @@ animations = [{
 
 [sub_resource type="Animation" id="Animation_pegit"]
 resource_name = "NORMAL"
+
+[sub_resource type="Animation" id="Animation_uxjdd"]
+length = 0.001
 
 [sub_resource type="Animation" id="Animation_flash"]
 resource_name = "flash"
@@ -166,13 +204,26 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_player"]
 _data = {
 &"NORMAL": SubResource("Animation_pegit"),
+&"RESET": SubResource("Animation_uxjdd"),
 &"flash": SubResource("Animation_flash"),
 &"hurt": SubResource("Animation_hurt"),
 &"overdrive": SubResource("Animation_overdrive")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k7s50"]
+resource_local_to_scene = true
+size = Vector2(130, 100)
+
 [node name="Player" type="CharacterBody2D" unique_id=2037634561 groups=["player"]]
 script = ExtResource("1_player")
+
+
+[node name="ZiplineGrip" type="Line2D" parent="." unique_id=918273645]
+visible = false
+z_index = 2
+width = 3.0
+default_color = Color(0.96, 0.79, 0.39, 0.95)
+points = PackedVector2Array(10, -56, 10, -78)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2005067633]
 position = Vector2(0, -36)
@@ -260,22 +311,6 @@ position = Vector2(24, -36)
 [node name="Back" type="Marker2D" parent="Markers" unique_id=999340755]
 position = Vector2(-24, -36)
 
-[node name="DashTrail" type="CPUParticles2D" parent="Markers/Back" unique_id=333325617]
-emitting = false
-amount = 18
-texture = ExtResource("3_0bti5")
-lifetime = 0.25
-emission_shape = 3
-emission_rect_extents = Vector2(4, 30)
-direction = Vector2(-1, 0)
-spread = 10.0
-gravity = Vector2(0, 0)
-initial_velocity_min = 50.0
-initial_velocity_max = 200.0
-scale_amount_min = 0.2
-scale_amount_max = 0.5
-color = Color(0.7, 0.9, 1, 0.7)
-color_ramp = SubResource("Gradient_fade")
 
 [node name="Head" type="Marker2D" parent="Markers" unique_id=1661430810]
 position = Vector2(0, -72)
@@ -321,7 +356,7 @@ color_ramp = SubResource("Gradient_fade")
 position = Vector2(0.9941988, -34.83)
 scale = Vector2(0.7872107, 0.8034)
 sprite_frames = SubResource("SpriteFrames_player")
-animation = &"idle"
+animation = &"crouch"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1710135105]
 libraries/ = SubResource("AnimationLibrary_player")
@@ -331,10 +366,20 @@ autoplay = &"NORMAL"
 script = ExtResource("3_camera")
 base_zoom = 1.5
 
-[node name="Audio" type="Node2D" parent="." unique_id=576757232]
+[node name="PlayerSfx" parent="." unique_id=1199695793 instance=ExtResource("16_sfx")]
 
-[node name="zipline" type="AudioStreamPlayer2D" parent="Audio" unique_id=1573813480]
-stream = ExtResource("11_0n7qn")
+[node name="PlayerCheats" parent="." unique_id=267943423 instance=ExtResource("17_cheats")]
 
-[node name="footstep" type="AudioStreamPlayer2D" parent="Audio" unique_id=757923685]
-stream = ExtResource("12_h0qrx")
+[node name="Rain" parent="." unique_id=840574554 instance=ExtResource("14_nxsgx")]
+visible = false
+position = Vector2(17.999992, 410.99994)
+scale = Vector2(6.415, 6.415)
+emitting = false
+
+[node name="PunchController" parent="." unique_id=1958290279 instance=ExtResource("15_sijc5")]
+position = Vector2(0, -45)
+
+[node name="CollisionShape2D" parent="PunchController/Hitbox" parent_id_path=PackedInt32Array(1958290279, 1117303517) index="0" unique_id=1359126462]
+shape = SubResource("RectangleShape2D_k7s50")
+
+[editable path="PunchController"]

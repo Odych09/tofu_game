@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://mana2xmag045" path="res://Scripts/gameplay/level_goal.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://dbo4hx425g414" path="res://resources/themes/ui_theme.tres" id="2_theme"]
+[ext_resource type="Shader" uid="uid://bfmr6mxc17vr0" path="res://Scripts/shaders/hazard_stripes.gdshader" id="3_stripes"]
+
+[sub_resource type="RectangleShape2D" id="Shape_goal"]
+resource_local_to_scene = true
+size = Vector2(180, 300)
+
+[sub_resource type="ShaderMaterial" id="Mat_goal"]
+resource_local_to_scene = true
+shader = ExtResource("3_stripes")
+shader_parameter/color_a = Color(1, 0.82, 0.12, 1)
+shader_parameter/color_b = Color(0.07, 0.02, 0.05, 1)
+shader_parameter/stripe_count = 14.0
+shader_parameter/slant = 0.3
+shader_parameter/scroll_speed = 0.2
+
+[node name="LevelGoal" type="Area2D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -150)
+shape = SubResource("Shape_goal")
+
+[node name="Door" type="ColorRect" parent="."]
+material = SubResource("Mat_goal")
+offset_left = -70.0
+offset_top = -260.0
+offset_right = 70.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="."]
+offset_left = -200.0
+offset_top = -340.0
+offset_right = 200.0
+offset_bottom = -270.0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+theme_type_variation = &"CalloutLabel"
+horizontal_alignment = 1
+text = "EXIT"

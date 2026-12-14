@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://resources/themes/ui_theme.tres" id="1_them"]
+[ext_resource type="Script" path="res://Scripts/menu/achievements_page.gd" id="2_scri"]
+
+[node name="AchievementsPage" type="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_them")
+script = ExtResource("2_scri")
+page_id = &"achievements"
+
+[node name="Heading" type="Label" parent="."]
+theme_type_variation = &"TvHeading"
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 14
+offset_bottom = 144
+grow_horizontal = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 88
+text = "ACHIEVEMENTS"
+
+[node name="CountLabel" type="Label" parent="."]
+theme_type_variation = &"TvBody"
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 142
+offset_right = 1280
+offset_bottom = 192
+horizontal_alignment = 1
+text = "0 / 0 UNLOCKED"
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+offset_left = 70
+offset_top = 205
+offset_right = 1210
+offset_bottom = 875
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="RowList" type="VBoxContainer" parent="Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -70.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"TvHint"
+horizontal_alignment = 1
+text = "UP / DOWN - SCROLL     ESC - BACK"

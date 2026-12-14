@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b0p3au1hem150"]
+
+[ext_resource type="Script" uid="uid://bfha103k3fsql" path="res://Scripts/core/cheats.gd" id="1_scri"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/debug_overlay.tscn" id="2_pack"]
+
+[node name="Cheats" type="Node" unique_id=55132991]
+process_mode = 3
+script = ExtResource("1_scri")
+
+[node name="DebugOverlay" parent="." unique_id=1061989126 instance=ExtResource("2_pack")]

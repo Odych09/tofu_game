@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/gameplay/chase/falling_machine.gd" id="1_wquj8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_olmtd"]
+size = Vector2(260, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a0r6g"]
+size = Vector2(280, 140)
+
+[node name="FallingMachine" type="AnimatableBody2D" unique_id=1327362422]
+script = ExtResource("1_wquj8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1855942518]
+position = Vector2(130, 60)
+shape = SubResource("RectangleShape2D_olmtd")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=225870402]
+offset_right = 260.0
+offset_bottom = 120.0
+mouse_filter = 2
+color = Color(0.35, 0.42, 0.55, 1)
+
+[node name="StripeTop" type="ColorRect" parent="Visual" unique_id=160857799]
+layout_mode = 0
+offset_right = 260.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.12, 1)
+
+[node name="Panel" type="ColorRect" parent="Visual" unique_id=1933830572]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 120.0
+offset_bottom = 90.0
+mouse_filter = 2
+color = Color(0.2, 0.25, 0.35, 1)
+
+[node name="CrushZone" type="Area2D" parent="." unique_id=1479720159]
+collision_layer = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CrushZone" unique_id=62267927]
+position = Vector2(130, 60)
+shape = SubResource("RectangleShape2D_a0r6g")
+
+[node name="Warning" type="ColorRect" parent="." unique_id=1599386445]
+offset_right = 260.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.9, 0.13, 0.1, 0.7)

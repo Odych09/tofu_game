@@ -1,0 +1,144 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/gameplay/level_manager.gd" id="script_manager"]
+[ext_resource type="PackedScene" path="res://Scenes/objects/block.tscn" id="block"]
+[ext_resource type="PackedScene" path="res://Scenes/objects/checkpoint.tscn" id="checkpoint"]
+[ext_resource type="PackedScene" path="res://Scenes/objects/collectible.tscn" id="scrap"]
+[ext_resource type="PackedScene" path="res://Scenes/objects/breakable.tscn" id="breakable"]
+[ext_resource type="PackedScene" path="res://Scenes/objects/punch_dummy.tscn" id="dummy"]
+[ext_resource type="PackedScene" path="res://Scenes/objects/hazard.tscn" id="hazard"]
+[ext_resource type="PackedScene" path="res://Scenes/objects/launch_pad.tscn" id="pad"]
+[ext_resource type="PackedScene" path="res://Scenes/objects/level_goal.tscn" id="goal"]
+[ext_resource type="PackedScene" path="res://Scenes/objects/moving_platform.tscn" id="mover"]
+[ext_resource type="PackedScene" path="res://Scenes/objects/zipline.tscn" id="zip"]
+[ext_resource type="PackedScene" path="res://Scenes/entities/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/crt_overlay.tscn" id="crt"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/pause_menu.tscn" id="pause"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/results_screen.tscn" id="results"]
+
+[node name="Level" type="Node2D"]
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Fill" type="ColorRect" parent="Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.07, 0.025, 0.05, 1)
+
+[node name="LevelManager" type="Node" parent="."]
+script = ExtResource("script_manager")
+level_name = "LEVEL TEMPLATE"
+player_path = NodePath("../Player")
+spawn_point_path = NodePath("../SpawnPoint")
+fall_death_y = 1400.0
+par_time = 45.0
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(200, 600)
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="FloorStart" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(-600, 600)
+size = Vector2(2800, 400)
+
+[node name="FloorMiddle" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(2900, 600)
+size = Vector2(3500, 400)
+
+[node name="FloorEnd" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(6500, 600)
+size = Vector2(2400, 400)
+
+[node name="LeftWall" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(-640, -1000)
+size = Vector2(40, 1700)
+
+[node name="RightWall" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(8900, -1000)
+size = Vector2(40, 1700)
+
+[node name="LedgeA" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(900, 500)
+size = Vector2(360, 40)
+
+[node name="LedgeB" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(7650, 500)
+size = Vector2(360, 40)
+
+[node name="StepBlock" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(5200, 520)
+size = Vector2(200, 80)
+
+[node name="Pieces" type="Node2D" parent="."]
+
+[node name="ScrapA" parent="Pieces" instance=ExtResource("scrap")]
+position = Vector2(1080, 440)
+
+[node name="CheckpointA" parent="Pieces" instance=ExtResource("checkpoint")]
+position = Vector2(1700, 600)
+
+[node name="PitHazard" parent="Pieces" instance=ExtResource("hazard")]
+position = Vector2(2200, 940)
+size = Vector2(700, 60)
+
+[node name="PitPlatform" parent="Pieces" instance=ExtResource("mover")]
+position = Vector2(2240, 560)
+size = Vector2(180, 30)
+travel = Vector2(480, 0)
+
+[node name="PunchDummy" parent="Pieces" instance=ExtResource("dummy")]
+position = Vector2(1300, 600)
+
+[node name="PunchWall" parent="Pieces" instance=ExtResource("breakable")]
+position = Vector2(1450, 510)
+size = Vector2(60, 90)
+break_speed = 999999.0
+punch_power_needed = 0.3
+
+[node name="SmashWall" parent="Pieces" instance=ExtResource("breakable")]
+position = Vector2(3700, 400)
+
+[node name="ScrapB" parent="Pieces" instance=ExtResource("scrap")]
+position = Vector2(4000, 540)
+
+[node name="LaunchPad" parent="Pieces" instance=ExtResource("pad")]
+position = Vector2(4500, 600)
+
+[node name="ZiplineA" parent="Pieces" instance=ExtResource("zip")]
+position = Vector2(4300, 100)
+
+[node name="End" parent="Pieces/ZiplineA" index="1"]
+position = Vector2(2400, 200)
+
+[node name="SpikesA" parent="Pieces" instance=ExtResource("hazard")]
+position = Vector2(6900, 560)
+size = Vector2(220, 40)
+
+[node name="CheckpointB" parent="Pieces" instance=ExtResource("checkpoint")]
+position = Vector2(7400, 600)
+
+[node name="ScrapC" parent="Pieces" instance=ExtResource("scrap")]
+position = Vector2(7830, 440)
+
+[node name="Goal" parent="Pieces" instance=ExtResource("goal")]
+position = Vector2(8700, 600)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(200, 600)
+
+[node name="Hud" parent="." instance=ExtResource("hud")]
+
+[node name="CrtOverlay" parent="." instance=ExtResource("crt")]
+player_path = NodePath("../Player")
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause")]
+
+[node name="ResultsScreen" parent="." instance=ExtResource("results")]

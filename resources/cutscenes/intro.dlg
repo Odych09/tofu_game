@@ -1,0 +1,12 @@
+@event cutscene_frame intro_1
+SCIENTIST: Ghehehehe! I’ve FINALLY done it! With THIS, I’m gonna be able to give ALL the vegans food poisoning! They’ll NEVER want to eat tofu again and finally, people are gonna buy my Mad Science Jerky™!
+
+@event cutscene_frame intro_2 0.22
+@event cutscene_frame intro_3 0.22
+@event cutscene_frame intro_4
+SCIENTIST: It’s ALIVE?!?!
+
+@event cutscene_frame intro_5
+SCIENTIST: And it’s LEAVING?!?!
+SCIENTIST: NOOOOOO!!!! My EVIL plans are RUINED!!!!!! Twenty years of hard work DOWN THE DRAIN!!
+SCIENTIST: Great. That’s just lovely.

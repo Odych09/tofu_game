@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://eurhipdvox8o"
+path="res://.godot/imported/level end jingle.ogg-c4754611538e5bc718d20e97ef3ec0ca.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/music/level end jingle.ogg"
+dest_files=["res://.godot/imported/level end jingle.ogg-c4754611538e5bc718d20e97ef3ec0ca.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

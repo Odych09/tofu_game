@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://bff5wqvx7l250"]
+
+[ext_resource type="Script" uid="uid://c7b6h6m5i1wxv" path="res://Scripts/audio/player_sfx.gd" id="1_script"]
+[ext_resource type="AudioStream" uid="uid://c53baoi8jwbla" path="res://Audio/sfx/step.mp3" id="4_uy14h"]
+[ext_resource type="AudioStream" uid="uid://l04kpv3micr4" path="res://Audio/sfx/land.mp3" id="s2"]
+[ext_resource type="AudioStream" uid="uid://cnddnye6xr80" path="res://Audio/sfx/zipline.mp3" id="s3"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/zipline_release.ogg" id="s4"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/jump.wav" id="n_jump"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/slide_start.wav" id="n_slide_start"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/wall_bounce.wav" id="n_wall_bounce"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/zipline_grab.wav" id="n_zipline_grab"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/punch_light.wav" id="n_punch_light"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/punch_heavy.wav" id="n_punch_heavy"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/punch_hit.wav" id="n_punch_hit"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/hurt.wav" id="n_hurt"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/speed_up.wav" id="n_speed_up"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/slam_land.wav" id="n_slam_land"]
+[ext_resource type="AudioStream" path="res://Audio/sfx/punch_dry.wav" id="n_punch_dry"]
+
+[node name="PlayerSfx" type="Node2D" unique_id=573230814]
+script = ExtResource("1_script")
+
+[node name="Jump" type="AudioStreamPlayer2D" parent="." unique_id=20083537]
+stream = ExtResource("n_jump")
+volume_db = -6.0
+max_distance = 4000.0
+bus = &"SFX"
+
+[node name="Land" type="AudioStreamPlayer2D" parent="." unique_id=63240389]
+stream = ExtResource("s2")
+volume_db = -8.0
+max_distance = 4000.0
+bus = &"SFX"
+
+
+[node name="SlideStart" type="AudioStreamPlayer2D" parent="." unique_id=1309124677]
+stream = ExtResource("n_slide_start")
+volume_db = -10.0
+max_distance = 4000.0
+bus = &"SFX"
+
+[node name="SlideLoop" type="AudioStreamPlayer2D" parent="." unique_id=2078045807]
+volume_db = -10.0
+max_distance = 4000.0
+bus = &"SFX"
+
+[node name="WallBounce" type="AudioStreamPlayer2D" parent="." unique_id=348600753]
+stream = ExtResource("n_wall_bounce")
+volume_db = -4.0
+max_distance = 4000.0
+bus = &"SFX"
+
+[node name="ZiplineGrab" type="AudioStreamPlayer2D" parent="." unique_id=206589406]
+stream = ExtResource("n_zipline_grab")
+volume_db = -6.0
+max_distance = 4000.0
+bus = &"SFX"
+
+[node name="ZiplineLoop" type="AudioStreamPlayer2D" parent="." unique_id=1393323012]
+stream = ExtResource("s3")
+volume_db = -6.0
+max_distance = 4000.0
+bus = &"SFX"
+
+[node name="ZiplineRelease" type="AudioStreamPlayer2D" parent="." unique_id=2117731256]
+stream = ExtResource("s4")
+volume_db = -5.0
+max_distance = 4000.0
+bus = &"SFX"
+
+[node name="Footstep" type="AudioStreamPlayer2D" parent="." unique_id=1547267238]
+stream = ExtResource("4_uy14h")
+volume_db = -12.0
+max_distance = 4000.0
+bus = &"SFX"
+
+[node name="PunchLight" type="AudioStreamPlayer2D" parent="." unique_id=1582589886]
+stream = ExtResource("n_punch_light")
+volume_db = -8.0
+max_distance = 4000.0
+bus = &"SFX"
+
+[node name="PunchHeavy" type="AudioStreamPlayer2D" parent="." unique_id=1436993364]
+stream = ExtResource("n_punch_heavy")
+volume_db = -2.0
+max_distance = 4000.0
+bus = &"SFX"
+
+[node name="PunchHit" type="AudioStreamPlayer2D" parent="." unique_id=769611444]
+stream = ExtResource("n_punch_hit")
+volume_db = -4.0
+max_distance = 4000.0
+bus = &"SFX"
+
+[node name="Hurt" type="AudioStreamPlayer2D" parent="." unique_id=305672336]
+stream = ExtResource("n_hurt")
+volume_db = -4.0
+max_distance = 4000.0
+bus = &"SFX"
+
+[node name="SpeedUp" type="AudioStreamPlayer2D" parent="." unique_id=271079553]
+stream = ExtResource("n_speed_up")
+volume_db = -19.0
+max_distance = 4000.0
+bus = &"SFX"
+
+[node name="SlamLand" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("n_slam_land")
+volume_db = -2.0
+max_distance = 4000.0
+bus = &"SFX"
+
+[node name="PunchDry" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("n_punch_dry")
+volume_db = -8.0
+max_distance = 4000.0
+bus = &"SFX"

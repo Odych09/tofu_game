@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c2smchs2gv3c7"]
+
+[ext_resource type="Texture2D" uid="uid://dtdcu0e732o7s" path="res://Assets/bg/sewer/warning_fign.png" id="1_7a6i5"]
+
+[node name="SignWarning" type="Node2D" unique_id=1021140868]
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=124052263]
+scale = Vector2(0.357, 0.357)
+texture = ExtResource("1_7a6i5")

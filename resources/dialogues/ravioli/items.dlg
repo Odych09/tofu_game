@@ -1,0 +1,14 @@
+~ soy_sauce
+@event theme ravioli_flavor
+@speaker _
+McDaniel drinks a Soy Sauce Packet like a juice box. He absorbs all of it. +10 HP.
+He is now 6% more flavorful.
+@end
+
+~ sandwich
+@event theme ravioli_flavor
+@speaker _
+McDaniel nibbles the Half Sandwich. Ravioli tracks every bite like a security camera. +8 HP.
+@event theme ravioli_bubble
+Ravioli (angry): You're eating that [i]in front of me[/i]?
+@end
